@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+client/dist/
+output/
+.playwright-cli/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+blocky-meadow-src.tar.gz
