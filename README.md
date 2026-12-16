@@ -65,7 +65,7 @@ Room codes work only against this running server. Closing/restarting the server 
 - Tap **Layar penuh** beside the zoom buttons to fill the screen. Tap the same button to leave; desktop also supports **F** and **Escape**. Browsers without native fullscreen use an expanded game view. Question dialogs, the joystick, and sound controls stay available.
 - Tap the panel button at the top right to hide/show the top header, timer, progress panels, leaderboard, and zoom/fullscreen toolbar. The joystick, minimap, and activity prompts remain available. Your choice is saved on the device; tap the same button to restore the controls, including when in fullscreen.
 - Approach a glowing chest to preview **subject, difficulty and points**. Click **Ambil barang**, or press Space/Enter while the playfield has focus. **Cari yang lain** dismisses the prompt until you leave its range.
-- Each question has **three multiple-choice options**. Listen reads the question and its choices using browser speech synthesis. Voice/language availability depends on the device; parents can read aloud when a suitable voice is unavailable.
+- Each question has **three multiple-choice options**. Listen reads the question and all three choices using bundled **Gadis** speech. Tap again to stop. Browser speech synthesis is a fallback for changed/new questions that have not been bundled or if an MP3 cannot be loaded.
 - Correct answers award **10 / 20 / 30** points and collect the item for everyone.
 - Each player may answer incorrectly **three times per item per match**. Every wrong answer releases the item immediately so other players can access it. After the third wrong answer, only that player is blocked from that item. Closing/reopening or reconnecting does not reset attempts. A new match resets them.
 - An open question locks the item for up to two minutes (or the match deadline). Movement pauses for that player. Cancel, disconnect, timeout, and game end release the lock. The shared timer keeps running.
@@ -73,6 +73,33 @@ Room codes work only against this running server. Closing/restarting the server 
 - In Sunny Meadow, a match ends when all 24 chests are collected or the clock expires. Halloween's early ending requires both all chests collected and the fortress complete. Equal scores share a rank. Host **Main lagi** returns everyone to the same room's lobby, ready for fresh positions/questions. The selected mode remains available and can be changed before the next round.
 - Disconnected players have 30 seconds to reconnect with their private session token. Their avatar disappears and any lock releases immediately. Host responsibility passes to a connected player.
 - Sound, background music, and effects settings persist locally. Browser audio starts after a gesture. Music ducks during questions and speech.
+
+## Gadis speech bundle
+
+The game includes pre-generated MP3 narration using **`id-ID-GadisNeural`**, made with [edge-tts](https://github.com/rany2/edge-tts). All 120 questions and their three options, plus 14 welcome/help/feedback messages, use Gadis at **−15% speed**, normal pitch. English questions also use Gadis, an Indonesian voice, as requested. For new English questions without an updated bundle, browser fallback uses the question's `ttsLang`.
+
+Use the listening buttons on the welcome screen, questions (including fishing), answer feedback, help, and results. Reading is user-triggered, can be stopped, and respects mute. Music is reduced while speech plays. Closing a dialog, changing screens, hiding the tab, or answering cancels the reading. The UI identifies the narration as synthetic AI speech; fallback is identified as device speech while active.
+
+Audio lives in `client/public/speech/gadis/`; its text/content hashes are in `client/src/game/audio/gadis-manifest.json`. Vite includes these files in `client/dist`. **Playing or deploying the existing bundle requires no Python, OpenAI API key, or live TTS requests.** Only the selected audio file is loaded when listening, rather than preloading the whole bundle. Browser fallback voice availability depends on the device.
+
+After editing/adding questions or `shared/narration.json`, regenerate locally before building. On Windows, Python 3.10+ is needed only for generation:
+
+```powershell
+python -m venv .venv-speech
+.\.venv-speech\Scripts\python.exe -m pip install -r scripts/requirements-speech.txt
+npm.cmd run check:questions
+npm.cmd run speech:generate
+npm.cmd run speech:check
+npm.cmd run build
+```
+
+On Linux/macOS, create the environment with `python3 -m venv .venv-speech`, install with `.venv-speech/bin/python -m pip install -r scripts/requirements-speech.txt`, and use `npm` for the same commands. The launcher automatically selects the project environment. `SPEECH_PYTHON` can override the Python executable path.
+
+Generation needs internet access to Microsoft's Edge TTS service. It uses up to three workers and limits request starts to fewer than 50/minute. Finished audio is cached by voice, rate, pitch, and exact text; rerunning after an interruption reuses completed clips. The manifest is replaced only after the entire bundle succeeds. `speech:check` validates the bundle offline using Python's standard library; `npm test` also checks every clip's text, size, and SHA-256 without Python. New questions must be bundled for that completeness test to pass.
+
+Commit `shared/narration.json`, the manifest, and generated `.mp3` files along with changed questions. Do not commit `.venv-speech` or `.pip-cache`. Normal `npm run build` does not contact a speech service. Question text and options are sent during generation; answer keys, names, room codes, and player data are excluded. The bundle contains no answer-key metadata.
+
+Accessibility/readability guidance came from the [OpenAI speech skill](https://github.com/openai/skills/blob/main/skills/.curated/speech/SKILL.md); the actual generator is edge-tts rather than OpenAI's TTS API. Bundle maintenance is independent of game-session RAM and does not add a runtime synthesis server.
 
 ## Fishing at ponds
 
@@ -136,7 +163,7 @@ Socket requests are `ride:mount`, `ride:dismount`, and `deer:shoot`; `deer:hunte
 
 ## Add or edit questions
 
-Edit **`server/src/data/question.json`**. It is one JSON array. Restart the server after editing.
+Edit **`server/src/data/question.json`**. It is one JSON array. Regenerate the Gadis bundle, rebuild, and restart the server after editing.
 
 ```json
 {
@@ -169,11 +196,13 @@ JSON does not allow comments or trailing commas. Keep question and answer wordin
 
 ```powershell
 npm.cmd run check:questions
+npm.cmd run speech:generate
+npm.cmd run speech:check
 npm.cmd test
 npm.cmd run build
 ```
 
-The bank and correct answers remain on the server; they are never included in the browser bundle or public room state. Points, proximity, collisions, locks, attempts, timer, and scoring are validated server-side.
+The authoritative bank JSON and correct-answer indices remain on the server. Spoken question/option text is included in the public speech bundle, without answer-key metadata. Points, proximity, collisions, locks, attempts, timer, and scoring are validated server-side.
 
 See [verification results](docs/VERIFICATION.md) for the tested flows and device limitations. To use another port in PowerShell, set `$env:PORT='3010'` before `npm.cmd start` (or `npm.cmd run dev`, whose socket proxy uses the same variable).
 
@@ -183,9 +212,11 @@ See [verification results](docs/VERIFICATION.md) for the tested flows and device
 client/src/game/        Phaser scene, pixel textures, map art, Web Audio
 client/src/ui/          Accessible DOM menus, character picker, questions, HUD
 client/src/network/     Socket client and observable state
+client/public/speech/   Generated Gadis MP3 bundle, copied to client/dist
 server/src/            HTTP/Socket.IO server, rooms, authoritative simulation
 server/src/data/       Editable question.json
-shared/                Public types and collision map
+shared/                Public types, collision map, and narration text
+scripts/               Offline speech-bundle generation and validation
 tests/                 Gameplay rules and real multi-client Socket.IO checks
 CONTINUATION.md         Work status and recovery notes
 ```

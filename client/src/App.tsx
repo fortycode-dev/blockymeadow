@@ -15,6 +15,7 @@ import { HUD } from "./ui/HUD";
 import { VictoryModal } from "./ui/VictoryModal";
 import { AnswerOutcome } from "./ui/AnswerOutcome";
 import { ModeSelector } from "./ui/ModeSelector";
+import { NarrationButton } from "./ui/SpeechButton";
 
 export default function App() {
   const state = useSyncExternalStore(store.subscribe, store.get);
@@ -41,7 +42,9 @@ export default function App() {
   const closeExit = useCallback(() => setExit(false), []);
   useEffect(() => {
     store.set({ inputBlocked: !!entry || help || exit || soundSettings });
+    audio.stopSpeech();
   }, [entry, help, exit, soundSettings]);
+  useEffect(() => audio.stopSpeech(), [phase]);
   useEffect(() => {
     audio.setTheme(playing ? (room?.mode ?? "meadow") : "lobby");
   }, [playing, room?.mode]);
@@ -254,6 +257,10 @@ export default function App() {
                   <i />
                   <span>Gratis menjelajah</span>
                 </div>
+                <NarrationButton
+                  narration="welcome"
+                  label="Dengarkan sambutan"
+                />
                 <div className="subjects">
                   <span className="section-caption">
                     SEDIKIT BERMAIN, BANYAK BELAJAR
@@ -379,6 +386,10 @@ export default function App() {
         <Modal title="Cara bermain" onClose={closeHelp} className="help-modal">
           <div className="eyebrow">PETUNJUK PETUALANG KECIL</div>
           <h2>Belajar sambil menjelajah.</h2>
+          <NarrationButton
+            narration="help-basics"
+            label="Dengarkan cara bermain"
+          />
           <ol className="help-steps">
             <li>
               <span>01</span>
@@ -465,6 +476,16 @@ export default function App() {
               </li>
             )}
           </ol>
+          <NarrationButton
+            narration={`help-${room?.mode ?? "meadow"}`}
+            label="Dengarkan petunjuk mode"
+          />
+          {room?.mode === "homestead" && (
+            <NarrationButton
+              narration="exploration"
+              label="Dengarkan petualangan setelah membangun"
+            />
+          )}
           <button className="button primary full" onClick={closeHelp}>
             Aku mengerti
             <Icon name="check" />

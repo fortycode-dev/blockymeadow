@@ -37,7 +37,7 @@ Pada komputer lokal, browser dapat langsung mengakses Node.js tanpa Nginx. Saat 
 | Bahasa dan build | TypeScript, Vite 6; konfigurasi versi tepat di `package-lock.json` |
 | Backend | Node.js, Express 5, Socket.IO 4 |
 | Grafis | Tekstur pixel art orisinal yang digambar secara prosedural |
-| Audio | Web Audio API untuk musik/SFX; Web Speech API untuk pembacaan soal |
+| Audio | Web Audio API untuk musik/SFX; bundle MP3 Gadis dari edge-tts untuk narasi; Web Speech API sebagai cadangan |
 | Penyimpanan | JSON di disk, state server di RAM, preferensi dan sesi di browser |
 
 ### 2.2 Struktur direktori
@@ -126,6 +126,7 @@ Sebagian besar perintah menggunakan acknowledgment `{ ok: true, data }` atau `{ 
 | Data | Lokasi | Masa berlaku |
 | --- | --- | --- |
 | Bank 120 soal dan kunci jawaban | `server/src/data/question.json` | Tetap ada di disk sampai file diubah |
+| Bundle suara Gadis | `client/public/speech/gadis/` dan manifest di `client/src/game/audio/` | File MP3 statis; dimuat browser saat tombol dengarkan ditekan |
 | Ruangan, anggota, token reconnect | `Map` di RAM Node.js | Selama proses dan keanggotaan ruangan masih aktif |
 | Posisi, skor, percobaan salah, kunci peti, timer | RAM, di dalam sesi pertandingan | Selama sesi aktif; direset saat pertandingan baru |
 | Bagian rumah/benteng, kendaraan, rusa, panah | RAM sesi mode terkait | Tidak bertahan melewati restart server |
@@ -194,7 +195,21 @@ Validasi di Windows:
 npm.cmd run check:questions
 ```
 
-Di Linux, gunakan `npm run check:questions`. Bank soal dimuat saat proses server dimulai: **restart server setelah perubahan**. Perubahan soal saja tidak memerlukan build frontend, tetapi restart tetap mengakhiri ruangan aktif. Frontend tidak boleh diberi akses publik ke file bank soal karena memuat kunci jawaban.
+Di Linux, gunakan `npm run check:questions`. Bank soal dimuat saat proses server dimulai: **restart server setelah perubahan**. Agar suara Gadis sesuai soal baru, jalankan `npm.cmd run speech:generate`, `npm.cmd run speech:check`, lalu build ulang frontend sebelum restart. Tanpa pembaruan bundle, soal baru/berubah memakai suara perangkat sebagai cadangan jika tersedia. Restart tetap mengakhiri ruangan aktif. Frontend tidak boleh diberi akses publik ke file bank soal karena memuat kunci jawaban.
+
+Bundle Gadis menggunakan `id-ID-GadisNeural` untuk seluruh soal dan narasi, termasuk pertanyaan English, dengan kecepatan dikurangi 15%. Tombol dengarkan tersedia untuk sambutan, soal dan tiga pilihan, hasil jawaban, bantuan, dan hasil pertandingan. Tekan kembali untuk menghentikan. Suara mengikuti mute; musik dikecilkan selama pembacaan. Label antarmuka menjelaskan bahwa suara dibuat secara sintetis dengan AI.
+
+Pembuatan bundle memakai [edge-tts](https://github.com/rany2/edge-tts), dengan panduan aksesibilitas dari [speech skill](https://github.com/openai/skills/blob/main/skills/.curated/speech/SKILL.md). Ini tidak memanggil OpenAI API dan tidak memerlukan API key. Untuk membuat atau memperbarui bundle di Windows:
+
+```powershell
+python -m venv .venv-speech
+.\.venv-speech\Scripts\python.exe -m pip install -r scripts/requirements-speech.txt
+npm.cmd run speech:generate
+npm.cmd run speech:check
+npm.cmd run build
+```
+
+Python 3.10+ dan internet hanya diperlukan pada komputer pembuat bundle. Generator membaca soal/pilihan dan `shared/narration.json`, memakai cache berdasarkan isi teks, lalu menulis MP3 serta manifest. Data pemain dan kunci jawaban tidak dikirim untuk sintesis. Jika terhenti, jalankan kembali untuk memakai cache yang telah selesai. Simpan manifest dan MP3 ke Git bersama perubahan soal. Server hosting cukup memakai bundle yang sudah dibuat; tidak membutuhkan Python atau koneksi TTS saat bermain.
 
 ### 3.4 Jika nanti membutuhkan database
 
@@ -264,7 +279,7 @@ Jangan melanjutkan jika `node --version` masih di bawah 22. Node dari repositori
 Jalankan dari folder proyek di PowerShell. Arsip ini mengikutsertakan source, shared types, soal, manifest, lockfile, dan tes; tidak mengirim `node_modules`, cache, maupun hasil build Windows.
 
 ```powershell
-tar -czf blocky-meadow-src.tar.gz package.json package-lock.json tsconfig.json client/src client/index.html client/vite.config.ts server shared tests
+tar -czf blocky-meadow-src.tar.gz package.json package-lock.json tsconfig.json client/src client/public client/index.html client/vite.config.ts server shared scripts tests
 scp .\blocky-meadow-src.tar.gz ubuntu@IP-SERVER:/tmp/blocky-meadow-src.tar.gz
 ```
 
@@ -415,7 +430,7 @@ Kemudian lakukan pengujian browser:
 - Periksa tab Network untuk `/socket.io/`: koneksi WebSocket dapat menunjukkan status 101; polling dapat tetap dipakai sebagai fallback.
 - Uji setiap mode, termasuk pembangunan dan eksplorasi setelah Homestead selesai.
 
-TTS bergantung pada suara yang tersedia di browser/perangkat. Perilaku fullscreen juga dapat berbeda antara browser ponsel. Pemeriksaan `/health` tidak menggantikan pengujian multiplayer tersebut.
+Narasi utama memakai file MP3 Gadis yang ikut dalam hasil build. Cadangan TTS bergantung pada suara yang tersedia di browser/perangkat. Perilaku fullscreen juga dapat berbeda antara browser ponsel. Pemeriksaan `/health` tidak menggantikan pengujian multiplayer tersebut.
 
 ## 6. Pembaruan, backup, dan operasional
 
@@ -446,11 +461,11 @@ sudo -u blockymeadow npm run check:questions
 sudo systemctl restart blocky-meadow
 ```
 
-Lakukan restart hanya setelah validasi berhasil dan setelah memberi tahu pemain bahwa ruangan aktif akan berakhir. Tidak perlu membangun frontend jika hanya isi soal yang berubah.
+Lakukan restart hanya setelah validasi berhasil dan setelah memberi tahu pemain bahwa ruangan aktif akan berakhir. Untuk suara Gadis yang sesuai, buat ulang bundle di komputer pengembangan, lalu unggah manifest dan MP3, build frontend, dan restart. Mengedit JSON langsung tanpa bundle baru hanya menyediakan cadangan TTS perangkat untuk soal yang berubah; tes kelengkapan bundle akan gagal sampai bundle diperbarui.
 
 ### 6.3 Apa yang perlu dibackup
 
-Simpan source, `package.json`, `package-lock.json`, bank soal, konfigurasi Nginx, dan file service systemd. Kelola sertifikat HTTPS sebagai konfigurasi server yang sensitif. `node_modules`, `.npm-cache`, dan hasil build dapat dibuat ulang.
+Simpan source, `package.json`, `package-lock.json`, bank soal, bundle MP3 beserta manifest, konfigurasi Nginx, dan file service systemd. Kelola sertifikat HTTPS sebagai konfigurasi server yang sensitif. `node_modules`, `.npm-cache`, virtual environment Python, dan hasil build dapat dibuat ulang.
 
 Backup file proyek **tidak mencakup progres pertandingan di RAM**. Saat ini tidak tersedia perintah ekspor/restore rumah atau skor aktif.
 

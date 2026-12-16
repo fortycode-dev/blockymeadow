@@ -2,6 +2,15 @@
 
 Completed December 15, 2026.
 
+## Bundled Gadis narration (December 16, 2026)
+
+- Generated **134 MP3s (13.22 MiB)** with edge-tts 7.4.2: all 120 questions including their three choices and 14 welcome/help/feedback/result messages. Voice is `id-ID-GadisNeural`, rate `-15%`, pitch `+0Hz`, including English content as requested. Voice was verified against the live Edge voice list. Guidance was read from the linked OpenAI speech skill; no OpenAI API calls or key were used.
+- Bundle lives in `client/public/speech/gadis/`, with a content/text/hash manifest under `client/src/game/audio/`. Source narration is in `shared/narration.json`. Generation is cached, bounded to three workers and paced below 50 starts/min; interrupted generation resumed successfully, and a second full run reused all 134 clips without synthesis. `speech:check` passed.
+- **67 tests pass** and TypeScript/Vite build passes. New checks validate every current question's exact narration/options, clip path/content hash, bytes, SHA-256, complete key coverage, and absence of answer-index metadata. Seven playback tests cover no-browser-TTS bundle playback, loading/playing/end, restoring BGM, superseded events, cancellation before rejected playback, stale text fallback, single fallback on MP3 failure, missing voices, and cleanup during voice discovery.
+- An isolated Chrome harness verified actual same-origin MP3 playback on touch-enabled 390×844 emulation and desktop layout: welcome, questions, correct/wrong feedback, help, switching narrations without overlap, stop, mute/unmute messaging, answer/dialog cleanup, BGM ducking, and device-fallback disclosure. Fallback voices were mocked only for the failed-MP3 scenario; bundled playback used native HTML audio.
+- Chrome fetched and decoded all 134 production MP3s, confirming audio MIME types, nonzero signals, and durations from 10.54 to 69.67 seconds. No external HTTP requests or page runtime errors occurred. Question and feedback screenshots were visually inspected. Harness/screenshots are ignored under `output/playwright/speech-*`; its browser/server were closed on completion.
+- Physical-device playback, subjective voice/English/accent/Islamic-term pronunciation, and a human listening review of every clip were not performed. Gadis is an Indonesian voice; the UI labels it as synthetic AI speech. New/edited questions require local bundle regeneration, build, and restart for matching Gadis audio. Python/internet are needed only to generate, not to run the existing bundle on a host.
+
 ## Collapsible top information (December 16, 2026)
 
 - Added an always-accessible 44px minimum top-right toggle with Indonesian labels and `aria-expanded`. It hides the site header, timer/quest information, mode progress, leaderboard, and camera toolbar; bottom controls, minimap, activity prompts, and celebrations remain available.

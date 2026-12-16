@@ -11,6 +11,8 @@
     "start": "tsx server/src/index.ts",
     "test": "tsx --test tests/*.test.ts",
     "check:questions": "tsx server/src/checkQuestions.ts",
+    "speech:generate": "node scripts/generate-speech.mjs",
+    "speech:check": "node scripts/generate-speech.mjs --check",
     "format": "prettier --write \"client/src/**/*.{ts,tsx,css}\" \"server/src/**/*.{ts,json}\" \"shared/*.ts\" \"tests/*.ts\""
   },
   "dependencies": {

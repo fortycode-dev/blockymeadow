@@ -4,6 +4,7 @@ import { act, leaveRoom, store } from "../network/store";
 import { audio } from "../game/audio/AudioManager";
 import { Modal } from "./Modal";
 import { AvatarView, Icon } from "./Icons";
+import { NarrationButton } from "./SpeechButton";
 export function VictoryModal({
   room,
   playerId,
@@ -52,6 +53,10 @@ export function VictoryModal({
             ? `${leaders.map((p) => p.name).join(" & ")} berbagi juara!`
             : `${leaders[0].name} mengumpulkan poin terbanyak!`}
       </p>
+      <NarrationButton
+        narration="victory"
+        label="Dengarkan pesan petualangan"
+      />
       <div className="podium">
         {players.map((p, i) => {
           const rank =

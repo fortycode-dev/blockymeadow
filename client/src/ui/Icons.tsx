@@ -20,6 +20,7 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
       </>
     ),
     plus: <path d="M12 5v14M5 12h14" />,
+    stop: <rect x="6" y="6" width="12" height="12" rx="2" />,
     "panel-expand": (
       <>
         <rect x="3" y="3" width="18" height="18" rx="3" />

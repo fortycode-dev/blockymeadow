@@ -10,3 +10,7 @@ output/
 *.pem
 *.key
 blocky-meadow-src.tar.gz
+.venv-speech/
+.pip-cache/
+__pycache__/
+*.part

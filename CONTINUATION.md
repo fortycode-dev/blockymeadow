@@ -38,6 +38,15 @@
 - Original game server may still be running on port 3002 with the earlier backend. Fishing requires a Node server restart and browser refresh. Tested the updated backend on temporary port 3003; QA browser closed and temporary server stopped. User's port-3002 game was left untouched. Use `npm.cmd start` in PowerShell (npm.ps1 is blocked by the user's execution policy).
 - Port 3001 belongs to a different existing project; do not touch it. No Git repository was present; no commits were made.
 
+## Gadis speech bundle (December 16, 2026)
+- Uses edge-tts 7.4.2 with id-ID-GadisNeural, -15% rate, +0Hz pitch. OpenAI speech skill guidance was read for accessibility/disclosure; no OpenAI API/key is used.
+- 120 question/three-option narrations and 14 common messages are bundled under client/public/speech/gadis; content/hash manifest lives in client/src/game/audio/gadis-manifest.json. Commit both MP3s and manifest.
+- shared/narration.json contains curated common messages. shared/speech.ts formats question audio text and keys. New SpeechPlayer handles one clip at a time, stale-text browser fallback, loading/error/cancellation races, and BGM ducking. SpeechButton exposes listen/stop and synthetic AI disclosure.
+- Listening buttons are present on welcome, questions/fishing, answer feedback, help, and victory. Narration is explicitly triggered and respects mute; cancel/answer/screen changes/tab hiding stop playback.
+- Python is needed only to regenerate, not to run/build/deploy the existing bundle. Local .venv-speech and .pip-cache are ignored. npm run speech:generate auto-selects local Python, caches finished clips, and publishes the manifest only when all jobs succeed. npm run speech:check validates offline. New TS bundle test checks all MP3 hashes and current question text without Python.
+- After editing questions: check:questions, speech:generate, speech:check, test, build, then restart server. Do not deploy partial audio output. Never expose the original question.json with correctIndex as a public asset.
+- Completed: 134 MP3s / 13.22 MiB, speech:check + final build + all 67 tests pass. Chrome decoded every MP3 and confirmed nonzero audio; real welcome/question/correct/wrong/help playback, mute/stop/ducking/dialog cleanup and failed-MP3 fallback passed in isolated output/playwright/speech-browser.ts. No page errors/external requests. Production server was left untouched. Human pronunciation/full listening and physical phones are unverified.
+
 ## Environment notes
 - Windows PowerShell 5.1. Never use Get-Content/WriteAllText to rewrite UTF-8 files without explicit UTF8 (it corrupts emoji). Use apply_patch or Python UTF8.
 - npm default cache is outside sandbox. Use `npm.cmd --cache .npm-cache` for installs/npx; .npm-cache is ignored.

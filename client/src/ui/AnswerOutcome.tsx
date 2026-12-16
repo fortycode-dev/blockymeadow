@@ -3,6 +3,7 @@ import { FISH_NAMES } from "../../../shared/types";
 import { act, openItem, store } from "../network/store";
 import { Modal } from "./Modal";
 import { FishView, Icon } from "./Icons";
+import { NarrationButton } from "./SpeechButton";
 
 export function AnswerOutcome() {
   const result = store.get().outcome!;
@@ -64,6 +65,24 @@ export function AnswerOutcome() {
               ? "Kamu sudah mencoba 3 kali di peti ini. Temanmu masih boleh menjawabnya."
               : `Masih ada ${3 - result.wrongAttempts} kesempatan di peti ini. Boleh diskusikan dengan orang tua, ya.`}
       </p>
+      <NarrationButton
+        label="Dengarkan hasil jawaban"
+        narration={
+          fishing
+            ? result.correct
+              ? "fish-caught"
+              : "fish-escaped"
+            : result.correct
+              ? result.earnedItem
+                ? "earned-material"
+                : result.earnedBlock
+                  ? "earned-block"
+                  : "correct"
+              : result.blocked
+                ? "blocked"
+                : "incorrect"
+        }
+      />
       {fishing && (
         <button
           className="button primary full"

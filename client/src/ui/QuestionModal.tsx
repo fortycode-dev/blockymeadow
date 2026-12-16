@@ -9,12 +9,13 @@ import { act, closeQuestion, store } from "../network/store";
 import { audio } from "../game/audio/AudioManager";
 import { Modal } from "./Modal";
 import { Icon } from "./Icons";
+import { SpeechButton } from "./SpeechButton";
+import { questionSpeechKey, questionSpeechText } from "../../../shared/speech";
 
 export function QuestionModal({ session }: { session: QuestionSession }) {
   const [busy, setBusy] = useState(false),
     [selected, setSelected] = useState<number | null>(null);
-  const [remaining, setRemaining] = useState(120),
-    [speechNote, setSpeechNote] = useState("");
+  const [remaining, setRemaining] = useState(120);
   const q = session.question,
     category = CATEGORIES[q.category];
   const fishing = session.source === "fishing";
@@ -74,20 +75,6 @@ export function QuestionModal({ session }: { session: QuestionSession }) {
     } else setSelected(null);
     setBusy(false);
   }
-  function speak() {
-    setSpeechNote("");
-    const text = `${q.question}. ${q.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join(". ")}`;
-    if (
-      !audio.speak(text, q.ttsLang, () =>
-        setSpeechNote("Suara belum tersedia. Minta orang tua membacakan, ya."),
-      )
-    )
-      setSpeechNote(
-        audio.settings.muted
-          ? "Nyalakan suara untuk mendengarkan."
-          : "Suara belum tersedia di perangkat ini. Minta orang tua membacakan, ya.",
-      );
-  }
   return (
     <Modal
       title={fishing ? "Pertanyaan memancing" : "Pertanyaan peti"}
@@ -112,15 +99,13 @@ export function QuestionModal({ session }: { session: QuestionSession }) {
         {DIFFICULTIES[q.difficulty].label} <span>•</span> Yuk, pikirkan bersama!
       </div>
       <h2 lang={q.ttsLang.slice(0, 2)}>{q.question}</h2>
-      <button className="listen-button" onClick={speak} disabled={busy}>
-        <Icon name="sound" />
-        Dengarkan soal & pilihan
-      </button>
-      {speechNote && (
-        <p className="muted" role="status">
-          {speechNote}
-        </p>
-      )}
+      <SpeechButton
+        speechKey={questionSpeechKey(q.id)}
+        text={questionSpeechText(q)}
+        lang={q.ttsLang}
+        label="Dengarkan soal & pilihan"
+        disabled={busy}
+      />
       <div className="answer-options">
         {q.options.map((option, index) => (
           <button

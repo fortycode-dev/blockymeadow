@@ -1,0 +1,812 @@
+{
+  "version": 1,
+  "voice": "id-ID-GadisNeural",
+  "rate": "-15%",
+  "pitch": "+0Hz",
+  "clips": {
+    "question:math_e_01": {
+      "text": "Ada 2 apel ditambah 1 apel. Berapa jumlah semuanya?\nPilihan A. 2.\nPilihan B. 3.\nPilihan C. 4.",
+      "file": "speech/gadis/d5bcef1d5f5acb2fe7df51b1.mp3",
+      "bytes": 94752,
+      "sha256": "539c3fd1fb3087b1b3507f8976925e8ac8ca9aba0b63181d4344808a21af3188"
+    },
+    "question:math_e_02": {
+      "text": "Ada berapa bintang di sini?\nPilihan A. 4.\nPilihan B. 3.\nPilihan C. 5.",
+      "file": "speech/gadis/3a45b988c00c9062771aa3c4.mp3",
+      "bytes": 73440,
+      "sha256": "fddd74cd260cde19b302ef38b6b7e917a81c5b093f0a7ee48347d6c1b2681cbc"
+    },
+    "question:math_e_03": {
+      "text": "Angka apa yang datang setelah 3?\nPilihan A. 2.\nPilihan B. 5.\nPilihan C. 4.",
+      "file": "speech/gadis/37d9a66c8ed145154eed3372.mp3",
+      "bytes": 74736,
+      "sha256": "5ab6ad98c518fc4251267005d60d64c6558bc157c98f97827fd70dcb5ac6c0f4"
+    },
+    "question:math_e_04": {
+      "text": "Bentuk apa yang memiliki tiga sisi?\nPilihan A. Lingkaran.\nPilihan B. Segitiga.\nPilihan C. Persegi.",
+      "file": "speech/gadis/34edd2d71e30f861c0f505d8.mp3",
+      "bytes": 81792,
+      "sha256": "4e900306ff7e199251eeb350396de5fc8c3276a58cf8b55de476cf9c0a8d2064"
+    },
+    "question:math_e_05": {
+      "text": "Satu ditambah satu sama dengan berapa?\nPilihan A. 2.\nPilihan B. 1.\nPilihan C. 3.",
+      "file": "speech/gadis/08d20a45122ab25eee457315.mp3",
+      "bytes": 78480,
+      "sha256": "32b92857f6b987a539680891f547e4073aac73775c9dacca16842509d45f5577"
+    },
+    "question:math_m_01": {
+      "text": "Ada 5 bunga. Kamu menanam 3 bunga lagi. Sekarang ada berapa?\nPilihan A. 7.\nPilihan B. 9.\nPilihan C. 8.",
+      "file": "speech/gadis/e4896faf393af45aa925e748.mp3",
+      "bytes": 111600,
+      "sha256": "155c516302c3234848e168f518764e4b9a5e7642bcb5dbbed22a81cdf97c2b52"
+    },
+    "question:math_m_02": {
+      "text": "Ada 7 pisang. Dua dimakan. Berapa pisang yang tersisa?\nPilihan A. 4.\nPilihan B. 5.\nPilihan C. 6.",
+      "file": "speech/gadis/390c18addc6ee1b2ed49bfa9.mp3",
+      "bytes": 103536,
+      "sha256": "6ca65ac01cf0981cdf4f9dfebc34a5f60db7e646c15db7aa2264049569529c32"
+    },
+    "question:math_m_03": {
+      "text": "Angka mana yang paling besar?\nPilihan A. 12.\nPilihan B. 8.\nPilihan C. 10.",
+      "file": "speech/gadis/82ec89000c17a7df2b1a07c7.mp3",
+      "bytes": 78048,
+      "sha256": "2a1e9c76d35c2e47993978bcbf0327c33ea1ea47e275a2d74abfbef0c3489607"
+    },
+    "question:math_m_04": {
+      "text": "Lengkapi pola: 2, 4, 6, ...\nPilihan A. 7.\nPilihan B. 10.\nPilihan C. 8.",
+      "file": "speech/gadis/e67c295c35b43a344f0947cd.mp3",
+      "bytes": 91872,
+      "sha256": "e7a57d92ed882f51ce20dc02531f316644d09a9f1cc7b1d8ac882baf77f72366"
+    },
+    "question:math_m_05": {
+      "text": "Persegi mempunyai berapa sisi?\nPilihan A. 3.\nPilihan B. 4.\nPilihan C. 5.",
+      "file": "speech/gadis/3084f3d74c3c794e72c9eee9.mp3",
+      "bytes": 74880,
+      "sha256": "29cc575ddb0219095c5fb15b03ae5c9becf898083519bb09d6f65470bafc5deb"
+    },
+    "question:math_h_01": {
+      "text": "Ada 3 keranjang. Setiap keranjang berisi 4 apel. Berapa jumlah apelnya?\nPilihan A. 12.\nPilihan B. 7.\nPilihan C. 10.",
+      "file": "speech/gadis/a62bed4234c3c89f7280c93a.mp3",
+      "bytes": 119088,
+      "sha256": "45e798c2a62a45e5532015d67a9ef83bd9b132c39ec4066684f25e4cd986d260"
+    },
+    "question:math_h_02": {
+      "text": "Dua belas kue dibagi rata kepada 3 anak. Setiap anak mendapat berapa?\nPilihan A. 3.\nPilihan B. 6.\nPilihan C. 4.",
+      "file": "speech/gadis/ae9ab6a4d24721fa9239df31.mp3",
+      "bytes": 101232,
+      "sha256": "1c3d5457de67b81210048318dad673f1803a606947e01d01d921bf8aafaebe69"
+    },
+    "question:math_h_03": {
+      "text": "Berapa hasil 15 dikurangi 7?\nPilihan A. 7.\nPilihan B. 8.\nPilihan C. 9.",
+      "file": "speech/gadis/52a6fb996b4d8bff2ed124e0.mp3",
+      "bytes": 81360,
+      "sha256": "e2db552ce34fc9c356b581122e359a5aaa24d304656c6d7a77939f04d7f6aee3"
+    },
+    "question:math_h_04": {
+      "text": "Setengah dari 10 adalah berapa?\nPilihan A. 5.\nPilihan B. 2.\nPilihan C. 8.",
+      "file": "speech/gadis/8e827d4f6545fe5c0ee73b19.mp3",
+      "bytes": 78048,
+      "sha256": "6c6a24fb5ec616aa44ae09957dbd5800232efac95e635202a34cc99a70cac7a2"
+    },
+    "question:math_h_05": {
+      "text": "Lengkapi pola: 5, 10, 15, ...\nPilihan A. 16.\nPilihan B. 25.\nPilihan C. 20.",
+      "file": "speech/gadis/86d496aa9e945d0086a41d9a.mp3",
+      "bytes": 102672,
+      "sha256": "56e802e176992111774b12229799d5765b305511b20538e89899de638584cdca"
+    },
+    "question:english_e_01": {
+      "text": "What animal says meow?\nPilihan A. Dog.\nPilihan B. Cat.\nPilihan C. Bird.",
+      "file": "speech/gadis/743a0480a748880e9b65b252.mp3",
+      "bytes": 66528,
+      "sha256": "fa2cd130f56ac5d8fdd6a9cff0c278da8a7163df084c61f39a14314452af9336"
+    },
+    "question:english_e_02": {
+      "text": "What color is this heart?\nPilihan A. Red.\nPilihan B. Blue.\nPilihan C. Green.",
+      "file": "speech/gadis/9badab35d0a3edfd607a86d9.mp3",
+      "bytes": 66240,
+      "sha256": "4f892e1a3d7302ebd463a72216b2c2c9c75681fb65d02c57c567ed8da7a79bc1"
+    },
+    "question:english_e_03": {
+      "text": "Which word means apel?\nPilihan A. Banana.\nPilihan B. Orange.\nPilihan C. Apple.",
+      "file": "speech/gadis/a7c8c9b2b9b281cf62556c45.mp3",
+      "bytes": 71712,
+      "sha256": "381f6d4fcf5fc654b27cd80d54eaf6486733799793527b77a9ef8c497a319f62"
+    },
+    "question:english_e_04": {
+      "text": "Which word means satu?\nPilihan A. Two.\nPilihan B. One.\nPilihan C. Three.",
+      "file": "speech/gadis/22d4acc363095a91ce3b396b.mp3",
+      "bytes": 65088,
+      "sha256": "aab16ee907cf30d9efada210bc07b89e95d808fe16769df9ca948f1db63684c1"
+    },
+    "question:english_e_05": {
+      "text": "What do we say when we meet a friend?\nPilihan A. Hello.\nPilihan B. Goodbye.\nPilihan C. Good night.",
+      "file": "speech/gadis/fe02af63ee3170db277a231c.mp3",
+      "bytes": 76032,
+      "sha256": "08fa6bcc6411c1bfecde456f87d80ae21bbfdb4eddb9cd0b9ee3f21219e53d7a"
+    },
+    "question:english_m_01": {
+      "text": "Which animal can fly?\nPilihan A. Cat.\nPilihan B. Fish.\nPilihan C. Bird.",
+      "file": "speech/gadis/ee8486138bda96fd8aae14ac.mp3",
+      "bytes": 67392,
+      "sha256": "5078fcc3f5287a5ce05bb3e8d59702143e699777e295967f3a7566c82706eabf"
+    },
+    "question:english_m_02": {
+      "text": "What is the opposite of big?\nPilihan A. Tall.\nPilihan B. Small.\nPilihan C. Long.",
+      "file": "speech/gadis/32f492d914b43bf2287b6003.mp3",
+      "bytes": 67968,
+      "sha256": "3d8d7f3cbcb8be3d5ddd489e3021eb4cf01b894558d4e96adb586008ed7fcb02"
+    },
+    "question:english_m_03": {
+      "text": "Complete the sentence: I drink ...\nPilihan A. Water.\nPilihan B. A chair.\nPilihan C. A pencil.",
+      "file": "speech/gadis/20ae6ceac6ec8d49e2e41a48.mp3",
+      "bytes": 79488,
+      "sha256": "2a61d20b9116eb87fc6f1d5fd32489243168dd8f58032643e53c25696f8434a8"
+    },
+    "question:english_m_04": {
+      "text": "What do we say after someone helps us?\nPilihan A. Good night.\nPilihan B. Goodbye.\nPilihan C. Thank you.",
+      "file": "speech/gadis/8d8d2a038865a65640e064c2.mp3",
+      "bytes": 79632,
+      "sha256": "947682de8c4f4c4c06e59719bd5ec6f139cb056dca967a010747dd6cb1138fe8"
+    },
+    "question:english_m_05": {
+      "text": "Which word means buku?\nPilihan A. Bag.\nPilihan B. Book.\nPilihan C. Ball.",
+      "file": "speech/gadis/8bbe7c329c9a88b86a6fedaa.mp3",
+      "bytes": 63216,
+      "sha256": "f4025de3fe0fe9ba069fef8c5beddf47941d10bd8e9e6ec2732308b2439bd6e6"
+    },
+    "question:english_h_01": {
+      "text": "Complete the sentence: She ... a red hat.\nPilihan A. Has.\nPilihan B. Have.\nPilihan C. Are.",
+      "file": "speech/gadis/e5752caa64d097a46ce58e05.mp3",
+      "bytes": 83088,
+      "sha256": "660a6008519ed98c88ce314a5c8fd668f0c35a6ac2068c44ec174c96c0a58d73"
+    },
+    "question:english_h_02": {
+      "text": "One cat, two ...\nPilihan A. Cates.\nPilihan B. Cat.\nPilihan C. Cats.",
+      "file": "speech/gadis/4470b39f9d3239d4bfe63e7a.mp3",
+      "bytes": 67680,
+      "sha256": "f34106e70eb7f125cba248c6a7979216db2bb982e5e58991f2161239ab0c18a6"
+    },
+    "question:english_h_03": {
+      "text": "Which sentence is correct?\nPilihan A. I likes apples..\nPilihan B. I like apples..\nPilihan C. I liking apples..",
+      "file": "speech/gadis/8abc4c38f74d721cfacec9f5.mp3",
+      "bytes": 116928,
+      "sha256": "7218393f2cb6b9506f46b2cdf69568951618403a2324a9acf9daf6c6efdc20fb"
+    },
+    "question:english_h_04": {
+      "text": "What day comes after Monday?\nPilihan A. Tuesday.\nPilihan B. Sunday.\nPilihan C. Friday.",
+      "file": "speech/gadis/5d00093fdf8c522b653c1fa6.mp3",
+      "bytes": 72864,
+      "sha256": "4b22f2272a7352b1f0cb85a5878890a8c78082d1a3502629dfe6d514613052ad"
+    },
+    "question:english_h_05": {
+      "text": "Complete the sentence: The birds ... in the sky.\nPilihan A. Swim.\nPilihan B. Read.\nPilihan C. Fly.",
+      "file": "speech/gadis/2b3c5dc20155af81d8cfa983.mp3",
+      "bytes": 81072,
+      "sha256": "0be98e238ddd838ab4f4a0a9a03f53509ad2de7c683f88d46532d4aec20d7eaa"
+    },
+    "question:akhlak_e_01": {
+      "text": "Teman memberi kamu hadiah. Apa yang kamu ucapkan?\nPilihan A. Pergi sana.\nPilihan B. Terima kasih.\nPilihan C. Aku marah.",
+      "file": "speech/gadis/ce77282cd2762cf2a20ecc69.mp3",
+      "bytes": 114768,
+      "sha256": "e5a86f3d3d25f4d13f8364b838c6228be90bbd2bb2d5ee8944b9500709db732d"
+    },
+    "question:akhlak_e_02": {
+      "text": "Kamu tidak sengaja menyenggol teman. Apa yang sebaiknya kamu katakan?\nPilihan A. Maaf, ya.\nPilihan B. Salah kamu.\nPilihan C. Tidak peduli.",
+      "file": "speech/gadis/72adc65414726616808c63ea.mp3",
+      "bytes": 124992,
+      "sha256": "3e3468f6a648ee6e52492cfffb10450702670df259fe387b048ec2db3741d80a"
+    },
+    "question:akhlak_e_03": {
+      "text": "Di mana kita membuang sampah?\nPilihan A. Di sungai.\nPilihan B. Di lantai.\nPilihan C. Di tempat sampah.",
+      "file": "speech/gadis/c039bcc2575cbc43c1bffba9.mp3",
+      "bytes": 81504,
+      "sha256": "484ff8ec02e16b7b06896313c41e6f49fe0cb4af07f279b281ac62da1f2740f0"
+    },
+    "question:akhlak_e_04": {
+      "text": "Bagaimana cara menyayangi kucing?\nPilihan A. Menarik ekornya.\nPilihan B. Mengelusnya dengan lembut.\nPilihan C. Mengejarnya.",
+      "file": "speech/gadis/c3700dbdce5473cd66008b56.mp3",
+      "bytes": 91584,
+      "sha256": "2ed16496b4a249fba2f54d74fcfb748129c289a4639748549dbbee12959bb167"
+    },
+    "question:akhlak_e_05": {
+      "text": "Setelah bermain, apa yang kita lakukan dengan mainan?\nPilihan A. Merapikannya.\nPilihan B. Melemparkannya.\nPilihan C. Membiarkannya di jalan.",
+      "file": "speech/gadis/8de97f755c2399cb95cda750.mp3",
+      "bytes": 99936,
+      "sha256": "f42cb463992f196f3764e3d80f8f0597291292a28135d46635fcf35ef03da1f6"
+    },
+    "question:akhlak_m_01": {
+      "text": "Teman belum mendapat giliran bermain. Apa yang baik dilakukan?\nPilihan A. Bermain terus sendiri.\nPilihan B. Menyembunyikan mainan.\nPilihan C. Bergantian dengan teman.",
+      "file": "speech/gadis/863c874ec574d2dc839cded9.mp3",
+      "bytes": 115056,
+      "sha256": "be7bda8e0d9a46c17a31429017f4c37d181d1d78e7d512475c98a2e0933f3493"
+    },
+    "question:akhlak_m_02": {
+      "text": "Kamu ingin meminjam pensil teman. Apa yang kamu lakukan dahulu?\nPilihan A. Langsung mengambil.\nPilihan B. Meminta izin.\nPilihan C. Menyembunyikannya.",
+      "file": "speech/gadis/39cfb63008d87a8f6a1a016e.mp3",
+      "bytes": 112176,
+      "sha256": "1db23487ccd528a08f81b7bf766e6b446430c5f1f76c52b3b23940d8341296f0"
+    },
+    "question:akhlak_m_03": {
+      "text": "Kamu menumpahkan air. Apa sikap yang bertanggung jawab?\nPilihan A. Mengaku dan membantu membersihkan.\nPilihan B. Menyalahkan teman.\nPilihan C. Pergi diam-diam.",
+      "file": "speech/gadis/1a669a98e6cc81cf58d5bb68.mp3",
+      "bytes": 117936,
+      "sha256": "0712b7ae6c2d68dae71f47654b8016c99a02af9553d5398b0fbc6085160fb643"
+    },
+    "question:akhlak_m_04": {
+      "text": "Teman sedang bercerita. Bagaimana kita mendengarkan?\nPilihan A. Memotong pembicaraan.\nPilihan B. Berteriak.\nPilihan C. Mendengarkan dengan perhatian.",
+      "file": "speech/gadis/00ea633f43689aac66dd2242.mp3",
+      "bytes": 112608,
+      "sha256": "678a54cf9ea599f4a6b173366e7b7658c46d1cc3e80f125689f31c3fed1d7d39"
+    },
+    "question:akhlak_m_05": {
+      "text": "Apa yang sebaiknya kita lakukan sebelum makan?\nPilihan A. Bermain lumpur.\nPilihan B. Mencuci tangan.\nPilihan C. Memegang sepatu.",
+      "file": "speech/gadis/e0926361fa03eb52a86f5141.mp3",
+      "bytes": 93456,
+      "sha256": "1a3d2562273ecaafa8c1d617d05c2086627f2d51e07bbf964dca62ea2be9b2b2"
+    },
+    "question:akhlak_h_01": {
+      "text": "Kamu menemukan uang di kelas. Apa yang sebaiknya dilakukan?\nPilihan A. Menyerahkannya kepada guru.\nPilihan B. Menyimpannya diam-diam.\nPilihan C. Membelanjakannya.",
+      "file": "speech/gadis/a8008798fea527fe288c0c18.mp3",
+      "bytes": 119520,
+      "sha256": "62bfe105454826b62c1622a784d64f4172f4a3becc1f572a52c261ddc335e733"
+    },
+    "question:akhlak_h_02": {
+      "text": "Temanmu kalah dan sedih. Bagaimana kamu menunjukkan kepedulian?\nPilihan A. Mengejeknya.\nPilihan B. Meninggalkannya.\nPilihan C. Menyemangatinya dengan baik.",
+      "file": "speech/gadis/7d8f8335dd1cad144a903f61.mp3",
+      "bytes": 113616,
+      "sha256": "16f790efdbe40c29ab1ccb900984fb5a027f7f4b3ae48544ce361a68d9c58fd8"
+    },
+    "question:akhlak_h_03": {
+      "text": "Kamu berjanji mengembalikan buku hari ini. Apa yang menunjukkan amanah?\nPilihan A. Melupakan janji.\nPilihan B. Mengembalikannya sesuai janji.\nPilihan C. Menyembunyikan buku.",
+      "file": "speech/gadis/cddcb16d1360c308ae28fb3c.mp3",
+      "bytes": 121104,
+      "sha256": "2c385fd226f9140fd8817d0e1c4984809d253b102dd00e26c5403bfbfa066b6f"
+    },
+    "question:akhlak_h_04": {
+      "text": "Teman mempunyai pendapat berbeda saat memilih permainan. Apa yang baik dilakukan?\nPilihan A. Berdiskusi dan saling menghargai.\nPilihan B. Memaksakan pilihan sendiri.\nPilihan C. Mengejek pendapatnya.",
+      "file": "speech/gadis/1f1e0e6f2e50b796d2edb9a5.mp3",
+      "bytes": 133344,
+      "sha256": "39d8f9f4cfc6e08b66d78588aaf403d9bb56d4dda450c24a382bcb6f16a4f7bf"
+    },
+    "question:akhlak_h_05": {
+      "text": "Kamu melihat teman diejek. Apa tindakan yang membantu?\nPilihan A. Ikut mengejek.\nPilihan B. Merekam untuk menertawakan.\nPilihan C. Mendampingi teman dan meminta bantuan guru.",
+      "file": "speech/gadis/3b10477bfd8b1de54010d58b.mp3",
+      "bytes": 120240,
+      "sha256": "1be4e78cdd90e8dec55f0c191a5b44e1f86652d2e3869e6c36f7147bf0d2ee60"
+    },
+    "question:agama_e_01": {
+      "text": "Siapakah Tuhan kita dalam agama Islam?\nPilihan A. Matahari.\nPilihan B. Allah.\nPilihan C. Bulan.",
+      "file": "speech/gadis/811e400e5c2415553151f5b8.mp3",
+      "bytes": 90000,
+      "sha256": "0f29aed3d16c26dcc9179409c1d221dc63ad5aaebbe96e1a50ba3824ee1f929f"
+    },
+    "question:agama_e_02": {
+      "text": "Apa yang kita ucapkan sebelum mulai makan?\nPilihan A. Bismillah.\nPilihan B. Selamat malam.\nPilihan C. Selamat tinggal.",
+      "file": "speech/gadis/4ca28e2174ffc2d95ef420c2.mp3",
+      "bytes": 105840,
+      "sha256": "b1eff76fec5918246cbf5bfa7fc77932d12e0732e185a98155cd853c3c14017d"
+    },
+    "question:agama_e_03": {
+      "text": "Apa nama kitab suci umat Islam?\nPilihan A. Buku gambar.\nPilihan B. Kamus.\nPilihan C. Al-Qur'an.",
+      "file": "speech/gadis/515246baaa014172f02791ad.mp3",
+      "bytes": 83952,
+      "sha256": "d6fdd8d049fd12014f2350ace024c1c2a4a86721cc8d9b7fafe52978ec8e7a3d"
+    },
+    "question:agama_e_04": {
+      "text": "Apa ucapan salam dalam Islam?\nPilihan A. Selamat tidur.\nPilihan B. Assalamu'alaikum.\nPilihan C. Sampai besok.",
+      "file": "speech/gadis/d3f8db4911a741d6198df99e.mp3",
+      "bytes": 104976,
+      "sha256": "758e4c5fdb642feee80b78f7534318527d48d19926213b3b30d6a3c809fe7401"
+    },
+    "question:agama_e_05": {
+      "text": "Apa yang kita ucapkan untuk bersyukur kepada Allah?\nPilihan A. Alhamdulillah.\nPilihan B. Selamat jalan.\nPilihan C. Selamat sore.",
+      "file": "speech/gadis/e626f0d9c4598a34d002df45.mp3",
+      "bytes": 118224,
+      "sha256": "01a6f2c9d5f2723f8e4ab8c1c3dfb70fe7ac148460370bebb9cfbd3de2fd2f4e"
+    },
+    "question:agama_m_01": {
+      "text": "Berapa kali salat wajib dalam sehari?\nPilihan A. Tiga kali.\nPilihan B. Empat kali.\nPilihan C. Lima kali.",
+      "file": "speech/gadis/b41f4fb0b2790b35f62915c5.mp3",
+      "bytes": 107568,
+      "sha256": "64574c4df8662a829c7a620883243181a36da0909ed55968b25b7d55fa158edd"
+    },
+    "question:agama_m_02": {
+      "text": "Pada bulan apa umat Islam menjalankan puasa wajib?\nPilihan A. Syawal.\nPilihan B. Ramadan.\nPilihan C. Muharam.",
+      "file": "speech/gadis/85ae3bc309ecaf1f14f32ba5.mp3",
+      "bytes": 87264,
+      "sha256": "174df02485e16ebfb8569582a326c899a4765e2eb86bfc8c17491352c27d7d97"
+    },
+    "question:agama_m_03": {
+      "text": "Apa yang dilakukan untuk bersuci sebelum salat ketika tersedia air?\nPilihan A. Berwudu.\nPilihan B. Bermain air.\nPilihan C. Menyiram tanaman.",
+      "file": "speech/gadis/37b070c6b1a3c6793dac0b2a.mp3",
+      "bytes": 99792,
+      "sha256": "2f0a8d16ccaca20022f0cd2763b54b16e9c277b8af70b009ddc5f7c64c2ea65d"
+    },
+    "question:agama_m_04": {
+      "text": "Siapakah nabi terakhir dalam Islam?\nPilihan A. Nabi Musa.\nPilihan B. Nabi Nuh.\nPilihan C. Nabi Muhammad.",
+      "file": "speech/gadis/6a0b1f63fb3efd28532ee672.mp3",
+      "bytes": 85680,
+      "sha256": "f603f04c75d48c694ae1ae42c365989c4c5cccd61e3420acb03484aa089c94a2"
+    },
+    "question:agama_m_05": {
+      "text": "Ke arah mana umat Islam menghadap saat salat?\nPilihan A. Ke arah mana saja.\nPilihan B. Kiblat.\nPilihan C. Ke arah laut.",
+      "file": "speech/gadis/fa77f1a0b85250d65fc8cd5f.mp3",
+      "bytes": 91584,
+      "sha256": "c372ebc39fc5d09dd334b18988aada65f153f436cc0b2715cca11a49a6e4afc4"
+    },
+    "question:agama_h_01": {
+      "text": "Berapa jumlah rukun Islam?\nPilihan A. Lima.\nPilihan B. Enam.\nPilihan C. Tujuh.",
+      "file": "speech/gadis/5f40d230385a0cd1a6fcaa05.mp3",
+      "bytes": 94032,
+      "sha256": "c7c9f4eb77df40966de0b319da84163dc1c9a3500517cc1cef0fc04e0c5afff0"
+    },
+    "question:agama_h_02": {
+      "text": "Berapa jumlah rukun iman?\nPilihan A. Lima.\nPilihan B. Tujuh.\nPilihan C. Enam.",
+      "file": "speech/gadis/8a7f45975486c2116c0cb484.mp3",
+      "bytes": 93600,
+      "sha256": "1461bf76ebfea51cd48351cce10187cca4bd7e9c2952660f0bf798cc2b64d514"
+    },
+    "question:agama_h_03": {
+      "text": "Salat Subuh terdiri dari berapa rakaat?\nPilihan A. Tiga.\nPilihan B. Dua.\nPilihan C. Empat.",
+      "file": "speech/gadis/62b88a6caee546cbeda543fa.mp3",
+      "bytes": 96912,
+      "sha256": "0915d8d54664c6479c42a3dfb75cdb2fa685e85bcc21230380f42843be2972c1"
+    },
+    "question:agama_h_04": {
+      "text": "Apa nama hari raya setelah bulan Ramadan?\nPilihan A. Idulfitri.\nPilihan B. Iduladha.\nPilihan C. Tahun Baru Hijriah.",
+      "file": "speech/gadis/fe6868f4283fdaf509d1aed9.mp3",
+      "bytes": 101664,
+      "sha256": "09540fca1970b7f038e84639bbb370ad520ae34bcd17a90abbc84a1f411281b7"
+    },
+    "question:agama_h_05": {
+      "text": "Malaikat siapakah yang menyampaikan wahyu kepada para nabi?\nPilihan A. Mikail.\nPilihan B. Israfil.\nPilihan C. Jibril.",
+      "file": "speech/gadis/36f1151ea3e526f93dee7b2f.mp3",
+      "bytes": 90432,
+      "sha256": "1bd7222037ac7b143496ca16c77d16b22ac712c41d95c5243fcd964db1090f1a"
+    },
+    "question:math_e_06": {
+      "text": "Ada berapa ikan di sini?\nPilihan A. 2.\nPilihan B. 3.\nPilihan C. 4.",
+      "file": "speech/gadis/fff416417615a32453324f5b.mp3",
+      "bytes": 70992,
+      "sha256": "caca37a739f9988bf2a97564037ac054a3d419f7dc3a263cddf37c17e1971b9b"
+    },
+    "question:math_e_07": {
+      "text": "Bentuk roda sepeda seperti apa?\nPilihan A. Lingkaran.\nPilihan B. Segitiga.\nPilihan C. Persegi.",
+      "file": "speech/gadis/e3413657edeca8d8da3658b0.mp3",
+      "bytes": 80928,
+      "sha256": "d15eabd7d66c52ba9497f3876ddc1ce35a99fa00fd9cb4ace31b0f8e6baa4964"
+    },
+    "question:math_e_08": {
+      "text": "Ada 3 wortel. Satu dimakan kelinci. Berapa yang tersisa?\nPilihan A. 1.\nPilihan B. 3.\nPilihan C. 2.",
+      "file": "speech/gadis/a704b9453925b03441ea3b36.mp3",
+      "bytes": 105696,
+      "sha256": "5425a675fdcdcb3e4a44ccff3dc8382c7e3c18447dad8dffd0ce1875d43f19d4"
+    },
+    "question:math_e_09": {
+      "text": "Angka mana yang lebih kecil dari 3?\nPilihan A. 4.\nPilihan B. 2.\nPilihan C. 5.",
+      "file": "speech/gadis/814e521e00acc21f43eee338.mp3",
+      "bytes": 75744,
+      "sha256": "e94d177282b4136383dc6c8c947f242c0ca2b1c8794195d1f6bc4e6ef317db0e"
+    },
+    "question:math_e_10": {
+      "text": "Kita mempunyai berapa tangan?\nPilihan A. 2.\nPilihan B. 1.\nPilihan C. 3.",
+      "file": "speech/gadis/d321c66ead867ccc6aa68342.mp3",
+      "bytes": 72000,
+      "sha256": "65adbdeb6392bcf5d1713cae4b4b890714e0b2bb896707108fb2a774a8ef771f"
+    },
+    "question:math_m_06": {
+      "text": "Ada 4 ikan biru dan 6 ikan emas. Berapa jumlah ikan semuanya?\nPilihan A. 8.\nPilihan B. 9.\nPilihan C. 10.",
+      "file": "speech/gadis/34cb5f47a92b891fdfb66439.mp3",
+      "bytes": 106848,
+      "sha256": "f34f2f463b8ba7e08ff6234307d3da9444c323d60f73296cc647c32090b6b607"
+    },
+    "question:math_m_07": {
+      "text": "Angka apa yang tepat sebelum 10?\nPilihan A. 8.\nPilihan B. 9.\nPilihan C. 11.",
+      "file": "speech/gadis/60ec95849ae8ae4834bf50c2.mp3",
+      "bytes": 79632,
+      "sha256": "683ea15f1b4b0d7bc24769502896cc5527a375ef2c249cd2d3c27f087999823e"
+    },
+    "question:math_m_08": {
+      "text": "Ada 9 burung di pohon. Tiga terbang pergi. Berapa burung yang masih di pohon?\nPilihan A. 6.\nPilihan B. 5.\nPilihan C. 7.",
+      "file": "speech/gadis/2d1aae8ddfab7a5d7f9f73db.mp3",
+      "bytes": 113040,
+      "sha256": "e62cdc057b990d9e5f61738deadef72b2005df61a2727cf9a82b5fe5c2fafaf4"
+    },
+    "question:math_m_09": {
+      "text": "Lengkapi pola: 1, 3, 5, ...\nPilihan A. 6.\nPilihan B. 8.\nPilihan C. 7.",
+      "file": "speech/gadis/9b966c9837fd4e698aebe97f.mp3",
+      "bytes": 92736,
+      "sha256": "b1c8ce829a0965601b633f6779941584532dd65f435ab9268cce326b2f8bb478"
+    },
+    "question:math_m_10": {
+      "text": "Tiga pasang kaus kaki berjumlah berapa kaus kaki?\nPilihan A. 3.\nPilihan B. 6.\nPilihan C. 9.",
+      "file": "speech/gadis/7befb206c3a5d09f4698079f.mp3",
+      "bytes": 84960,
+      "sha256": "4fefced60eb69b2c69a9af79ca934744be3b72f7e908b16f5e22728241cfd9fb"
+    },
+    "question:math_h_06": {
+      "text": "Berapa hasil 18 ditambah 5?\nPilihan A. 23.\nPilihan B. 22.\nPilihan C. 24.",
+      "file": "speech/gadis/f94f35ffddc4933fa3437086.mp3",
+      "bytes": 88560,
+      "sha256": "7f23850260163d9a6ac1aefb6257306dd4d97cf8ecba414570d664260c48b15d"
+    },
+    "question:math_h_07": {
+      "text": "Ada 4 kolam. Setiap kolam berisi 5 ikan. Berapa jumlah ikan semuanya?\nPilihan A. 9.\nPilihan B. 15.\nPilihan C. 20.",
+      "file": "speech/gadis/2084c35e554b2bc6a364f32a.mp3",
+      "bytes": 119808,
+      "sha256": "2d4b342e43f2474ff7ee952554a9743f5cdba2b1f092901c1c609add13e28d2f"
+    },
+    "question:math_h_08": {
+      "text": "Dua puluh permen dibagi rata kepada 4 anak. Setiap anak mendapat berapa?\nPilihan A. 4.\nPilihan B. 5.\nPilihan C. 6.",
+      "file": "speech/gadis/13526a7ba11ef82a34f99ff4.mp3",
+      "bytes": 102528,
+      "sha256": "6c8f73fbfc6698f0695fcccef41f1a1370fa27d2ef56ae560592b68406996599"
+    },
+    "question:math_h_09": {
+      "text": "Jam menunjukkan pukul 7. Dua jam kemudian pukul berapa?\nPilihan A. 9.\nPilihan B. 8.\nPilihan C. 10.",
+      "file": "speech/gadis/277e9123ab45a61c3beef391.mp3",
+      "bytes": 99360,
+      "sha256": "b25938ffed56d322bfebea551c07cb3ec4355e9386c89012ef02132fd957ff79"
+    },
+    "question:math_h_10": {
+      "text": "Berapa hasil 24 dikurangi 6?\nPilihan A. 16.\nPilihan B. 17.\nPilihan C. 18.",
+      "file": "speech/gadis/dea70d2768c2d121985b5ff0.mp3",
+      "bytes": 91584,
+      "sha256": "ac3e9a2f4d03e8b4a0e0d3e40eb023d4b5cec4130adc0c8143ba6b9f6580c30f"
+    },
+    "question:english_e_06": {
+      "text": "Which animal lives in water?\nPilihan A. Cat.\nPilihan B. Fish.\nPilihan C. Chicken.",
+      "file": "speech/gadis/4ad6b67becde637a6a12af74.mp3",
+      "bytes": 70272,
+      "sha256": "10c01a253215801275ce5ed5a4c03a499c860b97c60fa7f80b6659d71720343d"
+    },
+    "question:english_e_07": {
+      "text": "What color is this heart?\nPilihan A. Blue.\nPilihan B. Red.\nPilihan C. Yellow.",
+      "file": "speech/gadis/d19316ca223874a5b8c6f01d.mp3",
+      "bytes": 64656,
+      "sha256": "4be1e3abdebbb6eab59955050a98728d03c8dbfc7f992e87cb597c652592d7e5"
+    },
+    "question:english_e_08": {
+      "text": "Which word means anjing?\nPilihan A. Cat.\nPilihan B. Cow.\nPilihan C. Dog.",
+      "file": "speech/gadis/b06b9c5143ebc73d2b04c41f.mp3",
+      "bytes": 67968,
+      "sha256": "1cdbfabe13a3f7a1f25da69716f0f4f81c5fa83844b99dda832d4b9e24ed64ce"
+    },
+    "question:english_e_09": {
+      "text": "How many ducks can you see?\nPilihan A. One.\nPilihan B. Two.\nPilihan C. Three.",
+      "file": "speech/gadis/0c80dbfac8f5e7891c6fffa8.mp3",
+      "bytes": 67104,
+      "sha256": "577f6cfb5e63d7a1de43f0ff7f943ea0bc7fe61a155bc56709435addf97a6665"
+    },
+    "question:english_e_10": {
+      "text": "What is this fruit called in English?\nPilihan A. Banana.\nPilihan B. Apple.\nPilihan C. Grape.",
+      "file": "speech/gadis/f07cb5a663239e508590f043.mp3",
+      "bytes": 74880,
+      "sha256": "b70222c94139d71b8dfe3af4312e1aecd030fce7dfb57e165033642819d6eddd"
+    },
+    "question:english_m_06": {
+      "text": "Which word means pohon?\nPilihan A. Flower.\nPilihan B. Grass.\nPilihan C. Tree.",
+      "file": "speech/gadis/0d621c226544c38566d6a8f3.mp3",
+      "bytes": 68976,
+      "sha256": "1442030170a6715dd59c6596346aa3f3aa0a18d1a03acfdf78c030d56e7b705c"
+    },
+    "question:english_m_07": {
+      "text": "What is the opposite of hot?\nPilihan A. Big.\nPilihan B. Cold.\nPilihan C. Fast.",
+      "file": "speech/gadis/3c50a5478025c70293cdefd1.mp3",
+      "bytes": 66096,
+      "sha256": "1f6e83189bbe3958aa2bd5362ba703d989e7e3325dc3083bdd77b4f809cc381a"
+    },
+    "question:english_m_08": {
+      "text": "Complete the sentence: I can ... with my eyes.\nPilihan A. See.\nPilihan B. Hear.\nPilihan C. Eat.",
+      "file": "speech/gadis/96a9a68086078a2074bed127.mp3",
+      "bytes": 82512,
+      "sha256": "f01d3be52ceea095de31e72703ce0a137f9f15fa7f473232e6ba3e5fd4ebc10e"
+    },
+    "question:english_m_09": {
+      "text": "What do we say before going to sleep at night?\nPilihan A. Good morning.\nPilihan B. Good afternoon.\nPilihan C. Good night.",
+      "file": "speech/gadis/8de3e23b5db7198941054fc2.mp3",
+      "bytes": 84096,
+      "sha256": "b8341b426c57f757c786ba7e960ba57235dddb96a44ade80746dfea423dbe0cb"
+    },
+    "question:english_m_10": {
+      "text": "Which word means keluarga?\nPilihan A. Garden.\nPilihan B. Family.\nPilihan C. School.",
+      "file": "speech/gadis/21bc8e7d7ce4439461212d33.mp3",
+      "bytes": 73152,
+      "sha256": "d1976059bc1d76586a06c9ad6963785a058e57ce8523114257ce76500aad247e"
+    },
+    "question:english_h_06": {
+      "text": "Complete the sentence: They ... happy.\nPilihan A. Are.\nPilihan B. Is.\nPilihan C. Am.",
+      "file": "speech/gadis/d7469dee490183ad52f81487.mp3",
+      "bytes": 79200,
+      "sha256": "82a1a8183f46f45a916327c6e3e92a12ac83fe1e7d9bf9a05700a77f9bd7d73c"
+    },
+    "question:english_h_07": {
+      "text": "One box, two ...\nPilihan A. Box.\nPilihan B. Boxs.\nPilihan C. Boxes.",
+      "file": "speech/gadis/1a7ca5d01d7be564f215722a.mp3",
+      "bytes": 69840,
+      "sha256": "1267a4f226faf69ea48ce5e4146863a5382bcc0ee615a8cef84d89fdd9929ce3"
+    },
+    "question:english_h_08": {
+      "text": "Complete the sentence: He ... to school every day.\nPilihan A. Go.\nPilihan B. Goes.\nPilihan C. Going.",
+      "file": "speech/gadis/db812d8ca9ec052d51ec808f.mp3",
+      "bytes": 82512,
+      "sha256": "868e3600562b1ea9a783730bc7a9140d618e11d982450aa8f023f7f6cf6233a3"
+    },
+    "question:english_h_09": {
+      "text": "Which word is a describing word?\nPilihan A. Yellow.\nPilihan B. Run.\nPilihan C. Table.",
+      "file": "speech/gadis/c312fe117c26dd1a06bb96cb.mp3",
+      "bytes": 71424,
+      "sha256": "6d9493d70a56d467ad3639d2a138cba61eff42a7a49b52ad6a243bee3caf061d"
+    },
+    "question:english_h_10": {
+      "text": "Complete the sentence: There ... three fish in the pond.\nPilihan A. Am.\nPilihan B. Is.\nPilihan C. Are.",
+      "file": "speech/gadis/c24071f7cd88ba541ca684a6.mp3",
+      "bytes": 85248,
+      "sha256": "741af775adf4288cba8de26d2f8deaab88ba1a4d638401d3f0bea6308ff882a7"
+    },
+    "question:akhlak_e_06": {
+      "text": "Kamu ingin lewat di depan orang lain. Apa ucapan yang sopan?\nPilihan A. Minggir!.\nPilihan B. Permisi.\nPilihan C. Cepat pergi!.",
+      "file": "speech/gadis/18a8f077aa5be60f583e213d.mp3",
+      "bytes": 104688,
+      "sha256": "5b7e5f994e5733622b4b0310b0be685c3798d8251060adbb25ee9d726783afe6"
+    },
+    "question:akhlak_e_07": {
+      "text": "Tanaman di pot terlihat kering. Apa yang baik dilakukan?\nPilihan A. Menyiramnya secukupnya.\nPilihan B. Mencabutnya.\nPilihan C. Menginjaknya.",
+      "file": "speech/gadis/80368b36bd11ca01ac75339a.mp3",
+      "bytes": 107424,
+      "sha256": "ecac09c43054b98082920a91c6baeba99316a1d3ebb274d9fc9e1326609d97b2"
+    },
+    "question:akhlak_e_08": {
+      "text": "Kamu ingin dibantu mengambil buku. Apa ucapan yang baik?\nPilihan A. Ambilkan sekarang!.\nPilihan B. Aku tidak peduli.\nPilihan C. Tolong ambilkan bukunya, ya.",
+      "file": "speech/gadis/e85b6f6a547c09d258158ef8.mp3",
+      "bytes": 131184,
+      "sha256": "9b0e7842bce6bdf5a347e7a06bfffe1cbd6fc22d319f2b7537ff4f302ab547f4"
+    },
+    "question:akhlak_e_09": {
+      "text": "Bagaimana kita menggunakan air saat mencuci tangan?\nPilihan A. Membiarkan keran terbuka.\nPilihan B. Memakai secukupnya lalu menutup keran.\nPilihan C. Menyiram semua lantai.",
+      "file": "speech/gadis/044aca8e71071dcf9c708bb2.mp3",
+      "bytes": 116784,
+      "sha256": "a25d8c451c785b4dbff630e02dd10e4ecb317e56fd5c142fdbf7a4feb1d12b0b"
+    },
+    "question:akhlak_e_10": {
+      "text": "Teman baru datang ke kelas. Apa yang membuatnya merasa diterima?\nPilihan A. Menyapa dengan ramah.\nPilihan B. Memalingkan wajah.\nPilihan C. Menertawakannya.",
+      "file": "speech/gadis/8c8ac413de28f1715581e63f.mp3",
+      "bytes": 112032,
+      "sha256": "4be0545551cb3dc713a20ea78b0e711cf23878f730fe0accf045a87956263f31"
+    },
+    "question:akhlak_m_06": {
+      "text": "Teman menjatuhkan pensil warnanya. Apa yang sebaiknya kamu lakukan?\nPilihan A. Menendang pensilnya.\nPilihan B. Berjalan melewatinya.\nPilihan C. Membantu memungutnya.",
+      "file": "speech/gadis/d0d93a34d5969206e41576f6.mp3",
+      "bytes": 117072,
+      "sha256": "cb488385b9cf5e197ac7a644ecb84ee5ea95067404243fa0d60314e65be668aa"
+    },
+    "question:akhlak_m_07": {
+      "text": "Kamu sedang antre membeli makanan. Apa sikap yang baik?\nPilihan A. Menyelak antrean.\nPilihan B. Menunggu giliran.\nPilihan C. Mendorong teman.",
+      "file": "speech/gadis/8b1a5b640cfb69129557f420.mp3",
+      "bytes": 110160,
+      "sha256": "415a0cc339cc023b9d94ce00858364f385ef58715a01dfcc2752fec7cb2f6d3f"
+    },
+    "question:akhlak_m_08": {
+      "text": "Kamu meminjam mainan teman. Bagaimana mengembalikannya?\nPilihan A. Dalam keadaan baik sambil berterima kasih.\nPilihan B. Dilempar dari jauh.\nPilihan C. Disimpan sendiri.",
+      "file": "speech/gadis/8f0b93c0a1ba8818d052824a.mp3",
+      "bytes": 129888,
+      "sha256": "ff7e049438b78d4f5bbfb09949800e8e73706d7334ffa03eb05d66937a454756"
+    },
+    "question:akhlak_m_09": {
+      "text": "Saat belajar bersama, teman belum mengerti. Apa yang bisa kamu lakukan?\nPilihan A. Mengejeknya.\nPilihan B. Menyembunyikan bukunya.\nPilihan C. Menjelaskan dengan sabar.",
+      "file": "speech/gadis/2be6c767da89dc52f93b36ae.mp3",
+      "bytes": 119808,
+      "sha256": "7c6cd47466ec3c030fff3b70bf360836e2d615d641278a7b997e3529fd827ae3"
+    },
+    "question:akhlak_m_10": {
+      "text": "Di perpustakaan ada orang sedang membaca. Bagaimana kita berbicara?\nPilihan A. Berteriak.\nPilihan B. Dengan suara pelan.\nPilihan C. Sambil bernyanyi keras.",
+      "file": "speech/gadis/9db0dee6c83adcc559fa02a6.mp3",
+      "bytes": 128736,
+      "sha256": "b3f9fca6973f0b03028d7769aa6e473bdb28eb9db47133947c8c4e7bf4bd47dc"
+    },
+    "question:akhlak_h_06": {
+      "text": "Kamu mendapat nilai bagus setelah belajar. Bagaimana bersikap kepada teman?\nPilihan A. Bersyukur dan tetap rendah hati.\nPilihan B. Mengejek nilai teman.\nPilihan C. Menyombongkan diri.",
+      "file": "speech/gadis/3df6ddceaa24183f6a383350.mp3",
+      "bytes": 129024,
+      "sha256": "f6575cb24febc808acef69266b4fc442c49ef1ec27e38ff13dd7f94210e10f77"
+    },
+    "question:akhlak_h_07": {
+      "text": "Kamu diberi tugas merapikan meja kelompok. Apa sikap yang bertanggung jawab?\nPilihan A. Menunggu orang lain mengerjakan.\nPilihan B. Pergi tanpa berkata apa pun.\nPilihan C. Menyelesaikan tugas bersama kelompok.",
+      "file": "speech/gadis/726ff0ad7276017bcac5a369.mp3",
+      "bytes": 137952,
+      "sha256": "20e01220b6a4b30285c703cb04b24b6e1340239f2e49ef3a2ed089ca9a448b51"
+    },
+    "question:akhlak_h_08": {
+      "text": "Teman meminta maaf setelah merusak gambarmu tanpa sengaja. Apa respons yang baik?\nPilihan A. Membalas merusak gambarnya.\nPilihan B. Memaafkan dan membicarakan cara memperbaikinya.\nPilihan C. Mengejeknya setiap hari.",
+      "file": "speech/gadis/38bd2343f9f73487159b4546.mp3",
+      "bytes": 137808,
+      "sha256": "f12e6300d48d27edb374967ebe63a37b7ccaa51fca33aaf3ef1491eceb3ff317"
+    },
+    "question:akhlak_h_09": {
+      "text": "Kamu ingin menang saat bermain. Apa yang menunjukkan sikap jujur?\nPilihan A. Mengikuti aturan meskipun belum menang.\nPilihan B. Mengubah skor diam-diam.\nPilihan C. Menyembunyikan giliran teman.",
+      "file": "speech/gadis/7d7543bc264d9662cf03f60d.mp3",
+      "bytes": 126000,
+      "sha256": "83973823b3ab9f2e4e7efcfab9ec63b0036fbb18deac8a9f8f9c69da15bf4b1f"
+    },
+    "question:akhlak_h_10": {
+      "text": "Ada tiga teman dan tiga potong kue yang sama besar. Bagaimana membaginya dengan adil?\nPilihan A. Satu anak mengambil semuanya.\nPilihan B. Dua anak saja yang mendapat kue.\nPilihan C. Setiap anak mendapat satu potong.",
+      "file": "speech/gadis/6f55e04fd2285e55e8f45b80.mp3",
+      "bytes": 163584,
+      "sha256": "bb6780ec966b37368447a39c728107491e4336ef687bf4b9d0d4582b9fcc209f"
+    },
+    "question:agama_e_06": {
+      "text": "Apa nama tempat ibadah umat Islam?\nPilihan A. Pasar.\nPilihan B. Masjid.\nPilihan C. Stasiun.",
+      "file": "speech/gadis/d8bd24285f220b33f61d6c5b.mp3",
+      "bytes": 86256,
+      "sha256": "43b0a6d9427fcd0cf6b1d3c368744e03accdee58dc37e26d7f006887726d84fc"
+    },
+    "question:agama_e_07": {
+      "text": "Kepada siapa kita berdoa dalam Islam?\nPilihan A. Allah.\nPilihan B. Bulan.\nPilihan C. Pohon.",
+      "file": "speech/gadis/ab018b8ee6706d8464847f9d.mp3",
+      "bytes": 87408,
+      "sha256": "14e57729d994e349ddddf1bf1d420a2c624bf4efd2e0408e5c91167b91e3d24c"
+    },
+    "question:agama_e_08": {
+      "text": "Bagaimana sikap kita ketika mendengar orang membaca Al-Qur'an?\nPilihan A. Berteriak keras.\nPilihan B. Mengejek pembacanya.\nPilihan C. Mendengarkan dengan baik.",
+      "file": "speech/gadis/3816e53da4831cfca26532c5.mp3",
+      "bytes": 107280,
+      "sha256": "243726a9e594e7b9ef1a977a2a58aa22c37b26ac508cf2770a5554f896a2be21"
+    },
+    "question:agama_e_09": {
+      "text": "Allah menciptakan bunga dan pohon. Apa sikap yang baik terhadap ciptaan-Nya?\nPilihan A. Merusaknya.\nPilihan B. Merawatnya.\nPilihan C. Membuang sampah di dekatnya.",
+      "file": "speech/gadis/17cacf9e7986c4e47fe11f6b.mp3",
+      "bytes": 114912,
+      "sha256": "d6f1a845700cddbdaa3600f28ed1740e36bb5f85e4c576c00c76cc5e985174d7"
+    },
+    "question:agama_e_10": {
+      "text": "Bagaimana sikap kita di dalam masjid?\nPilihan A. Tenang dan menjaga kebersihan.\nPilihan B. Membuang sampah.\nPilihan C. Berteriak-teriak.",
+      "file": "speech/gadis/f7c14fbc1b071f6c03ced9bc.mp3",
+      "bytes": 95184,
+      "sha256": "3fc680534561c25f184627a3b2054e0cde5cd637883b065a332eeb80c550cd5e"
+    },
+    "question:agama_m_06": {
+      "text": "Apa jawaban untuk salam Assalamu'alaikum?\nPilihan A. Selamat tidur.\nPilihan B. Sampai nanti.\nPilihan C. Wa'alaikumussalam.",
+      "file": "speech/gadis/58445157460d21ce39a2b0e9.mp3",
+      "bytes": 109584,
+      "sha256": "f72937720cbb0b893d17d5eb795a3f0f6b5d8c0bcf088f886f87721bc87fd1fc"
+    },
+    "question:agama_m_07": {
+      "text": "Salat wajib yang dilakukan saat fajar disebut apa?\nPilihan A. Zuhur.\nPilihan B. Subuh.\nPilihan C. Isya.",
+      "file": "speech/gadis/1e4dca5c153c38eaac354ca8.mp3",
+      "bytes": 83664,
+      "sha256": "be25d2eb7ade2b704b7eb8d6cf113bc411e8180cc6820dfadcedd52cb28a4f1a"
+    },
+    "question:agama_m_08": {
+      "text": "Memberikan sebagian rezeki untuk membantu orang lain disebut apa?\nPilihan A. Bersedekah.\nPilihan B. Bertengkar.\nPilihan C. Mengejek.",
+      "file": "speech/gadis/2c0efc54af23ee087913a73e.mp3",
+      "bytes": 92016,
+      "sha256": "4f9278d778a75c40404bcf298cf9ccaf76dd49b0474878a432171ae4a6b05334"
+    },
+    "question:agama_m_09": {
+      "text": "Surah pertama dalam susunan Al-Qur'an adalah apa?\nPilihan A. Al-Ikhlas.\nPilihan B. An-Nas.\nPilihan C. Al-Fatihah.",
+      "file": "speech/gadis/a7fbc50caf61b96909703508.mp3",
+      "bytes": 92736,
+      "sha256": "5858dd1da579f3f143bc4fcac9b12f238a55628fff01f2cfa510c62b283171fd"
+    },
+    "question:agama_m_10": {
+      "text": "Pada waktu salat apa umat Islam berbuka puasa Ramadan?\nPilihan A. Zuhur.\nPilihan B. Magrib.\nPilihan C. Subuh.",
+      "file": "speech/gadis/231be4499ff7359ebbd583b0.mp3",
+      "bytes": 87840,
+      "sha256": "f625a440cf3f628fc40ec2f9b0e7df578ce211948452a0846b7646e5701512a9"
+    },
+    "question:agama_h_06": {
+      "text": "Rukun Islam yang pertama adalah apa?\nPilihan A. Mengucapkan dua kalimat syahadat.\nPilihan B. Berpuasa.\nPilihan C. Menunaikan haji.",
+      "file": "speech/gadis/229906cf281c93940e27ccef.mp3",
+      "bytes": 95616,
+      "sha256": "488113dc819c0f9890dc0b3ae009f7f3c32dab2bb3e74baaeeb311b9434a3389"
+    },
+    "question:agama_h_07": {
+      "text": "Salat Magrib terdiri dari berapa rakaat?\nPilihan A. Dua.\nPilihan B. Empat.\nPilihan C. Tiga.",
+      "file": "speech/gadis/cd167fad9b5ac71906e21641.mp3",
+      "bytes": 97344,
+      "sha256": "a27f105f5697d9ed4f1251c28415b734988383524c8664d07ad2248ae0349294"
+    },
+    "question:agama_h_08": {
+      "text": "Ka'bah berada di kota mana?\nPilihan A. Madinah.\nPilihan B. Makkah.\nPilihan C. Jakarta.",
+      "file": "speech/gadis/869ae7b36c274033d462c161.mp3",
+      "bytes": 81936,
+      "sha256": "ea61d1e1ead53cc438723c750eed1bc6795ed40ba0fd168044d6be2341777b08"
+    },
+    "question:agama_h_09": {
+      "text": "Asmaulhusna Ar-Rahman berarti apa?\nPilihan A. Maha Pengasih.\nPilihan B. Maha Mengetahui.\nPilihan C. Maha Mendengar.",
+      "file": "speech/gadis/c4d0714b340fd4a07b165d3e.mp3",
+      "bytes": 94608,
+      "sha256": "675d1eff4255902c2ac1887424b382805912ab84c93d84db871b75f5fee6ec8d"
+    },
+    "question:agama_h_10": {
+      "text": "Salat Zuhur terdiri dari berapa rakaat?\nPilihan A. Dua.\nPilihan B. Tiga.\nPilihan C. Empat.",
+      "file": "speech/gadis/f6290a9e6208b0d829a24f4d.mp3",
+      "bytes": 97200,
+      "sha256": "99581a6d4874292a84663e868e9e62cb87212cc31db0a9ae389b25bd9572c831"
+    },
+    "narration:welcome": {
+      "text": "Selamat datang di Blocky Meadow Quest! Jelajahi padang rumput, temukan peti bercahaya, dan belajar bersama. Buat ruangan untuk mulai bermain, atau pilih Gabung teman dan masukkan kode tujuh angka. Boleh bermain sendiri atau bersama tiga teman. Lebih seru ditemani orang tua!",
+      "file": "speech/gadis/4ab063d7b6d884b26e03ff13.mp3",
+      "bytes": 168480,
+      "sha256": "ee26976c149ddd4d3673bcb606f19582f527e1cb4755d2345223328bf9050f13"
+    },
+    "narration:help-basics": {
+      "text": "Belajar sambil menjelajah. Buat ruangan, lalu bagikan kode tujuh angka kepada temanmu. Maksimal empat pemain dalam satu ruangan. Bergerak dengan tombol arah atau joystick sentuh. Dekati peti bercahaya untuk melihat mata pelajaran, kesulitan, dan poinnya. Pilih Ambil barang untuk membuka soal. Tekan tombol Dengarkan untuk mendengarkan pertanyaan dan ketiga pilihan. Pilih satu jawaban. Jawaban benar memberi sepuluh, dua puluh, atau tiga puluh poin. Setiap pemain boleh salah hingga tiga kali pada setiap peti. Setelah itu, carilah peti lain. Temanmu tetap bisa menjawab peti tadi. Boleh meminta bantuan orang tua. Belajar itu bersama!",
+      "file": "speech/gadis/e2ed10330bf93573142a6636.mp3",
+      "bytes": 418032,
+      "sha256": "814a0c617c22e5b05c8992f0a3fb5032e621fed807682d139f18f441ef2c9f12"
+    },
+    "narration:help-meadow": {
+      "text": "Di padang rumput, kumpulkan poin dengan menjawab pertanyaan di dalam peti. Kamu juga bisa memancing. Dekati kolam, lalu pilih Mancing. Tunggu ikan menggigit, kemudian pilih Tarik pancing. Jawab pertanyaannya untuk menangkap ikan dan mendapatkan poin. Kalau belum tepat, ikannya berenang lagi. Kamu boleh mencoba pancing baru. Permainan selesai ketika waktu habis atau semua peti terkumpul.",
+      "file": "speech/gadis/3a3e25d3c6f83e5778bc314f.mp3",
+      "bytes": 246672,
+      "sha256": "7aac73a41a0d5b740bbba1c68edb902cf090aec8695cc5457591e7ae8b952396"
+    },
+    "narration:help-halloween": {
+      "text": "Bangun benteng bersama. Setiap jawaban peti yang benar memberi satu balok. Bawa balok ke sisi garis benteng yang kosong. Balok akan terpasang otomatis dan memberimu lima poin. Bawa satu balok saja. Pasang dahulu sebelum membuka peti lain. Setelah benteng selesai, lanjutkan mengumpulkan peti. Zombie hanya berkata, bu! Kamu tidak kehilangan poin. Tidak ada memancing di mode ini.",
+      "file": "speech/gadis/ca5da631718e4615a03943e1.mp3",
+      "bytes": 253152,
+      "sha256": "8a19db6458fcef5fda12b9a7cd16d338e2dc3acb2f7d615586c003551fb3dddf"
+    },
+    "narration:help-homestead": {
+      "text": "Bangun rumah dan kebun impian. Pilih peti Rumah, Kebun, atau Halaman. Jawaban benar memberi satu bahan. Ikuti panah ke kotak emas yang cocok. Dekati sisinya agar bahan terpasang otomatis dan mendapat sepuluh poin. Bawa satu bahan saja. Pasang dahulu sebelum membuka peti lain. Semua bagian boleh dibangun dalam urutan apa saja. Pilih sepuluh menit, lima belas menit, atau Sampai selesai di lobi. Tidak ada memancing di mode ini.",
+      "file": "speech/gadis/4ce6fec10fd2ad440ea39924.mp3",
+      "bytes": 285984,
+      "sha256": "353eebda08054de60ed288d0dd656bf98a0c9a57d84432b44e62416ea98d770e"
+    },
+    "narration:exploration": {
+      "text": "Rumah impian kita selesai! Kamu boleh terus menjelajah sampai keluar ruangan. Cari kuda dan sepeda di selatan halaman. Dekati, lalu pilih Naik. Bergerak seperti biasa, lalu pilih Turun untuk berjalan lagi. Cari rusa di tempat lapang. Dekati, lalu pilih Panah rusa. Busur membidik otomatis. Rusa kartun akan muncul lagi. Semua kegiatan ini adalah permainan bebas, tanpa soal dan tanpa tambahan poin belajar.",
+      "file": "speech/gadis/2f07c3c7018bbda3f1f84525.mp3",
+      "bytes": 280368,
+      "sha256": "8bd156dd95fe75f1df7b160ae4c6bc8b005162b8181eaac0c21f31f41fc47d61"
+    },
+    "narration:correct": {
+      "text": "Kamu hebat! Jawabanmu benar. Kamu mendapat poin. Ada peti lain yang menunggumu. Yuk, lanjut menjelajah!",
+      "file": "speech/gadis/0bf159e4a556ccbbad761ef6.mp3",
+      "bytes": 90432,
+      "sha256": "2e396096781f4e8795b21e8f0e040d2a9ad0ac6dc23905de5adfabeab5ee4979"
+    },
+    "narration:incorrect": {
+      "text": "Belum tepat. Tidak apa-apa! Masih ada kesempatan untuk mencoba peti ini. Boleh diskusikan dengan orang tua, ya.",
+      "file": "speech/gadis/21056c07dc098034cf4b5bfb.mp3",
+      "bytes": 84816,
+      "sha256": "b3548326ef772739caa72f9f13e9630bcbd506c1c1b6320f28f0613085da4ed3"
+    },
+    "narration:blocked": {
+      "text": "Yuk, jelajahi peti lain! Kamu sudah mencoba tiga kali pada peti ini. Temanmu masih boleh menjawabnya. Terus mencoba, terus belajar!",
+      "file": "speech/gadis/2c64d3bb4064556448007259.mp3",
+      "bytes": 98352,
+      "sha256": "db0ada5f6b42f8f605e93d7cb967b3643709e39a29b6cde69c703bd06a4a618b"
+    },
+    "narration:fish-caught": {
+      "text": "Hore, dapat ikan! Jawabanmu benar. Kamu menangkap ikan dan mendapatkan poin. Hebat! Mau memancing lagi?",
+      "file": "speech/gadis/86167d8bbb5171775533e1ab.mp3",
+      "bytes": 92016,
+      "sha256": "3eeb898644c389467b3d0ff1e4622829b86f4843a156c5c3f0ad8cf5a248e799"
+    },
+    "narration:fish-escaped": {
+      "text": "Ikannya berenang lagi! Belum tepat, tidak apa-apa. Ikannya kembali ke kolam. Kamu boleh melempar pancing lagi dan belajar bersama orang tua.",
+      "file": "speech/gadis/4f886e2879f070a814a106bd.mp3",
+      "bytes": 96336,
+      "sha256": "598e442e28f2047c90824e9525994f6c243858f6546df8eb6544eb932675935b"
+    },
+    "narration:earned-block": {
+      "text": "Kamu hebat! Jawabanmu benar. Kamu mendapat poin dan satu balok. Ikuti panah ke benteng. Dekati sisi garis kosong untuk memasangnya otomatis. Setelah itu, kamu boleh membuka peti lain.",
+      "file": "speech/gadis/3197bc08ebc8f1b56a9961bc.mp3",
+      "bytes": 137520,
+      "sha256": "cb3bd5b9b23144bf6a0e0de9604800a5c64b64498e7003dcb1cf534edc59e126"
+    },
+    "narration:earned-material": {
+      "text": "Kamu hebat! Jawabanmu benar. Kamu mendapat poin dan satu bahan bangunan. Ikuti panah ke kotak emas yang cocok. Dekati sisinya agar bahan terpasang dan kamu mendapat sepuluh poin lagi.",
+      "file": "speech/gadis/384dc4bd35783460d9fddca2.mp3",
+      "bytes": 123840,
+      "sha256": "29f66644151e8b55fa213883b70b112d5f0b79072b664f3bdee24b47955b495d"
+    },
+    "narration:victory": {
+      "text": "Hebat, petualang! Terima kasih sudah belajar dan bermain bersama. Setiap penemuan itu berarti. Kamu boleh bermain lagi atau kembali ke beranda.",
+      "file": "speech/gadis/6a107d66949a2f55355de6d4.mp3",
+      "bytes": 99360,
+      "sha256": "270300a23af96cc5e0698fafbfe9ac2a6dc36ed056bba74985f015789e94bc82"
+    }
+  }
+}

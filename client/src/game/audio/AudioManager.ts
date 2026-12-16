@@ -1,3 +1,4 @@
+import { SpeechPlayer } from "./SpeechPlayer";
 type Theme = "lobby" | "meadow" | "halloween" | "homestead";
 class AudioManager {
   private context: AudioContext | null = null;
@@ -7,7 +8,7 @@ class AudioManager {
   private step = 0;
   private theme: Theme = "lobby";
   private ducks = new Set<string>();
-  private speechId = 0;
+  readonly speech = new SpeechPlayer((active) => this.duck("speech", active));
   settings = { muted: false, bgm: true, sfx: true };
   constructor() {
     try {
@@ -235,43 +236,16 @@ class AudioManager {
       effectsGain: this.effects?.gain.value ?? 0,
       ducked: this.ducks.size > 0,
       settings: { ...this.settings },
+      speech: this.speech.getSnapshot(),
     };
   }
-  speak(text: string, lang: string, onError?: () => void) {
-    if (!("speechSynthesis" in window)) return false;
+  speak(text: string, lang: string, onError?: () => void, key = text) {
     this.stopSpeech();
     if (this.settings.muted) return false;
-    const id = ++this.speechId,
-      utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    utterance.rate = 0.82;
-    utterance.pitch = 1.08;
-    const voice = speechSynthesis
-      .getVoices()
-      .find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
-    if (!voice) return false;
-    utterance.voice = voice;
-    this.duck("speech", true);
-    const finish = () => {
-      if (id === this.speechId) this.duck("speech", false);
-    };
-    utterance.onend = finish;
-    utterance.onerror = (event) => {
-      finish();
-      if (
-        id === this.speechId &&
-        event.error !== "canceled" &&
-        event.error !== "interrupted"
-      )
-        onError?.();
-    };
-    speechSynthesis.speak(utterance);
-    return true;
+    return this.speech.play(key, text, lang, onError);
   }
   stopSpeech() {
-    this.speechId++;
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    this.duck("speech", false);
+    this.speech.stop();
   }
 }
 export const audio = new AudioManager();
