@@ -123,7 +123,10 @@ export function CharacterPicker({
               placeholder="0 0 0 0 0 0 0"
               aria-label="Kode ruangan 7 angka"
             />
-            <small>Minta 7 angka ini dari teman atau orang tuamu.</small>
+            <small>
+              Minta 7 angka dari teman atau orang tua. Bisa bergabung saat
+              permainan berjalan jika ruangan belum penuh.
+            </small>
           </label>
         )}
         {current.error && (

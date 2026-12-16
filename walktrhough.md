@@ -12,7 +12,13 @@ Blocky Meadow Quest adalah permainan edukasi multiplayer berbasis browser untuk 
 | Halloween Night (`halloween`) | Menjawab soal untuk mendapatkan satu balok, lalu membangun benteng bersama | 3/5/7 menit; waktu habis atau target peti dan benteng selesai; memancing dinonaktifkan |
 | Dream House & Garden (`homestead`) | Membangun 45 bagian rumah, kebun, dan halaman | 10/15 menit atau tanpa batas; jika waktu habis sebelum bangunan selesai, pertandingan berakhir |
 
-Setelah Homestead selesai, penghitung waktu dihentikan dan pemain tetap dapat menjelajah sampai meninggalkan ruangan. Empat kuda, empat sepeda, dan enam rusa muncul. Menunggang dan berburu rusa dengan panah kartun adalah permainan bebas, tanpa soal atau tambahan skor edukasi. Jumlah rusa yang didapat dicatat terpisah; rusa muncul kembali setelah delapan detik. Memancing tidak tersedia dalam mode ini.
+Setelah 45 bagian Homestead selesai, penghitung waktu dihentikan dan pemain tetap dapat menjelajah sampai meninggalkan ruangan. Empat kuda, empat sepeda, dan enam rusa muncul. Menunggang dan berburu rusa dengan panah kartun adalah permainan bebas, tanpa soal atau tambahan skor edukasi. Jumlah rusa yang didapat dicatat terpisah; rusa muncul kembali setelah delapan detik.
+
+Fase ini juga membuka kolam renang di utara rumah, taman bermain di timur laut, serta garis pembangunan kandang di timur. Peti baru menyediakan enam bagian kandang ayam dan delapan bagian kandang sapi, melalui soal dan mekanisme bawa satu bahan lalu pasang otomatis (+10 poin). Target rumah tetap 45 bagian. Setelah setiap kandang selesai, server memunculkan empat ayam atau tiga sapi, yang berkeliaran di pekarangannya dan terlihat oleh seluruh pemain.
+
+Dekati tangga kolam dan pilih **Berenang**, gunakan joystick/tombol arah, lalu **Keluar kolam** untuk kembali ke darat. Seluncuran dipakai satu pemain: karakter otomatis naik tangga tiga detik lalu meluncur 1,7 detik sambil mengangkat tangan. Jungkat-jungkit menunggu minimal dua pemain yang duduk di dua kursinya; gerakan berhenti jika satu pemain turun/terputus. Tombol **Turun dari permainan** atau E mengakhiri aktivitas.
+
+Memancing di kolam alami baru terbuka setelah rumah selesai dan merupakan permainan bebas: lempar umpan, tunggu gigitan, lalu tarik ikan tanpa soal atau poin edukasi. Jumlah ikan dan animasinya tetap diperbarui. Mode Sunny Meadow mempertahankan memancing berbasis soal; Halloween tetap tanpa memancing. Semua aktivitas baru dinonaktifkan sebelum rumah selesai.
 
 ## 2. Arsitektur sistem
 
@@ -65,6 +71,7 @@ minecraft-quest/
 │   ├── FortressSession.ts
 │   ├── HomesteadSession.ts
 │   ├── ExplorationSession.ts
+│   ├── PostHomeSession.ts    # Kolam, seluncuran, jungkat-jungkit, kandang/hewan
 │   ├── questions.ts         # Memuat dan memvalidasi bank soal
 │   ├── checkQuestions.ts    # Perintah pemeriksaan soal
 │   └── data/question.json   # Bank soal yang dapat diedit
@@ -81,7 +88,7 @@ minecraft-quest/
 
 **Server bersifat authoritative:** keputusan skor, posisi valid, tabrakan, kepemilikan peti, jawaban benar, bahan bangunan, kendaraan, dan hasil panah ditentukan server. Client mengirim arah gerakan, bukan posisi atau kecepatan yang harus dipercaya server.
 
-`RoomManager` membuat kode unik, membatasi empat pemain, menyimpan kredensial sesi, memindahkan peran host, dan membersihkan anggota yang terputus. `GameSession` mengoordinasikan pertandingan; sesi terpisah mengurus memancing, benteng/zombie, pembangunan rumah, serta kendaraan/rusa/panah.
+`RoomManager` membuat kode unik, membatasi empat pemain, menyimpan kredensial sesi, memindahkan peran host, dan membersihkan anggota yang terputus. `GameSession` mengoordinasikan pertandingan; sesi terpisah mengurus memancing, benteng/zombie, pembangunan rumah, serta kendaraan/rusa/panah. `PostHomeSession` mengelola 14 bagian kandang, spawn hewan, berenang, dan lintasan taman bermain secara authoritative. Input gerakan tidak dapat mengambil alih lintasan otomatis seluncuran/jungkat-jungkit. Geometri kolam, permainan, pekarangan, dan collision ada di `shared/activities.ts`.
 
 `shared/` menyediakan kontrak data dan fungsi peta yang digunakan kedua sisi. Memakai aturan bersama membantu tampilan client sesuai dengan perhitungan server, tetapi server tetap memvalidasi setiap tindakan.
 
@@ -96,7 +103,9 @@ minecraft-quest/
 7. Jawaban benar memberi 10/20/30 poin sesuai tingkat kesulitan. Setelah tiga jawaban salah pada peti yang sama, hanya pemain tersebut yang diblokir dari peti itu untuk pertandingan tersebut; pemain lain tetap dapat menjawab.
 8. Putus koneksi melepaskan peti, aktivitas memancing, dan kendaraan. Anggota diberi masa reconnect sekitar 30 detik sebelum dibersihkan. Slot sementara tetap dihitung dalam kapasitas empat pemain.
 
-Pemain baru hanya dapat bergabung ketika ruangan masih berada di lobi. Pemain yang memiliki token sesi sah dapat menyambung kembali ke pertandingan aktif selama keanggotaannya belum dibersihkan.
+Pemain baru dapat bergabung di lobi, saat hitung mundur, atau ketika permainan sudah berjalan, termasuk fase eksplorasi setelah rumah selesai. Saat masuk di tengah permainan, pemain langsung masuk ke peta tanpa menekan Siap, memulai dengan skor nol, serta ditempatkan di tanah yang aman dengan memperhitungkan bangunan, kolam, permainan, dan pemain lain. Timer, match ID, skor teman, peti terkunci, serta progres dunia tetap dipertahankan. Snapshot juga memuat farm/hewan dan aktivitas yang sedang berlangsung, sehingga pemain baru dapat langsung membantu membangun atau menjadi pemain kedua di jungkat-jungkit.
+
+Batas empat pemain tetap berlaku dan mencakup slot yang sedang menunggu reconnect. Ruangan dengan pertandingan yang sudah berakhir menerima pemain baru setelah host memilih Main lagi dan kembali ke lobi. Pemain lama dengan token sesi sah tetap dapat menyambung kembali selama keanggotaannya belum dibersihkan. Jika seluruh anggota sebelumnya sedang terputus, pemain baru yang terhubung akan menerima peran host.
 
 ### 2.5 Event jaringan utama
 
@@ -110,6 +119,7 @@ Pemain baru hanya dapat bergabung ketika ruangan masih berada di lobi. Pemain ya
 | `fishing:cast`, `fishing:hook`, `fishing:cancel`, `fishing:answer` | Client → server | Alur memancing |
 | `fortress:place_block`, `homestead:place_item` | Client → server | Penempatan bahan bangunan |
 | `ride:mount`, `ride:dismount`, `deer:shoot` | Client → server | Aktivitas setelah Homestead selesai |
+| `activity:enter`, `activity:leave`, `fishing:reel` | Client → server | Berenang/taman bermain serta penarikan ikan bebas |
 | `room:updated` | Server → client | Snapshot state publik |
 | `game:started`, `game:ended` | Server → client | Perubahan fase pertandingan |
 | `item:resolved`, `fishing:caught`, `deer:hunted` | Server → client | Efek hasil aktivitas |
@@ -130,6 +140,7 @@ Sebagian besar perintah menggunakan acknowledgment `{ ok: true, data }` atau `{ 
 | Ruangan, anggota, token reconnect | `Map` di RAM Node.js | Selama proses dan keanggotaan ruangan masih aktif |
 | Posisi, skor, percobaan salah, kunci peti, timer | RAM, di dalam sesi pertandingan | Selama sesi aktif; direset saat pertandingan baru |
 | Bagian rumah/benteng, kendaraan, rusa, panah | RAM sesi mode terkait | Tidak bertahan melewati restart server |
+| Kandang, ayam/sapi, kursi jungkat-jungkit, fase seluncuran/berenang | RAM `PostHomeSession` | Selama ruangan/proses aktif; aktivitas dilepas saat disconnect |
 | Kredensial reconnect | `sessionStorage`, key `meadow-session` | Sesi tab/browser; bukan akun permanen |
 | Nama terakhir | `localStorage`, key `meadow-name` | Sampai dihapus oleh pengguna/browser |
 | Pengaturan audio dan zoom | `localStorage`, key `meadow-audio`, `meadow-zoom` | Sampai dihapus oleh pengguna/browser |
@@ -485,7 +496,7 @@ Redis adapter Socket.IO saja tidak memindahkan state `GameSession` ke penyimpana
 | Nginx `502 Bad Gateway` | Periksa status service, log, path Node, dan kesesuaian port 3002 |
 | Halaman tampil tetapi multiplayer gagal | Periksa `/socket.io/`, header upgrade, domain/origin yang sama, proxy/CDN, serta timeout |
 | Ruangan tidak ditemukan setelah restart | State ada di RAM; buat ruangan baru |
-| Pemain baru tidak bisa masuk saat permainan aktif | Join baru hanya di lobi; reconnect memakai kredensial sesi yang masih sah |
+| Pemain baru tidak bisa masuk | Periksa kode tujuh angka dan kapasitas empat pemain, termasuk slot reconnect; jika pertandingan sudah berakhir, tunggu host memilih Main lagi |
 | HP tidak bisa membuka alamat LAN | Gunakan IP komputer, bukan localhost; periksa Wi-Fi, isolasi perangkat, dan firewall |
 | Soal baru belum tampil | Validasi file yang benar pada server, lalu restart; pemilihan soal juga acak |
 | Server gagal mulai setelah edit soal | Periksa JSON, ID unik, tepat tiga opsi, indeks jawaban, dan kesesuaian poin |

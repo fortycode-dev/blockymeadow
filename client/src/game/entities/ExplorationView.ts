@@ -2,6 +2,8 @@ import Phaser from "phaser";
 import type { DeerHunted, RoomState, Player } from "../../../../shared/types";
 import { BOW_RANGE, clearBowPath } from "../../../../shared/exploration";
 import { audio } from "../audio/AudioManager";
+import { activityWalkable } from "../../../../shared/activities";
+import { homesteadWalkable } from "../../../../shared/homestead";
 
 export class ExplorationView {
   private rides = new Map<string, Phaser.GameObjects.Container>();
@@ -148,7 +150,17 @@ export class ExplorationView {
           (d) =>
             d.state !== "hunted" &&
             Math.hypot(d.x - local.x, d.y - local.y) <= BOW_RANGE &&
-            clearBowPath(local, d, room.homesteadSlots),
+            clearBowPath(local, d, room.homesteadSlots, (x, y, r) =>
+              room.homesteadActivities
+                ? activityWalkable(
+                    x,
+                    y,
+                    room.homesteadSlots,
+                    room.homesteadActivities.barnSlots,
+                    r,
+                  )
+                : homesteadWalkable(x, y, room.homesteadSlots, r),
+            ),
         )
         .sort(
           (a, b) =>

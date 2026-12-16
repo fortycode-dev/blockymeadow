@@ -15,15 +15,16 @@ export function clearBowPath(
   from: { x: number; y: number },
   to: { x: number; y: number },
   slots: HomesteadSlot[],
+  canWalk = (x: number, y: number, radius: number) =>
+    homesteadWalkable(x, y, slots, radius),
 ) {
   const distance = Math.hypot(to.x - from.x, to.y - from.y),
     steps = Math.max(1, Math.ceil(distance / 6));
   for (let i = 1; i <= steps; i++)
     if (
-      !homesteadWalkable(
+      !canWalk(
         from.x + ((to.x - from.x) * i) / steps,
         from.y + ((to.y - from.y) * i) / steps,
-        slots,
         2,
       )
     )

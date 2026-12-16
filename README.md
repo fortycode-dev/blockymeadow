@@ -69,7 +69,7 @@ Room codes work only against this running server. Closing/restarting the server 
 - Correct answers award **10 / 20 / 30** points and collect the item for everyone.
 - Each player may answer incorrectly **three times per item per match**. Every wrong answer releases the item immediately so other players can access it. After the third wrong answer, only that player is blocked from that item. Closing/reopening or reconnecting does not reset attempts. A new match resets them.
 - An open question locks the item for up to two minutes (or the match deadline). Movement pauses for that player. Cancel, disconnect, timeout, and game end release the lock. The shared timer keeps running.
-- Rooms begin in a lobby. Everyone connected must be ready; the host chooses **Sunny Meadow**, **Halloween Night**, or **Dream House & Garden**. Meadow/Halloween offer 3/5/7 minutes; Dream House & Garden offers 10/15 minutes or **Sampai selesai** (Until Complete, no timer). Mode and duration are shared with everyone. Solo play is allowed. Late joins wait for the next lobby.
+- Rooms begin in a lobby. Everyone connected must be ready for the initial start; the host chooses **Sunny Meadow**, **Halloween Night**, or **Dream House & Garden**. Meadow/Halloween offer 3/5/7 minutes; Dream House & Garden offers 10/15 minutes or **Sampai selesai** (Until Complete, no timer). Mode and duration are shared with everyone. Solo play is allowed. **Players can also join during the countdown or active game**, including completed-house exploration, by entering the room code. They enter directly without a ready/lobby step, start at zero score on safe unoccupied ground, and receive the current timer, scores, buildings, animals, and activities. Joining never resets the match or other players' progress. Four-player capacity and reconnect reservations still apply. Finished matches wait for the host to return to the lobby before accepting new players.
 - In Sunny Meadow, a match ends when all 24 chests are collected or the clock expires. Halloween's early ending requires both all chests collected and the fortress complete. Equal scores share a rank. Host **Main lagi** returns everyone to the same room's lobby, ready for fresh positions/questions. The selected mode remains available and can be changed before the next round.
 - Disconnected players have 30 seconds to reconnect with their private session token. Their avatar disappears and any lock releases immediately. Host responsibility passes to a connected player.
 - Sound, background music, and effects settings persist locally. Browser audio starts after a gesture. Music ducks during questions and speech.
@@ -103,7 +103,7 @@ Accessibility/readability guidance came from the [OpenAI speech skill](https://g
 
 ## Fishing at ponds
 
-- Fishing is available in **Sunny Meadow**. Both building modes disable fishing.
+- Question-based fishing is available in **Sunny Meadow**. Halloween disables fishing. Dream House & Garden unlocks **free-play fishing after the house is complete**, as described below.
 - Stand on land near either pond. The **Mancing** button appears near the water.
 - Tap **Mancing** to throw the lure. Your character holds a rod while the bobber floats in the pond. Movement pauses until you cancel or finish.
 - After a random 3–7 seconds (following the casting motion), a fish bites: the bobber wiggles, an exclamation mark appears, and **Tarik pancing!** becomes available. You have 30 seconds to pull.
@@ -160,6 +160,21 @@ These activities unlock **only after all 45 homestead pieces are completed**. Th
 - Disconnecting or leaving releases the rider's vehicle for others. Reconnecting during the existing grace window preserves the hunt count and returns the player on foot. World actors and counters are in memory only and reset with a new match/room.
 
 Socket requests are `ride:mount`, `ride:dismount`, and `deer:shoot`; `deer:hunted` broadcasts the shared hit effect. Ride ownership, completion gating, speed, proximity, aim range, obstacles, cooldown, hits and respawning are server-controlled.
+
+## After completion: pool, barns and playground
+
+The original house/garden/yard goal remains **45 pieces**. Completing it immediately reveals the pool, playground, and two barn outlines. After the eight-second celebration, new material chests supply **6 chicken-barn parts** and **8 cow-barn parts**. These extra buildings do not reset the house goal or restart its timer.
+
+- **Swimming pool:** north of the house. Approach its ladder and choose **Berenang** (or E), then move with WASD/arrows/joystick. Water confines swimming; choose **Keluar kolam** or E to return to dry land. Horses and bikes cannot enter the pool.
+- **Barns:** east of the house. Answer the new material-chest questions, carry one part, and follow the arrow to its matching outline. Placement remains automatic, awarding +10 points in addition to the question's usual points. Chest locks, three wrong attempts per player, reservations, and all-blocked-chest replacement still apply. All barn parts can be built in any order.
+- **Animals:** the completed six-part chicken coop spawns **4 chickens**; the completed eight-part cow barn spawns **3 cows**. Each barn unlocks its own animals independently, once. Animals wander in their respective yards and are synchronized to everyone.
+- **Free fishing:** approach an existing natural pond, cast, wait 3–7 seconds plus the cast animation for a bite, and choose **Tarik pancing!**. A timely pull catches a fish directly, without a question or learning points/accuracy changes. Fish count and catch animation still update. A missed bite expires after 30 seconds; players may cast again.
+- **Slide:** approach the ladder in the northeast playground and choose **Naik seluncuran** or E. One player at a time automatically climbs for 3 seconds, slides for 1.7 seconds with both hands up, and steps out at the bottom. **Turun dari permainan** or E cancels safely.
+- **Seesaw:** choose **Naik jungkat-jungkit** or E near an available seat. One player waits; **two distinct connected players** start the shared up/down motion. Capacity is two. If one leaves or disconnects, the remaining seat stops and waits for another player. Players use a seated pose.
+
+Swimming/playground activities and free fishing have no learning-point rewards. Ride, swim, slide, seesaw, fishing, and chest/build interactions are mutually validated so a player cannot own incompatible actions at the same time. Normal movement is server-controlled; slide/seesaw trajectories override movement input. Stopping an activity clears stale input. Disconnect/reload releases the activity and preserves barn progress/animals while the room and server remain active. Reset/restart clears the world as before.
+
+Room snapshots add `homesteadActivities` (null before unlock), containing `barnSlots`, `animals`, `actions`, and `seesawStartedAt`. New commands are `activity:enter { kind: "swim" | "slide" | "seesaw" }`, `activity:leave`, and `fishing:reel { castId }`. Barns reuse `item:*` and `homestead:place_item`; free fish reuse the `fishing:caught` effect with zero points. Shared geometry is in `shared/activities.ts`, authoritative logic in `server/src/PostHomeSession.ts`, and procedural artwork/rendering in `activitiesArt.ts` / `PostHomeView.ts`. Gadis mode/exploration narration has been regenerated for these rules.
 
 ## Add or edit questions
 

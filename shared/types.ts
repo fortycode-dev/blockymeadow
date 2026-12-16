@@ -128,6 +128,7 @@ export interface RoomState {
   rides: Ride[];
   deer: Deer[];
   arrows: BowArrow[];
+  homesteadActivities: HomesteadActivities | null;
 }
 export interface Credentials {
   roomCode: string;
@@ -177,6 +178,7 @@ export interface FishingState {
   phase: "casting" | "waiting" | "bite" | "answering";
   castAt: number;
   expiresAt: number;
+  freePlay?: boolean;
 }
 export interface FishCelebration extends Celebration {
   fishKind: FishKind;
@@ -227,7 +229,9 @@ export type BuildItemType =
   | "lantern"
   | "bench"
   | "mailbox"
-  | "well";
+  | "well"
+  | "chicken_barn_part"
+  | "cow_barn_part";
 export interface BuildItem {
   category: BuildCategory;
   itemType: BuildItemType;
@@ -277,4 +281,28 @@ export interface DeerHunted {
   deerId: string;
   x: number;
   y: number;
+}
+export type FarmAnimalKind = "chicken" | "cow";
+export interface FarmAnimal {
+  id: string;
+  kind: FarmAnimalKind;
+  x: number;
+  y: number;
+  direction: Direction;
+  isMoving: boolean;
+}
+export interface PlayerActivity {
+  playerId: string;
+  kind: "swim" | "slide" | "seesaw";
+  phase: "swimming" | "climbing" | "sliding" | "waiting" | "playing";
+  startedAt: number;
+  progress: number;
+  lift: number;
+  seat?: number;
+}
+export interface HomesteadActivities {
+  barnSlots: HomesteadSlot[];
+  animals: FarmAnimal[];
+  actions: PlayerActivity[];
+  seesawStartedAt: number | null;
 }

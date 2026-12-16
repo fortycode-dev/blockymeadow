@@ -27,10 +27,14 @@ export function FishingPrompt({
     state.question ||
     state.outcome ||
     state.inputBlocked ||
+    player?.rideId ||
+    player?.carriedItem ||
+    room.homesteadActivities?.actions.some((a) => a.playerId === playerId) ||
     (!spot && !fishing)
   )
     return null;
   const bite = fishing?.phase === "bite" || fishing?.phase === "answering";
+  const freePlay = room.mode === "homestead";
   return (
     <div
       className={`item-prompt fishing-prompt ${bite ? "has-bite" : ""}`}
@@ -60,9 +64,13 @@ export function FishingPrompt({
         <span>
           {fishing
             ? bite
-              ? "Jawab pertanyaan untuk mendapatkan ikan."
+              ? freePlay
+                ? "Tarik sekarang untuk menangkap ikan!"
+                : "Jawab pertanyaan untuk mendapatkan ikan."
               : "Perhatikan pelampung di air."
-            : "Lempar umpan · Jawab soal · Tangkap ikan"}
+            : freePlay
+              ? "Lempar umpan · Tunggu gigitan · Tangkap ikan"
+              : "Lempar umpan · Jawab soal · Tangkap ikan"}
         </span>
         <small className="fishing-tally">
           🐟 {player?.fishCaught ?? 0} ikan ditangkap
@@ -73,7 +81,11 @@ export function FishingPrompt({
           className="button primary"
           disabled={state.pending || (!!fishing && !bite)}
           onClick={() =>
-            fishing ? void hookFish(fishing.id) : void act("fishing:cast")
+            fishing
+              ? freePlay
+                ? void act("fishing:reel", { castId: fishing.id })
+                : void hookFish(fishing.id)
+              : void act("fishing:cast")
           }
         >
           {fishing ? (bite ? "Tarik pancing!" : "Menunggu ikan…") : "Mancing"}

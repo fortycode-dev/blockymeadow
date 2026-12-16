@@ -10,6 +10,10 @@ import {
   WORLD,
 } from "../../../../shared/map";
 import type { GameMode } from "../../../../shared/types";
+import {
+  clearedPostHomeTree,
+  inPostHomeArea,
+} from "../../../../shared/activities";
 import { FORTRESS, inFortressArea } from "../../../../shared/fortress";
 import {
   clearedHomeTree,
@@ -18,13 +22,19 @@ import {
   inHomesteadArea,
 } from "../../../../shared/homestead";
 
-export function buildMeadow(scene: Phaser.Scene, mode: GameMode = "meadow") {
+export function buildMeadow(
+  scene: Phaser.Scene,
+  mode: GameMode = "meadow",
+  postHome = false,
+) {
   const existing = new Set(scene.children.list);
   const night = mode === "halloween";
   const home = mode === "homestead";
   const rng = seeded(9182);
   const groundKey = home
-    ? "homestead-ground"
+    ? postHome
+      ? "homestead-ground-post"
+      : "homestead-ground"
     : night
       ? "halloween-ground"
       : "meadow-ground";
@@ -116,7 +126,8 @@ export function buildMeadow(scene: Phaser.Scene, mode: GameMode = "meadow") {
   scene.add.image(0, 0, groundKey).setOrigin(0).setDepth(-100);
   const trees: Phaser.GameObjects.Image[] = [];
   for (const [tx, ty] of TREES.filter(
-    ([x, y]) => !home || !clearedHomeTree(x, y),
+    ([x, y]) =>
+      !home || !(postHome ? clearedPostHomeTree(x, y) : clearedHomeTree(x, y)),
   ))
     trees.push(
       scene.add
@@ -142,7 +153,9 @@ export function buildMeadow(scene: Phaser.Scene, mode: GameMode = "meadow") {
       isPath(tx, ty) ||
       waterAt(tx, ty) ||
       (night && inFortressArea(tx * TILE, ty * TILE, 48)) ||
-      (home && inHomesteadArea(tx * TILE, ty * TILE, 16)) ||
+      (home &&
+        (inHomesteadArea(tx * TILE, ty * TILE, 16) ||
+          (postHome && inPostHomeArea(tx * TILE, ty * TILE)))) ||
       TREES.some(([x, y]) => Math.abs(x - tx) < 1 && Math.abs(y - ty) < 1)
     )
       continue;

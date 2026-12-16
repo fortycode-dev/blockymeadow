@@ -11,6 +11,15 @@ import { act, store } from "../network/store";
 import { audio } from "../game/audio/AudioManager";
 import { Icon } from "./Icons";
 import { HOME_CELEBRATION_MS } from "../../../shared/homestead";
+import {
+  ACTIVITY_RADIUS,
+  POOL,
+  SEESAW,
+  SLIDE,
+  activityWalkable,
+} from "../../../shared/activities";
+import { INTERACTION_RADIUS, fishingSpotAt } from "../../../shared/map";
+import { homesteadWalkable } from "../../../shared/homestead";
 
 export function ExplorationHUD({
   room,
@@ -26,6 +35,44 @@ export function ExplorationHUD({
   const riding = room.rides.find(
     (r) => r.id === me?.rideId && r.riderId === playerId,
   );
+  const activity = room.homesteadActivities?.actions.find(
+    (a) => a.playerId === playerId,
+  );
+  const fishing = room.fishing.some((f) => f.playerId === playerId);
+  const equipment =
+    me && !riding && !me.carriedItem && !activity
+      ? (
+          [
+            {
+              kind: "swim",
+              entry: POOL.entry,
+              label: "Berenang",
+              icon: "swim",
+            },
+            {
+              kind: "slide",
+              entry: SLIDE.entry,
+              label: "Naik seluncuran",
+              icon: "slide",
+            },
+            ...SEESAW.entries.map((entry) => ({
+              kind: "seesaw",
+              entry,
+              label: "Naik jungkat-jungkit",
+              icon: "seesaw",
+            })),
+          ] as const
+        )
+          .filter(
+            (v) =>
+              Math.hypot(v.entry.x - me.x, v.entry.y - me.y) <= ACTIVITY_RADIUS,
+          )
+          .sort(
+            (a, b) =>
+              Math.hypot(a.entry.x - me.x, a.entry.y - me.y) -
+              Math.hypot(b.entry.x - me.x, b.entry.y - me.y),
+          )[0]
+      : undefined;
   const nearby = me
     ? room.rides
         .filter((r) => Math.hypot(r.x - me.x, r.y - me.y) <= RIDE_RADIUS)
@@ -42,7 +89,17 @@ export function ExplorationHUD({
           (d) =>
             d.state !== "hunted" &&
             Math.hypot(d.x - me.x, d.y - me.y) <= BOW_RANGE &&
-            clearBowPath(me, d, room.homesteadSlots),
+            clearBowPath(me, d, room.homesteadSlots, (x, y, r) =>
+              room.homesteadActivities
+                ? activityWalkable(
+                    x,
+                    y,
+                    room.homesteadSlots,
+                    room.homesteadActivities.barnSlots,
+                    r,
+                  )
+                : homesteadWalkable(x, y, room.homesteadSlots, r),
+            ),
         )
         .sort(
           (a, b) =>
@@ -66,12 +123,28 @@ export function ExplorationHUD({
   }, [riding?.id]);
   async function ride() {
     if (state.pending) return;
+    if (activity) {
+      await act("activity:leave");
+      return;
+    }
+    if (equipment) {
+      await act("activity:enter", { kind: equipment.kind });
+      return;
+    }
     if (riding) await act("ride:dismount");
     else if (nearby && !nearby.riderId)
       await act("ride:mount", { rideId: nearby.id });
   }
   async function shoot() {
-    if (!target || state.pending || now < readyAt) return;
+    if (
+      !target ||
+      state.pending ||
+      now < readyAt ||
+      activity ||
+      fishing ||
+      me?.carriedItem
+    )
+      return;
     const result = await act("deer:shoot", { deerId: target.id });
     if (result) {
       audio.sfx("bow");
@@ -97,14 +170,84 @@ export function ExplorationHUD({
       }
       if (e.key === " ") {
         if (e.target instanceof HTMLButtonElement) return;
+        if (
+          me &&
+          room.items.some(
+            (i) => Math.hypot(i.x - me.x, i.y - me.y) <= INTERACTION_RADIUS,
+          )
+        )
+          return;
         e.preventDefault();
         void shoot();
       }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [enabled, riding, nearby, target, state.pending, readyAt, now]);
-  if (!enabled || !me) return null;
+  }, [
+    enabled,
+    riding,
+    nearby,
+    target,
+    state.pending,
+    readyAt,
+    now,
+    activity,
+    equipment,
+    fishing,
+    me,
+  ]);
+  if (!enabled || !me || fishing || me.carriedItem) return null;
+  if (
+    !activity &&
+    !riding &&
+    (fishingSpotAt(me.x, me.y) ||
+      room.items.some(
+        (i) => Math.hypot(i.x - me.x, i.y - me.y) <= INTERACTION_RADIUS,
+      ))
+  )
+    return null;
+  if (activity)
+    return (
+      <div
+        className="exploration-panel activity-panel"
+        role="region"
+        aria-label="Kegiatan taman bermain"
+      >
+        <div className="explore-heading">
+          <strong>
+            {activity.kind === "swim"
+              ? "Asyik, berenang!"
+              : activity.kind === "slide"
+                ? activity.phase === "climbing"
+                  ? "Naik tangga…"
+                  : "Hore, meluncur! Angkat tangan!"
+                : activity.phase === "waiting"
+                  ? "Tunggu satu teman lagi"
+                  : "Naik turun bersama!"}
+          </strong>
+        </div>
+        <p>
+          {activity.kind === "swim"
+            ? "Gerakkan joystick atau tombol panah di dalam kolam."
+            : activity.kind === "slide"
+              ? "Karakter naik dan meluncur otomatis. Tunggu sampai turun."
+              : activity.phase === "waiting"
+                ? "Jungkat-jungkit mulai saat dua pemain duduk."
+                : "Jungkat-jungkit bergerak bersama. Teman turun? Kita tunggu lagi."}
+        </p>
+        <button
+          className="button secondary"
+          aria-label={
+            activity.kind === "swim" ? "Keluar kolam" : "Turun dari permainan"
+          }
+          disabled={state.pending}
+          onClick={() => void act("activity:leave")}
+        >
+          {activity.kind === "swim" ? "Keluar kolam" : "Turun dari permainan"}
+          <kbd>E</kbd>
+        </button>
+      </div>
+    );
   return (
     <div
       className="exploration-panel"
@@ -124,10 +267,24 @@ export function ExplorationHUD({
           ? "Pakai WASD, panah, atau joystick seperti biasa."
           : nearby
             ? `${RIDE_INFO[nearby.kind].label} ada di dekatmu. Ayo berkeliling!`
-            : "Kuda dan sepeda di selatan halaman. Cari rusa di padang rumput."}
+            : equipment
+              ? "Dekati permainan dan pilih tombol untuk mulai."
+              : "Kolam di utara, taman bermain dan kandang di timur, kendaraan di selatan."}
       </p>
       <div className="explore-actions">
-        {(riding || nearby) && (
+        {equipment && (
+          <button
+            className="button secondary"
+            aria-label={equipment.label}
+            disabled={state.pending}
+            onClick={() => void act("activity:enter", { kind: equipment.kind })}
+          >
+            <Icon name={equipment.icon} />
+            {equipment.label}
+            <kbd>E</kbd>
+          </button>
+        )}
+        {!equipment && (riding || nearby) && (
           <button
             className="button secondary"
             disabled={state.pending || (!riding && !!nearby?.riderId)}

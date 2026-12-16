@@ -444,7 +444,7 @@ export default function App() {
                 </strong>
                 <p>
                   {room?.mode === "homestead" ? (
-                    "Pilih peti Rumah, Kebun, atau Halaman. Jawaban benar memberi satu bahan. Ikuti panah ke kotak emas yang cocok untuk memasangnya otomatis dan mendapat 10 poin. Bawa satu bahan saja; pasang dahulu sebelum membuka peti lain. Semua bagian boleh dibangun dalam urutan apa saja. Pilih 10 menit, 15 menit, atau Sampai selesai di lobi. Tidak ada memancing di mode ini."
+                    "Pilih peti Rumah, Kebun, atau Halaman. Jawaban benar memberi satu bahan. Ikuti panah ke kotak emas yang cocok untuk memasangnya otomatis dan mendapat 10 poin. Bawa satu bahan saja; pasang dahulu sebelum membuka peti lain. Semua bagian boleh dibangun dalam urutan apa saja. Pilih 10 menit, 15 menit, atau Sampai selesai di lobi. Setelah rumah selesai, peti baru menyediakan 6 bagian kandang ayam dan 8 bagian kandang sapi. Hewan muncul otomatis setelah kandangnya selesai."
                   ) : room?.mode === "halloween" ? (
                     "Setiap jawaban peti yang benar memberi satu balok. Bawa ke sisi garis benteng untuk memasangnya otomatis dan mendapat 5 poin. Pasang dahulu sebelum membuka peti lain. Setelah benteng selesai, lanjut kumpulkan peti! Zombie hanya berkata Boo, tanpa kehilangan poin. Mode ini tidak menyediakan memancing."
                   ) : (
@@ -470,7 +470,14 @@ export default function App() {
                     rusa di tempat lapang, lalu pilih Panah rusa atau tekan
                     Spasi. Busur membidik otomatis; rusa kartun akan muncul
                     lagi. Semua ini permainan bebas. Kamu boleh terus menjelajah
-                    sampai keluar ruangan.
+                    sampai keluar ruangan. Kolam renang di utara: dekati tangga
+                    dan pilih Berenang, lalu gerakkan joystick atau tombol
+                    panah. Di timur ada seluncuran dengan gerakan naik dan
+                    meluncur otomatis, serta jungkat-jungkit yang perlu dua
+                    pemain duduk. Dekati kolam alami untuk memancing bebas:
+                    lempar, tunggu gigitan, lalu tarik ikan tanpa soal atau poin
+                    belajar. Tekan E atau tombol keluar untuk mengakhiri
+                    kegiatan.
                   </p>
                 </div>
               </li>

@@ -16,6 +16,13 @@ import { FortressHUD } from "./FortressHUD";
 import { HomesteadHUD } from "./HomesteadHUD";
 import { ExplorationHUD } from "./ExplorationHUD";
 import { BUILD_CATEGORIES, clearedHomeTree } from "../../../shared/homestead";
+import {
+  POOL,
+  BARNS,
+  SLIDE,
+  SEESAW,
+  clearedPostHomeTree,
+} from "../../../shared/activities";
 
 export function MiniMap({
   room,
@@ -51,7 +58,11 @@ export function MiniMap({
           />
         ))}
         {TREES.filter(
-          ([x, y]) => room.mode !== "homestead" || !clearedHomeTree(x, y),
+          ([x, y]) =>
+            room.mode !== "homestead" ||
+            !(room.homesteadActivities
+              ? clearedPostHomeTree(x, y)
+              : clearedHomeTree(x, y)),
         ).map(([x, y], i) => (
           <rect
             key={i}
@@ -73,6 +84,29 @@ export function MiniMap({
             strokeWidth="8"
           />
         ))}
+        {room.homesteadActivities && (
+          <>
+            <rect
+              x={POOL.x}
+              y={POOL.y}
+              width={POOL.width}
+              height={POOL.height}
+              fill="#80c5d0"
+            />
+            {Object.values(BARNS).map((b) => (
+              <rect
+                key={b.itemType}
+                x={b.x}
+                y={b.y}
+                width={b.width}
+                height={b.height}
+                fill="#bb8261"
+              />
+            ))}
+            <circle cx={SLIDE.x + 60} cy={SLIDE.y + 50} r="30" fill="#efcf75" />
+            <circle cx={SEESAW.x} cy={SEESAW.y} r="30" fill="#efcf75" />
+          </>
+        )}
         {room.fortressSlots.map((slot) => (
           <rect
             key={slot.id}
@@ -224,7 +258,9 @@ export function HUD({ room, playerId }: { room: RoomState; playerId: string }) {
     !state.question &&
     !state.outcome &&
     !state.inputBlocked &&
-    room.homesteadCompletedAt === null
+    !me?.rideId &&
+    !room.homesteadActivities?.actions.some((a) => a.playerId === playerId) &&
+    (room.homesteadCompletedAt === null || !!room.homesteadActivities)
       ? room.items
           .filter(
             (i) => Math.hypot(i.x - me.x, i.y - me.y) <= INTERACTION_RADIUS,
@@ -386,7 +422,7 @@ export function HUD({ room, playerId }: { room: RoomState; playerId: string }) {
             onDismiss={() => setDismissed(nearest.id)}
           />
         )}
-        {room.mode === "meadow" && (
+        {(room.mode === "meadow" || !!room.homesteadActivities) && (
           <FishingPrompt room={room} playerId={playerId} />
         )}
       </div>

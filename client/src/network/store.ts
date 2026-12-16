@@ -230,6 +230,7 @@ socket.on("room:updated", (room: RoomState) => {
     rides: state.room?.rides,
     deer: state.room?.deer,
     arrows: state.room?.arrows,
+    homesteadActivities: state.room?.homesteadActivities,
     attempts: state.attempts,
     question: state.question?.question,
     endsAt: state.room?.endsAt,

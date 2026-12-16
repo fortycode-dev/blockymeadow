@@ -140,13 +140,18 @@ export class FishingView {
       },
     });
     const label = this.scene.add
-      .text(event.x, event.y - 85, `+${event.points} ★  ·  Dapat ikan!`, {
-        fontFamily: "Trebuchet MS",
-        fontSize: "12px",
-        color: "#fff4c2",
-        stroke: "#527365",
-        strokeThickness: 3,
-      })
+      .text(
+        event.x,
+        event.y - 85,
+        event.points ? `+${event.points} ★  ·  Dapat ikan!` : "Dapat ikan! 🐟",
+        {
+          fontFamily: "Trebuchet MS",
+          fontSize: "12px",
+          color: "#fff4c2",
+          stroke: "#527365",
+          strokeThickness: 3,
+        },
+      )
       .setOrigin(0.5)
       .setDepth(3300)
       .setAlpha(0);

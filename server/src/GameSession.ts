@@ -5,6 +5,7 @@ import {
   reachableTiles,
   SPEED,
   SPAWN,
+  walkable,
 } from "../../shared/map.js";
 import { fortressWalkable, inFortressArea } from "../../shared/fortress.js";
 import type {
@@ -31,6 +32,10 @@ import { RuleError } from "./errors.js";
 import { FortressSession } from "./FortressSession.js";
 import { HomesteadSession } from "./HomesteadSession.js";
 import { ExplorationSession } from "./ExplorationSession.js";
+import { PostHomeSession } from "./PostHomeSession.js";
+import { inPostHomeArea } from "../../shared/activities.js";
+import type { PlayerActivity } from "../../shared/types.js";
+import { HOME_CELEBRATION_MS } from "../../shared/homestead.js";
 export { RuleError } from "./errors.js";
 
 export const LOCK_MS = 120_000;
@@ -43,6 +48,7 @@ export class GameSession {
   fortress: FortressSession;
   homestead: HomesteadSession;
   exploration: ExplorationSession;
+  activities: PostHomeSession;
   private homeSpawnPositions: { x: number; y: number }[] = [];
   private homeQuestionIds = new Set<string>();
   private blockedHomeSince = new Map<string, number>();
@@ -61,12 +67,21 @@ export class GameSession {
     public players: Map<string, Player>,
     public bank: Question[] = questions,
   ) {
-    this.fishing = new FishingSession(players, bank);
+    this.fishing = new FishingSession(players, bank, (x, y) =>
+      this.mode === "homestead" && this.activities?.started
+        ? this.activities.walkable(x, y)
+        : walkable(x, y),
+    );
     this.fortress = new FortressSession(players);
     this.homestead = new HomesteadSession(players);
+    this.activities = new PostHomeSession(players, () => this.homestead.slots);
     this.exploration = new ExplorationSession(
       players,
       () => this.homestead.slots,
+      (x, y, radius = 10) =>
+        this.activities.started
+          ? this.activities.walkable(x, y, radius)
+          : homesteadWalkable(x, y, this.homestead.slots, radius),
     );
   }
 
@@ -85,6 +100,7 @@ export class GameSession {
     this.fortress.clear();
     this.homestead.clear();
     this.exploration.clear();
+    this.activities.clear();
     this.homeQuestionIds.clear();
     this.blockedHomeSince.clear();
     this.nextHomeRefill = 0;
@@ -160,6 +176,7 @@ export class GameSession {
     }
   }
   reset() {
+    this.activities.clear();
     this.fishing.clear();
     this.fortress.clear();
     this.homestead.clear();
@@ -174,6 +191,46 @@ export class GameSession {
       p.ready = false;
       p.isMoving = false;
     }
+  }
+  spawnForNewPlayer() {
+    const canWalk = (x: number, y: number, radius = 10) =>
+      this.mode === "halloween"
+        ? fortressWalkable(x, y, this.fortress.slots, false, radius)
+        : this.mode === "homestead"
+          ? this.activities.started
+            ? this.activities.walkable(x, y, radius)
+            : homesteadWalkable(x, y, this.homestead.slots, radius)
+          : walkable(x, y, radius);
+    const land = reachableTiles(canWalk).sort(
+      (a, b) =>
+        Math.hypot(a.x - SPAWN.x, a.y - SPAWN.y) -
+        Math.hypot(b.x - SPAWN.x, b.y - SPAWN.y),
+    );
+    const clearOfPlayers = (point: { x: number; y: number }) =>
+      [...this.players.values()].every(
+        (p) => Math.hypot(p.x - point.x, p.y - point.y) >= 56,
+      );
+    const point =
+      land.find(
+        (v) =>
+          clearOfPlayers(v) &&
+          [...this.items.values()].every(
+            (i) => Math.hypot(i.x - v.x, i.y - v.y) >= 80,
+          ) &&
+          this.fortress.zombies.every(
+            (z) => Math.hypot(z.x - v.x, z.y - v.y) >= 120,
+          ) &&
+          this.exploration.rides.every(
+            (r) => Math.hypot(r.x - v.x, r.y - v.y) >= 40,
+          ),
+      ) ??
+      land.find(clearOfPlayers) ??
+      land[0];
+    if (!point)
+      throw new RuleError(
+        "Belum ada tempat masuk yang aman. Coba sebentar lagi, ya.",
+      );
+    return { x: point.x, y: point.y };
   }
   input(playerId: string, input: Input, now = Date.now()) {
     if (
@@ -205,6 +262,7 @@ export class GameSession {
     for (const player of this.players.values()) {
       const input = this.inputs.get(player.id);
       const locked =
+        this.activities.actions.has(player.id) ||
         this.fishing.has(player.id) ||
         [...this.items.values()].some((i) => i.lockedBy === player.id);
       if (!player.connected || locked || !input || now - input.received > 350) {
@@ -227,7 +285,10 @@ export class GameSession {
           input.dy,
           Math.min(dt, 0.1),
           this.mode === "homestead"
-            ? (x, y) => homesteadWalkable(x, y, this.homestead.slots)
+            ? (x, y) =>
+                this.activities.started
+                  ? this.activities.walkable(x, y)
+                  : homesteadWalkable(x, y, this.homestead.slots)
             : undefined,
           this.exploration.speedFor(player.id),
         );
@@ -246,6 +307,16 @@ export class GameSession {
       }
       if (this.homestead.completedAt !== null) {
         this.endsAt = null;
+        this.activities.start();
+        this.activities.tick(dt, now, this.inputs);
+        if (
+          now >= this.homestead.completedAt + HOME_CELEBRATION_MS &&
+          now >= this.nextHomeRefill
+        ) {
+          this.recycleBlockedHomeChests(now);
+          this.refillHomeChests(now);
+          this.nextHomeRefill = now + 500;
+        }
         this.exploration.start(now);
         this.exploration.tick(dt, now);
       }
@@ -260,12 +331,17 @@ export class GameSession {
     );
   }
   placeHomeItem(playerId: string, slotId?: string, now = Date.now()) {
+    if (this.mode === "homestead" && this.homestead.completedAt !== null) {
+      this.assertExploring(playerId);
+      return this.activities.place(playerId, slotId, now);
+    }
     this.assertPlaying(now);
     if (this.mode !== "homestead")
       throw new RuleError("Rumah impian ada di mode Dream House & Garden.");
     const slot = this.homestead.place(playerId, slotId, now);
     if (this.homestead.completedAt !== null) {
       this.endsAt = null;
+      this.activities.start();
       this.exploration.start(now);
     }
     return slot;
@@ -283,6 +359,7 @@ export class GameSession {
   }
   mountRide(playerId: string, rideId: string) {
     this.assertExploring(playerId);
+    this.assertActivityAvailable(playerId, true);
     this.inputs.delete(playerId);
     return this.exploration.mount(playerId, rideId);
   }
@@ -293,7 +370,42 @@ export class GameSession {
   }
   shootDeer(playerId: string, deerId?: string, now = Date.now()) {
     this.assertExploring(playerId);
+    this.assertActivityAvailable(playerId);
     return this.exploration.shoot(playerId, deerId, now);
+  }
+  private assertActivityAvailable(playerId: string, onFoot = false) {
+    const p = this.players.get(playerId)!;
+    if (onFoot && p.rideId)
+      throw new RuleError("Turun dahulu sebelum memulai kegiatan lain.");
+    if (
+      this.activities.actions.has(playerId) ||
+      this.fishing.has(playerId) ||
+      p.carriedItem ||
+      [...this.items.values()].some((i) => i.lockedBy === playerId)
+    )
+      throw new RuleError(
+        "Selesaikan kegiatan, pasang bahan, atau turun dahulu, ya.",
+      );
+  }
+  enterActivity(
+    playerId: string,
+    kind: PlayerActivity["kind"],
+    now = Date.now(),
+  ) {
+    this.assertExploring(playerId);
+    this.assertActivityAvailable(playerId, true);
+    this.inputs.delete(playerId);
+    return this.activities.enter(playerId, kind, now);
+  }
+  leaveActivity(playerId: string, now = Date.now()) {
+    this.assertExploring(playerId);
+    this.activities.leave(playerId, now);
+    this.inputs.delete(playerId);
+  }
+  private building() {
+    return this.homestead.completedAt === null
+      ? this.homestead
+      : this.activities.construction;
   }
   private spawnHomeChest(reward: BuildItem, excludedQuestionId?: string) {
     let pool = this.bank.filter(
@@ -322,6 +434,8 @@ export class GameSession {
     ];
     const candidates = this.homeSpawnPositions.filter(
       (p) =>
+        (!this.activities.started ||
+          (!inPostHomeArea(p.x, p.y) && this.activities.walkable(p.x, p.y))) &&
         [...this.items.values()].every(
           (i) => Math.hypot(i.x - p.x, i.y - p.y) >= 95,
         ) &&
@@ -350,9 +464,10 @@ export class GameSession {
     this.homeSpawnCounter++;
   }
   private refillHomeChests(_now: number) {
-    if (this.homestead.completedAt !== null) return;
+    const building = this.building();
+    if (building.completedAt !== null) return;
     while (this.items.size < 12) {
-      const missing = this.homestead.pendingRewards(this.items.values());
+      const missing = building.pendingRewards(this.items.values());
       if (!missing.length) break;
       const category = (["house", "garden", "yard"] as const)[
         this.homeSpawnCounter % 3
@@ -392,6 +507,7 @@ export class GameSession {
     return slot;
   }
   end() {
+    this.activities.clear();
     this.fishing.clear();
     this.exploration.clear();
     this.phase = "ended";
@@ -410,16 +526,19 @@ export class GameSession {
         item.lockExpiresAt = null;
       }
   }
-  assertPlaying(now: number) {
+  assertPlaying(now: number, allowBarn = false) {
     if (
       this.phase !== "playing" ||
       (this.endsAt !== null && now >= this.endsAt) ||
-      (this.mode === "homestead" && this.homestead.completedAt !== null)
+      (!allowBarn &&
+        this.mode === "homestead" &&
+        this.homestead.completedAt !== null)
     )
       throw new RuleError("Petualangan belum dimulai atau sudah selesai.");
   }
   lock(playerId: string, itemId: string, now = Date.now()): QuestionSession {
-    this.assertPlaying(now);
+    this.assertPlaying(now, true);
+    if (this.activities.started) this.assertActivityAvailableForChest(playerId);
     if (this.fishing.has(playerId))
       throw new RuleError("Selesaikan atau batalkan pancingmu dahulu, ya.");
     this.expireLocks(now);
@@ -471,6 +590,12 @@ export class GameSession {
     this.inputs.delete(playerId);
   }
   castFishing(playerId: string, now = Date.now()) {
+    if (this.mode === "homestead" && this.homestead.completedAt !== null) {
+      this.assertExploring(playerId);
+      this.assertActivityAvailable(playerId, true);
+      this.inputs.delete(playerId);
+      return this.fishing.cast(playerId, Infinity, now, true);
+    }
     this.assertPlaying(now);
     if (this.mode !== "meadow")
       throw new RuleError(
@@ -484,6 +609,17 @@ export class GameSession {
   hookFishing(playerId: string, castId: string, now = Date.now()) {
     this.assertPlaying(now);
     return this.fishing.hook(playerId, castId, this.endsAt!, now);
+  }
+  reelFreeFishing(playerId: string, castId: string, now = Date.now()) {
+    this.assertExploring(playerId);
+    return this.fishing.reelFree(playerId, castId, now);
+  }
+  private assertActivityAvailableForChest(playerId: string) {
+    const p = this.players.get(playerId);
+    if (this.activities.actions.has(playerId) || p?.rideId)
+      throw new RuleError(
+        "Turun dan selesaikan permainanmu sebelum membuka peti kandang.",
+      );
   }
   answerFishing(
     playerId: string,
@@ -500,7 +636,7 @@ export class GameSession {
     selectedIndex: number,
     now = Date.now(),
   ): AnswerResult {
-    this.assertPlaying(now);
+    this.assertPlaying(now, true);
     this.expireLocks(now);
     const item = this.items.get(itemId),
       player = this.players.get(playerId);
@@ -519,7 +655,7 @@ export class GameSession {
       this.mode === "homestead" &&
       (!item.buildItem ||
         player.carriedItem ||
-        !this.homestead.canAward(item.buildItem))
+        !this.building().canAward(item.buildItem))
     )
       throw new RuleError(
         "Bahan ini sudah cukup. Yuk cari peti lain yang masih dibutuhkan.",

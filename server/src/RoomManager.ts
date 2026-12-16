@@ -87,13 +87,15 @@ export class RoomManager {
       throw new RuleError("Ruangan tidak ditemukan. Periksa kodenya, ya.");
     if (room.players.size >= 4)
       throw new RuleError("Ruangan penuh (Room Full). Maksimal 4 pemain.");
-    if (room.game.phase !== "lobby")
+    if (room.game.phase === "ended")
       throw new RuleError(
-        "Teman sedang bermain. Bergabung setelah kembali ke lobi, ya.",
+        "Petualangan sudah selesai. Tunggu tuan rumah mengajak main lagi, ya.",
       );
+    const credentials = this.add(room, cleanName(name), avatar, socketId);
+    this.transferHost(room);
     return {
       room,
-      credentials: this.add(room, cleanName(name), avatar, socketId),
+      credentials,
     };
   }
   private add(
@@ -104,13 +106,16 @@ export class RoomManager {
   ): Credentials {
     const id = randomUUID(),
       token = randomBytes(32).toString("hex");
+    const active =
+      room.game.phase === "countdown" || room.game.phase === "playing";
+    const spawn = active ? room.game.spawnForNewPlayer() : SPAWN;
     room.players.set(id, {
       id,
       name,
       avatar: cleanAvatar(avatar),
-      ready: false,
+      ready: active,
       connected: true,
-      ...SPAWN,
+      ...spawn,
       direction: "down",
       isMoving: false,
       score: 0,
@@ -167,10 +172,12 @@ export class RoomManager {
     room.game.unlock(playerId);
     room.game.fishing.cancel(playerId);
     room.game.exploration.remove(playerId);
+    room.game.activities.leave(playerId);
     this.transferHost(room);
     room.lastActive = now;
   }
   remove(room: Room, playerId: string) {
+    room.game.activities.leave(playerId);
     room.game.unlock(playerId);
     room.game.fishing.cancel(playerId);
     room.game.exploration.remove(playerId);
@@ -218,6 +225,7 @@ export class RoomManager {
       rides: room.game.exploration.rides,
       deer: room.game.exploration.deer,
       arrows: room.game.exploration.publicArrows(),
+      homesteadActivities: room.game.activities.publicState(),
     };
   }
 }

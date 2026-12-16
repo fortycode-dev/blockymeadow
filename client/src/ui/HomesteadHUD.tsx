@@ -8,6 +8,7 @@ import {
 import type { BuildCategory, RoomState } from "../../../shared/types";
 import { audio } from "../game/audio/AudioManager";
 import { store } from "../network/store";
+import { BARNS } from "../../../shared/activities";
 
 export function HomesteadHUD({
   room,
@@ -38,7 +39,7 @@ export function HomesteadHUD({
     total = room.homesteadSlots.length;
   const target =
     carried && me
-      ? room.homesteadSlots
+      ? [...room.homesteadSlots, ...(room.homesteadActivities?.barnSlots ?? [])]
           .filter((s) => !s.filled && s.itemType === carried.itemType)
           .sort(
             (a, b) =>
@@ -79,21 +80,37 @@ export function HomesteadHUD({
           <span style={{ width: `${total ? (filled / total) * 100 : 0}%` }} />
         </div>
         <div className="home-category-counts">
-          {(["house", "garden", "yard"] as BuildCategory[]).map((category) => {
-            const info = BUILD_CATEGORIES[category],
-              slots = room.homesteadSlots.filter(
-                (s) => s.category === category,
-              );
-            return (
-              <span key={category} style={{ color: info.color }}>
-                <i>{info.icon}</i>
-                {info.label}{" "}
-                <b>
-                  {slots.filter((s) => s.filled).length}/{slots.length}
-                </b>
-              </span>
-            );
-          })}
+          {complete && room.homesteadActivities
+            ? Object.values(BARNS).map((b) => {
+                const slots = room.homesteadActivities!.barnSlots.filter(
+                  (s) => s.itemType === b.itemType,
+                );
+                return (
+                  <span key={b.itemType}>
+                    {b.label}{" "}
+                    <b>
+                      {slots.filter((s) => s.filled).length}/{slots.length}
+                    </b>
+                  </span>
+                );
+              })
+            : (["house", "garden", "yard"] as BuildCategory[]).map(
+                (category) => {
+                  const info = BUILD_CATEGORIES[category],
+                    slots = room.homesteadSlots.filter(
+                      (s) => s.category === category,
+                    );
+                  return (
+                    <span key={category} style={{ color: info.color }}>
+                      <i>{info.icon}</i>
+                      {info.label}{" "}
+                      <b>
+                        {slots.filter((s) => s.filled).length}/{slots.length}
+                      </b>
+                    </span>
+                  );
+                },
+              )}
         </div>
       </div>
       {carried && !hidden && (
@@ -139,7 +156,10 @@ export function HomesteadHUD({
             <div>
               <span className="eyebrow">45 BAGIAN · SATU IMPIAN BERSAMA</span>
               <strong>Rumah impian kita jadi!</strong>
-              <p>Kuda, sepeda, dan rusa kini tersedia. Yuk bertualang! ♡</p>
+              <p>
+                Kolam renang, taman bermain, dan kandang baru terbuka. Yuk
+                bertualang! ♡
+              </p>
             </div>
             <span>✦</span>
           </div>

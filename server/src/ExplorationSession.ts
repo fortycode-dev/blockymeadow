@@ -45,6 +45,8 @@ export class ExplorationSession {
   constructor(
     private players: Map<string, Player>,
     private slots: () => HomesteadSlot[],
+    private canWalk = (x: number, y: number, radius = 10) =>
+      homesteadWalkable(x, y, this.slots(), radius),
   ) {}
   clear() {
     this.rides = [];
@@ -61,9 +63,7 @@ export class ExplorationSession {
     if (this.started) return;
     this.started = true;
     this.spawns = reachableTiles(homeTerrainWalkable).filter(
-      (p) =>
-        !inHomesteadArea(p.x, p.y, 48) &&
-        homesteadWalkable(p.x, p.y, this.slots()),
+      (p) => !inHomesteadArea(p.x, p.y, 48) && this.canWalk(p.x, p.y),
     );
     for (const kind of ["horse", "bike"] as const)
       for (const tx of [17, 19, 28, 30]) {
@@ -71,7 +71,7 @@ export class ExplorationSession {
           x: tx * TILE + 16,
           y: (kind === "horse" ? 35 : 37) * TILE + 16,
         };
-        const point = homesteadWalkable(preferred.x, preferred.y, this.slots())
+        const point = this.canWalk(preferred.x, preferred.y)
           ? preferred
           : this.spawns.reduce((best, p) =>
               Math.hypot(p.x - preferred.x, p.y - preferred.y) <
@@ -106,7 +106,8 @@ export class ExplorationSession {
     }
   }
   private randomSpawn() {
-    const candidates = this.spawns.filter(
+    const available = this.spawns.filter((p) => this.canWalk(p.x, p.y));
+    const candidates = available.filter(
       (p) =>
         this.deer.every((d) => Math.hypot(d.x - p.x, d.y - p.y) > 100) &&
         this.rides.every((r) => Math.hypot(r.x - p.x, r.y - p.y) > 65) &&
@@ -116,7 +117,7 @@ export class ExplorationSession {
             Math.hypot(player.x - p.x, player.y - p.y) > 130,
         ),
     );
-    const pool = candidates.length ? candidates : this.spawns;
+    const pool = candidates.length ? candidates : available;
     return pool[randomInt(pool.length)];
   }
   mount(playerId: string, rideId: string) {
@@ -132,7 +133,7 @@ export class ExplorationSession {
       );
     if (Math.hypot(ride.x - p.x, ride.y - p.y) > RIDE_RADIUS)
       throw new RuleError("Dekati kuda atau sepedanya dahulu, ya.");
-    if (!homesteadWalkable(ride.x, ride.y, this.slots()))
+    if (!this.canWalk(ride.x, ride.y))
       throw new RuleError("Cari tempat yang lapang dahulu, ya.");
     ride.riderId = playerId;
     p.rideId = ride.id;
@@ -155,7 +156,7 @@ export class ExplorationSession {
           [0, -24],
           [0, 0],
         ])
-          if (homesteadWalkable(ride.x + dx, ride.y + dy, this.slots())) {
+          if (this.canWalk(ride.x + dx, ride.y + dy)) {
             p.x = ride.x + dx;
             p.y = ride.y + dy;
             break;
@@ -196,7 +197,7 @@ export class ExplorationSession {
           Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y),
       )[0];
     if (!deer) throw new RuleError("Dekati rusa agar busurmu bisa membidik.");
-    if (!clearBowPath(p, deer, this.slots()))
+    if (!clearBowPath(p, deer, this.slots(), this.canWalk))
       throw new RuleError(
         "Ada pohon atau bangunan di depan. Cari tempat membidik yang lapang, ya.",
       );
@@ -226,10 +227,27 @@ export class ExplorationSession {
         ride.x = p.x;
         ride.y = p.y;
         ride.direction = p.direction;
+      } else if (!this.canWalk(ride.x, ride.y)) {
+        const land = this.spawns.filter((v) => this.canWalk(v.x, v.y));
+        const nearest = land.reduce((a, b) =>
+          Math.hypot(a.x - ride.x, a.y - ride.y) <
+          Math.hypot(b.x - ride.x, b.y - ride.y)
+            ? a
+            : b,
+        );
+        ride.x = nearest.x;
+        ride.y = nearest.y;
       }
     }
     for (const deer of this.deer) {
       const ai = this.deerAI.get(deer.id)!;
+      if (deer.state !== "hunted" && !this.canWalk(deer.x, deer.y)) {
+        const point = this.randomSpawn();
+        Object.assign(deer, point, { state: "idle" });
+        ai.targetX = point.x;
+        ai.targetY = point.y;
+        ai.until = now + 1500;
+      }
       if (deer.state === "hunted") {
         if (now >= deer.respawnAt!) {
           const point = this.randomSpawn();
@@ -275,7 +293,7 @@ export class ExplorationSession {
                 y: deer.y + Math.sin(angle) * 100,
               };
             if (
-              homesteadWalkable(target.x, target.y, this.slots()) &&
+              this.canWalk(target.x, target.y) &&
               !inHomesteadArea(target.x, target.y)
             ) {
               ai.targetX = target.x;
@@ -303,8 +321,7 @@ export class ExplorationSession {
         dx,
         dy,
         Math.min(dt, 0.1),
-        (x, y) =>
-          homesteadWalkable(x, y, this.slots()) && !inHomesteadArea(x, y),
+        (x, y) => this.canWalk(x, y) && !inHomesteadArea(x, y),
         speed,
       );
       if (dx || dy)
@@ -332,7 +349,7 @@ export class ExplorationSession {
         arrow.distance += distance / steps;
         if (
           arrow.distance > BOW_RANGE + 60 ||
-          !homesteadWalkable(arrow.x, arrow.y, this.slots(), 2)
+          !this.canWalk(arrow.x, arrow.y, 2)
         )
           return false;
         const hit = this.deer.find(

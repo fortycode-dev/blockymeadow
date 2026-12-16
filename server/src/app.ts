@@ -52,6 +52,9 @@ export function createApplication() {
     for (const event of events.boos)
       io.to(room.code).emit("zombies:boo", event);
     const home = room.game.homestead.drainEvents();
+    home.placements.push(
+      ...room.game.activities.construction.drainEvents().placements,
+    );
     for (const event of home.placements)
       io.to(room.code).emit("homestead:placed", event);
     if (home.placements.length)
@@ -298,6 +301,27 @@ export function createApplication() {
       const ride = room.game.mountRide(playerId, p.rideId);
       broadcast(room);
       return ride;
+    });
+    handler("activity:enter", (p) => {
+      const { room, playerId } = context(socket);
+      if (!["swim", "slide", "seesaw"].includes(p.kind))
+        throw new RuleError("Pilih kolam atau permainan yang tersedia.");
+      const result = room.game.enterActivity(playerId, p.kind);
+      broadcast(room);
+      return result;
+    });
+    handler("activity:leave", () => {
+      const { room, playerId } = context(socket);
+      room.game.leaveActivity(playerId);
+      broadcast(room);
+      return {};
+    });
+    handler("fishing:reel", (p) => {
+      const { room, playerId } = context(socket);
+      const result = room.game.reelFreeFishing(playerId, p.castId);
+      io.to(room.code).emit("fishing:caught", result);
+      broadcast(room);
+      return result;
     });
     handler("ride:dismount", () => {
       const { room, playerId } = context(socket);

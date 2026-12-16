@@ -21,6 +21,20 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
     ),
     plus: <path d="M12 5v14M5 12h14" />,
     stop: <rect x="6" y="6" width="12" height="12" rx="2" />,
+    swim: (
+      <>
+        <circle cx="16" cy="5" r="2" />
+        <path d="m3 13 6-5 5 3 5 2M3 18q3-3 6 0t6 0 6 0M3 22q3-3 6 0t6 0 6 0" />
+      </>
+    ),
+    slide: <path d="M3 21V5h5l12 16h3M3 9h5M3 13h5M3 17h5M8 5v16m2-11 8 11" />,
+    seesaw: (
+      <>
+        <path d="m2 10 20 6M8 21l4-7 4 7H8M3 7v6m18 0v6" />
+        <circle cx="5" cy="4" r="2" />
+        <circle cx="19" cy="8" r="2" />
+      </>
+    ),
     "panel-expand": (
       <>
         <rect x="3" y="3" width="18" height="18" rx="3" />

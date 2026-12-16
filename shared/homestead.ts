@@ -29,6 +29,22 @@ export const BUILD_ITEMS: Record<
     solid?: boolean;
   }
 > = {
+  chicken_barn_part: {
+    category: "yard",
+    label: "Bagian kandang ayam",
+    layer: 1,
+    width: 2,
+    height: 2,
+    solid: true,
+  },
+  cow_barn_part: {
+    category: "yard",
+    label: "Bagian kandang sapi",
+    layer: 1,
+    width: 2,
+    height: 2,
+    solid: true,
+  },
   foundation: {
     category: "house",
     label: "Lantai batu",

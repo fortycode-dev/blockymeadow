@@ -51,7 +51,7 @@ test("horses, bikes and deer unlock only after the full Homestead is complete, w
   );
   assert.equal(game.exploration.deer.length, 6);
   for (const object of [...game.exploration.rides, ...game.exploration.deer])
-    assert(homesteadWalkable(object.x, object.y, game.homestead.slots));
+    assert(game.activities.walkable(object.x, object.y));
   for (const deer of game.exploration.deer)
     assert(!inHomesteadArea(deer.x, deer.y));
   game.tick(0, 4100);
@@ -135,8 +135,8 @@ test("disconnect/remove release ride ownership safely; reconnect retains hunt co
 test("bow rejects distant, unknown and tree-obstructed targets and enforces a shot cooldown", () => {
   const { game, p } = setup(),
     deer = game.exploration.deer[0];
-  Object.assign(p, { x: 1216, y: 816 });
-  Object.assign(deer, { x: 1376, y: 816 });
+  Object.assign(p, { x: 96, y: 631 });
+  Object.assign(deer, { x: 256, y: 631 });
   assert.throws(
     () => game.shootDeer(p.id, deer.id, 4100),
     /pohon atau bangunan/,
@@ -181,7 +181,7 @@ test("an actual arrow hit counts one cartoon deer without questions or learning 
   assert.equal(deer.respawnAt, null);
   assert.equal(p.deerHunted, 1);
   assert(Math.hypot(deer.x - before.x, deer.y - before.y) > 1);
-  assert(homesteadWalkable(deer.x, deer.y, game.homestead.slots));
+  assert(game.activities.walkable(deer.x, deer.y));
 });
 test("two arrows cannot count the same deer twice, and missed arrows stop at solid obstacles", () => {
   const { game, p, b } = setup(),
@@ -196,8 +196,8 @@ test("two arrows cannot count the same deer twice, and missed arrows stop at sol
   assert.equal(game.exploration.drainHunted().length, 1);
   const separate = setup(),
     d = separate.game.exploration.deer[0];
-  Object.assign(separate.p, { x: 1216, y: 816 });
-  Object.assign(d, { x: 1256, y: 816 });
+  Object.assign(separate.p, { x: 96, y: 631 });
+  Object.assign(d, { x: 136, y: 631 });
   separate.game.shootDeer(separate.p.id, d.id, 4100);
   Object.assign(d, { x: 1456, y: 1104 });
   for (let i = 1; i <= 5; i++)

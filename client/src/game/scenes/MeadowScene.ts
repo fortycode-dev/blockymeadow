@@ -17,6 +17,7 @@ import {
   SPAWN,
   walkable,
   WORLD,
+  reachableTiles,
 } from "../../../../shared/map";
 import { store, socket } from "../../network/store";
 import { audio } from "../audio/AudioManager";
@@ -36,6 +37,9 @@ import {
 import { HomesteadView } from "../entities/HomesteadView";
 import { createExplorationArt } from "../assets/explorationArt";
 import { ExplorationView } from "../entities/ExplorationView";
+import { PostHomeView } from "../entities/PostHomeView";
+import { createActivitiesArt } from "../assets/activitiesArt";
+import { activityWalkable } from "../../../../shared/activities";
 
 export const touchInput = { dx: 0, dy: 0 };
 interface PlayerView {
@@ -78,6 +82,8 @@ export class MeadowScene extends Phaser.Scene {
   private fortressView!: FortressView;
   private homesteadView!: HomesteadView;
   private explorationView!: ExplorationView;
+  private postHomeView!: PostHomeView;
+  private postHomeUnlocked = false;
   private mode: GameMode = "meadow";
   private catchingUntil = new Map<string, number>();
   private unsubscribe?: () => void;
@@ -94,11 +100,13 @@ export class MeadowScene extends Phaser.Scene {
     createHalloweenArt(this);
     createHomesteadArt(this);
     createExplorationArt(this);
+    createActivitiesArt(this);
     this.environment = buildMeadow(this);
     this.fishingView = new FishingView(this, this.reduceMotion);
     this.fortressView = new FortressView(this, this.reduceMotion);
     this.homesteadView = new HomesteadView(this, this.reduceMotion);
     this.explorationView = new ExplorationView(this, this.reduceMotion);
+    this.postHomeView = new PostHomeView(this, this.reduceMotion);
     this.cameras.main.setBounds(0, 0, WORLD, WORLD);
     this.cameras.main.centerOn(SPAWN.x, SPAWN.y - 90);
     const resize = () => {
@@ -306,12 +314,36 @@ export class MeadowScene extends Phaser.Scene {
     const state = store.get(),
       active = !!state.room && state.room.phase !== "lobby";
     const mode = state.room?.mode ?? "meadow";
-    if (mode !== this.mode) {
+    const postHomeUnlocked = active && !!state.room?.homesteadActivities;
+    if (mode !== this.mode || postHomeUnlocked !== this.postHomeUnlocked) {
       this.mode = mode;
+      this.postHomeUnlocked = postHomeUnlocked;
       for (const view of this.items.values()) view.root.destroy();
       this.items.clear();
       this.environment.destroy();
-      this.environment = buildMeadow(this, mode);
+      this.environment = buildMeadow(this, mode, postHomeUnlocked);
+      if (postHomeUnlocked && state.room?.homesteadActivities) {
+        const room = state.room;
+        const canWalk = (x: number, y: number) =>
+          activityWalkable(
+            x,
+            y,
+            room.homesteadSlots,
+            room.homesteadActivities!.barnSlots,
+          );
+        const land = reachableTiles(canWalk);
+        for (const animal of this.animals)
+          if (!canWalk(animal.x, animal.y)) {
+            const point = land.reduce((a, b) =>
+              Math.hypot(a.x - animal.x, a.y - animal.y) <
+              Math.hypot(b.x - animal.x, b.y - animal.y)
+                ? a
+                : b,
+            );
+            animal.x = animal.targetX = point.x;
+            animal.y = animal.targetY = point.y;
+          }
+      }
     }
     this.fortressView.sync(
       active
@@ -330,6 +362,7 @@ export class MeadowScene extends Phaser.Scene {
       active ? state.room!.homesteadCompletedAt : null,
     );
     this.explorationView.sync(state.room, active);
+    this.postHomeView.sync(state.room, active);
     const players = active
       ? state.room!.players.filter((p) => p.connected)
       : this.demoPlayers();
@@ -528,6 +561,7 @@ export class MeadowScene extends Phaser.Scene {
       time,
       Date.now() + state.clockOffset,
     );
+    this.postHomeView.update(active ? state.room : null, local, time, delta);
     const localFishing = (state.room?.fishing ?? []).some(
       (f) => f.playerId === state.credentials?.playerId,
     );
@@ -580,6 +614,15 @@ export class MeadowScene extends Phaser.Scene {
         (r) => r.id === p.rideId && r.riderId === p.id,
       );
       v.mount.setVisible(!!ride);
+      const activity = state.room?.homesteadActivities?.actions.find(
+        (a) => a.playerId === p.id,
+      );
+      v.sprite.setCrop();
+      if (activity?.kind === "swim") v.sprite.setCrop(0, 0, 24, 23);
+      if (activity?.phase === "sliding")
+        v.sprite.setTexture(`player-raised-${p.avatar.styleId}-${color}`);
+      if (activity?.kind === "seesaw")
+        v.sprite.setTexture(`player-seated-${p.avatar.styleId}-${color}`);
       v.name.setY(ride ? -78 : -59);
       v.score.setY(ride ? -60 : -41);
       if (ride) {
@@ -595,6 +638,17 @@ export class MeadowScene extends Phaser.Scene {
       else if (p.isMoving && !this.reduceMotion)
         v.sprite.y = Math.sin(time / 70) * 1.1;
       else v.sprite.y = 0;
+      if (activity) {
+        v.sprite.y =
+          activity.kind === "swim"
+            ? 15 + (this.reduceMotion ? 0 : Math.sin(time / 150) * 2)
+            : -activity.lift;
+        v.root.setDepth(
+          activity.kind === "slide" || activity.kind === "seesaw" ? 2200 : p.y,
+        );
+        v.name.setY(v.sprite.y - 59);
+        v.score.setY(v.sprite.y - 41);
+      }
     }
     this.fishingView.update(
       active ? (state.room!.fishing ?? []) : [],
@@ -603,7 +657,14 @@ export class MeadowScene extends Phaser.Scene {
       Date.now() + state.clockOffset,
       time,
     );
-    if (local?.isMoving && time - this.lastStep > 340 && !state.question) {
+    if (
+      local?.isMoving &&
+      time - this.lastStep > 340 &&
+      !state.question &&
+      !state.room?.homesteadActivities?.actions.some(
+        (a) => a.playerId === local.id,
+      )
+    ) {
       const ride = state.room?.rides.find((r) => r.id === local.rideId);
       audio.sfx(
         ride?.kind === "horse"
@@ -652,7 +713,15 @@ export class MeadowScene extends Phaser.Scene {
             y = a.y + (Math.random() - 0.5) * 110;
           if (
             this.mode === "homestead"
-              ? homesteadWalkable(x, y, state.room?.homesteadSlots ?? [], 14)
+              ? state.room?.homesteadActivities
+                ? activityWalkable(
+                    x,
+                    y,
+                    state.room.homesteadSlots,
+                    state.room.homesteadActivities.barnSlots,
+                    14,
+                  )
+                : homesteadWalkable(x, y, state.room?.homesteadSlots ?? [], 14)
               : walkable(x, y, 14)
           ) {
             a.targetX = x;
@@ -671,7 +740,20 @@ export class MeadowScene extends Phaser.Scene {
             a.y + ((a.targetY - a.y) / dist) * Math.min(delta, 100) * 0.022;
           if (
             this.mode === "homestead"
-              ? homesteadWalkable(nx, ny, state.room?.homesteadSlots ?? [], 10)
+              ? state.room?.homesteadActivities
+                ? activityWalkable(
+                    nx,
+                    ny,
+                    state.room.homesteadSlots,
+                    state.room.homesteadActivities.barnSlots,
+                    10,
+                  )
+                : homesteadWalkable(
+                    nx,
+                    ny,
+                    state.room?.homesteadSlots ?? [],
+                    10,
+                  )
               : walkable(nx, ny, 10)
           ) {
             a.x = nx;

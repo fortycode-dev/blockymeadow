@@ -7,6 +7,7 @@ import type {
   Player,
   Question,
   QuestionSession,
+  FishCelebration,
 } from "../../shared/types.js";
 import { RuleError } from "./errors.js";
 
@@ -26,13 +27,19 @@ export class FishingSession {
   constructor(
     private players: Map<string, Player>,
     private bank: Question[],
+    private canStand = (x: number, y: number) => walkable(x, y),
   ) {}
   has(playerId: string) {
     return this.sessions.has(playerId);
   }
-  cast(playerId: string, endsAt: number, now = Date.now()): FishingState {
+  cast(
+    playerId: string,
+    endsAt: number,
+    now = Date.now(),
+    freePlay = false,
+  ): FishingState {
     const player = this.players.get(playerId);
-    if (!player?.connected || !walkable(player.x, player.y))
+    if (!player?.connected || !this.canStand(player.x, player.y))
       throw new RuleError("Berdiri di tepi kolam dahulu, ya.");
     const spot = fishingSpotAt(player.x, player.y);
     if (!spot) throw new RuleError("Dekati tepi kolam untuk memancing, ya.");
@@ -53,6 +60,7 @@ export class FishingSession {
       biteAt,
       questionId: null,
       fishKind: (["gold", "blue", "pink"] as const)[randomInt(3)],
+      ...(freePlay ? { freePlay: true } : {}),
     };
     this.sessions.set(playerId, session);
     player.isMoving = false;
@@ -104,6 +112,8 @@ export class FishingSession {
       throw new RuleError(
         "Belum ada ikan yang menggigit. Tunggu pelampung bergerak, ya.",
       );
+    if (session.freePlay)
+      throw new RuleError("Tarik pancing langsung untuk kegiatan bebas ini.");
     if (!session.questionId) {
       let seen = this.seen.get(playerId);
       if (!seen) {
@@ -167,6 +177,24 @@ export class FishingSession {
   cancel(playerId: string, castId?: string) {
     if (!castId || this.sessions.get(playerId)?.id === castId)
       this.sessions.delete(playerId);
+  }
+  reelFree(playerId: string, castId: string, now: number): FishCelebration {
+    const session = this.current(playerId, castId, now),
+      p = this.players.get(playerId)!;
+    if (!session.freePlay || session.phase !== "bite")
+      throw new RuleError("Tunggu pelampung bergerak sebelum menarik ikan.");
+    p.fishCaught++;
+    const result = {
+      playerId,
+      x: p.x,
+      y: p.y,
+      lureX: session.x,
+      lureY: session.y,
+      points: 0,
+      fishKind: session.fishKind,
+    };
+    this.cancel(playerId);
+    return result;
   }
   clear() {
     this.sessions.clear();
