@@ -6,6 +6,9 @@ import {
   distanceToHomeSlot,
   slotCenter,
   slotSize,
+  HOUSE,
+  HOUSE_ROOMS,
+  insideHouse,
 } from "../../../../shared/homestead";
 import type {
   HomePlacement,
@@ -14,6 +17,7 @@ import type {
 } from "../../../../shared/types";
 import { homeTexture } from "../assets/homesteadArt";
 import { audio } from "../audio/AudioManager";
+import { houseSectionTexture } from "../assets/houseArt";
 
 export class HomesteadView {
   private views = new Map<
@@ -30,6 +34,7 @@ export class HomesteadView {
   private lastSmoke = 0;
   private completed = false;
   private party: Phaser.GameObjects.Image[] = [];
+  private roomLabels: Phaser.GameObjects.Text[] = [];
   constructor(
     private scene: Phaser.Scene,
     private reduced: boolean,
@@ -46,6 +51,29 @@ export class HomesteadView {
   sync(slots: HomesteadSlot[], completedAt: number | null) {
     this.slotState = slots;
     this.completed = completedAt !== null;
+    if (slots.length && !this.roomLabels.length)
+      for (const room of HOUSE_ROOMS)
+        this.roomLabels.push(
+          this.scene.add
+            .text(
+              (room.x + room.width / 2) * TILE,
+              (room.y + room.height / 2) * TILE,
+              room.label,
+              {
+                fontFamily: "Trebuchet MS,sans-serif",
+                fontSize: "11px",
+                color: "#5e6655",
+                backgroundColor: "#fff8e5bb",
+                padding: { x: 4, y: 3 },
+              },
+            )
+            .setOrigin(0.5)
+            .setDepth(-10),
+        );
+    if (!slots.length && this.roomLabels.length) {
+      this.roomLabels.forEach((l) => l.destroy());
+      this.roomLabels = [];
+    }
     for (const [id, v] of this.views)
       if (!slots.some((s) => s.id === id)) {
         v.ghost.destroy();
@@ -82,17 +110,20 @@ export class HomesteadView {
           .image(
             center.x,
             (slot.tileY + height) * TILE,
-            homeTexture(slot.itemType, slot),
+            houseSectionTexture(this.scene, slot) ??
+              homeTexture(slot.itemType, slot),
           )
           .setOrigin(0.5, 1);
         const depth =
           slot.layer === 0
             ? -40
             : slot.itemType === "roof"
-              ? 23 * TILE + 5
+              ? (HOUSE.y + HOUSE.height) * TILE + 5
               : slot.itemType === "chimney"
-                ? 23 * TILE + 6
-                : (slot.tileY + height) * TILE + slot.layer;
+                ? (HOUSE.y + HOUSE.height) * TILE + 6
+                : slot.category === "house" && slot.tileY === HOUSE.door.y
+                  ? (HOUSE.y + HOUSE.height) * TILE + 10 + slot.layer
+                  : (slot.tileY + height) * TILE + slot.layer;
         image.setDepth(depth);
         v = { ghost, image };
         if (slot.itemType === "lantern") {
@@ -111,9 +142,9 @@ export class HomesteadView {
     }
     if (this.completed && !this.party.length) {
       for (const [x, y] of [
-        [22 * TILE, 27 * TILE],
-        [25 * TILE, 28 * TILE],
-        [24 * TILE, 30 * TILE],
+        [24 * TILE, 32 * TILE],
+        [25 * TILE, 34 * TILE],
+        [24 * TILE, 35 * TILE],
       ])
         this.party.push(
           this.scene.add.image(x, y, "cat").setOrigin(0.5, 1).setDepth(y),
@@ -121,7 +152,7 @@ export class HomesteadView {
       for (let i = 0; i < 7; i++)
         this.party.push(
           this.scene.add
-            .image(22 * TILE + i * 17, 25 * TILE, "butterfly")
+            .image(22 * TILE + i * 17, 33 * TILE, "butterfly")
             .setDepth(3000)
             .setScale(0.7),
         );
@@ -179,16 +210,16 @@ export class HomesteadView {
         )
         .setRotation(angle + Math.PI / 2);
     }
-    const underRoof =
-      local &&
-      local.x >= 21 * TILE - 10 &&
-      local.x <= 27 * TILE + 10 &&
-      local.y >= 18 * TILE &&
-      local.y <= 23 * TILE;
+    const underRoof = !!local && insideHouse(local.x, local.y);
+    this.roomLabels.forEach((label) =>
+      label.setVisible(!this.completed || underRoof),
+    );
     for (const slot of this.slotState) {
       const v = this.views.get(slot.id)!;
       if (slot.itemType === "roof" || slot.itemType === "chimney")
-        v.image.setAlpha(underRoof ? 0.35 : 1);
+        v.image.setAlpha(underRoof ? 0 : 1);
+      if (slot.itemType === "wood_wall" || slot.itemType === "interior_wall")
+        v.image.setAlpha(underRoof ? 0.8 : 1);
       if (slot.itemType === "front_door")
         v.image.setAlpha(
           local &&
@@ -197,16 +228,10 @@ export class HomesteadView {
             ? 0.45
             : 1,
         );
-      if (slot.itemType === "wood_wall" && slot.tileY === 18)
-        v.image.setVisible(
-          slot.filled &&
-            !this.slotState.some(
-              (s) => s.itemType === "roof" && s.tileX === 23 && s.filled,
-            ),
-        );
       if (
         slot.itemType === "chimney" &&
         slot.filled &&
+        !underRoof &&
         !this.reduced &&
         time - this.lastSmoke > 750
       ) {
@@ -228,7 +253,7 @@ export class HomesteadView {
     for (const [i, v] of this.party.entries()) {
       if (i >= 3) {
         v.x = 24 * TILE + Math.cos(time / 1800 + i) * 90;
-        v.y = 27 * TILE + Math.sin(time / 1400 + i) * 65;
+        v.y = 34 * TILE + Math.sin(time / 1400 + i) * 45;
         if (!this.reduced) v.scaleX = Math.sin(time / 90 + i) * 0.7;
       }
     }

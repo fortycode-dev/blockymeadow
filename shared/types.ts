@@ -210,7 +210,9 @@ export interface ZombieBoo {
   x: number;
   y: number;
 }
-export type BuildCategory = "house" | "garden" | "yard";
+export type BuildCategory = "house" | "garden" | "yard" | "furniture";
+export type HouseRoomId =
+  "bedroom_one" | "bedroom_two" | "living_room" | "kitchen" | "bathroom";
 export type BuildItemType =
   | "foundation"
   | "wood_wall"
@@ -231,7 +233,26 @@ export type BuildItemType =
   | "mailbox"
   | "well"
   | "chicken_barn_part"
-  | "cow_barn_part";
+  | "cow_barn_part"
+  | "interior_wall"
+  | "room_door"
+  | FurnitureType;
+export type FurnitureType =
+  | "bed"
+  | "wardrobe"
+  | "bedside_table"
+  | "sofa"
+  | "coffee_table"
+  | "bookshelf"
+  | "rug"
+  | "kitchen_counter"
+  | "stove"
+  | "fridge"
+  | "dining_table"
+  | "bathtub"
+  | "toilet"
+  | "washbasin"
+  | "armchair";
 export interface BuildItem {
   category: BuildCategory;
   itemType: BuildItemType;
@@ -246,6 +267,9 @@ export interface HomesteadSlot {
   layer: number;
   filled: boolean;
   placedBy?: string;
+  width?: number;
+  height?: number;
+  roomId?: HouseRoomId;
 }
 export interface HomePlacement extends Celebration {
   slotId: string;
@@ -302,6 +326,7 @@ export interface PlayerActivity {
 }
 export interface HomesteadActivities {
   barnSlots: HomesteadSlot[];
+  furnitureSlots: HomesteadSlot[];
   animals: FarmAnimal[];
   actions: PlayerActivity[];
   seesawStartedAt: number | null;

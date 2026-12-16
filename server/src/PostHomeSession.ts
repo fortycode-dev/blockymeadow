@@ -12,6 +12,7 @@ import {
   inRect,
 } from "../../shared/activities.js";
 import {
+  BUILD_ITEMS,
   HOME_PLACE_RADIUS,
   distanceToHomeSlot,
   overlapsHomeSlot,
@@ -28,6 +29,7 @@ import type {
 } from "../../shared/types.js";
 import { HomesteadSession } from "./HomesteadSession.js";
 import { RuleError } from "./errors.js";
+import { createFurnitureSlots } from "../../shared/furniture.js";
 
 export class PostHomeSession {
   readonly construction: HomesteadSession;
@@ -51,7 +53,7 @@ export class PostHomeSession {
   start() {
     if (this.started) return;
     this.started = true;
-    this.construction.slots = createBarnSlots();
+    this.construction.slots = [...createBarnSlots(), ...createFurnitureSlots()];
     const land = reachableTiles(this.walkable);
     for (const p of this.players.values())
       if (!this.walkable(p.x, p.y)) {
@@ -76,7 +78,12 @@ export class PostHomeSession {
   publicState(): HomesteadActivities | null {
     return this.started
       ? {
-          barnSlots: this.construction.slots,
+          barnSlots: this.construction.slots.filter(
+            (s) => s.category !== "furniture",
+          ),
+          furnitureSlots: this.construction.slots.filter(
+            (s) => s.category === "furniture",
+          ),
           animals: this.animals,
           actions: [...this.actions.values()],
           seesawStartedAt: this.seesawStartedAt,
@@ -190,7 +197,9 @@ export class PostHomeSession {
   place(playerId: string, slotId: string | undefined, now: number) {
     const p = this.players.get(playerId);
     if (!p || !this.started || this.actions.has(playerId) || p.rideId)
-      throw new RuleError("Berdiri di samping kandang untuk memasang bahan.");
+      throw new RuleError(
+        "Berdiri di samping kotak kandang atau perabot untuk memasangnya.",
+      );
     return this.construction.place(playerId, slotId, now);
   }
   tick(
@@ -210,10 +219,11 @@ export class PostHomeSession {
             !s.filled &&
             s.itemType === p.carriedItem!.itemType &&
             distanceToHomeSlot(p.x, p.y, s) <= HOME_PLACE_RADIUS &&
-            ![...this.players.values()].some(
-              (other) =>
-                other.connected && overlapsHomeSlot(other.x, other.y, s),
-            ),
+            (!BUILD_ITEMS[s.itemType].solid ||
+              ![...this.players.values()].some(
+                (other) =>
+                  other.connected && overlapsHomeSlot(other.x, other.y, s),
+              )),
         )
       )
         this.place(p.id, undefined, now);

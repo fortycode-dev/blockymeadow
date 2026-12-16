@@ -39,7 +39,8 @@ import { createExplorationArt } from "../assets/explorationArt";
 import { ExplorationView } from "../entities/ExplorationView";
 import { PostHomeView } from "../entities/PostHomeView";
 import { createActivitiesArt } from "../assets/activitiesArt";
-import { activityWalkable } from "../../../../shared/activities";
+import { activityWalkable, postHomeSlots } from "../../../../shared/activities";
+import { createHouseArt } from "../assets/houseArt";
 
 export const touchInput = { dx: 0, dy: 0 };
 interface PlayerView {
@@ -99,6 +100,7 @@ export class MeadowScene extends Phaser.Scene {
     createPixelArt(this);
     createHalloweenArt(this);
     createHomesteadArt(this);
+    createHouseArt(this);
     createExplorationArt(this);
     createActivitiesArt(this);
     this.environment = buildMeadow(this);
@@ -329,7 +331,7 @@ export class MeadowScene extends Phaser.Scene {
             x,
             y,
             room.homesteadSlots,
-            room.homesteadActivities!.barnSlots,
+            postHomeSlots(room.homesteadActivities!),
           );
         const land = reachableTiles(canWalk);
         for (const animal of this.animals)
@@ -355,7 +357,10 @@ export class MeadowScene extends Phaser.Scene {
     );
     this.homesteadView.sync(
       active
-        ? state.room!.homesteadSlots
+        ? [
+            ...state.room!.homesteadSlots,
+            ...(state.room!.homesteadActivities?.furnitureSlots ?? []),
+          ]
         : mode === "homestead"
           ? createHomesteadSlots()
           : [],
@@ -718,7 +723,7 @@ export class MeadowScene extends Phaser.Scene {
                     x,
                     y,
                     state.room.homesteadSlots,
-                    state.room.homesteadActivities.barnSlots,
+                    postHomeSlots(state.room.homesteadActivities),
                     14,
                   )
                 : homesteadWalkable(x, y, state.room?.homesteadSlots ?? [], 14)
@@ -745,7 +750,7 @@ export class MeadowScene extends Phaser.Scene {
                     nx,
                     ny,
                     state.room.homesteadSlots,
-                    state.room.homesteadActivities.barnSlots,
+                    postHomeSlots(state.room.homesteadActivities),
                     10,
                   )
                 : homesteadWalkable(

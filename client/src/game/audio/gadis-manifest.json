@@ -749,16 +749,16 @@
       "sha256": "8a19db6458fcef5fda12b9a7cd16d338e2dc3acb2f7d615586c003551fb3dddf"
     },
     "narration:help-homestead": {
-      "text": "Bangun rumah dan kebun impian. Pilih peti Rumah, Kebun, atau Halaman. Jawaban benar memberi satu bahan. Ikuti panah ke kotak emas yang cocok. Dekati sisinya agar bahan terpasang otomatis dan mendapat sepuluh poin. Bawa satu bahan saja. Pasang dahulu sebelum membuka peti lain. Semua bagian boleh dibangun dalam urutan apa saja. Setelah rumah selesai, peti baru memberi bahan kandang. Bangun enam bagian kandang ayam dan delapan bagian kandang sapi. Ayam dan sapi muncul otomatis ketika kandangnya selesai. Semua kegiatan baru terbuka setelah rumah selesai.",
-      "file": "speech/gadis/5b3ff0f55b5076e98a1d8898.mp3",
-      "bytes": 360720,
-      "sha256": "c36cc9c797b49716aa086c1885d9d95ed424e8ff411ef85321864e5e3a296012"
+      "text": "Bangun rumah besar dan kebun impian. Ada dua kamar tidur, ruang keluarga, dapur, dan kamar mandi. Pilih peti Rumah, Kebun, atau Halaman. Jawaban benar memberi satu bahan. Ikuti panah ke kotak emas yang cocok. Dekati sisinya agar bahan terpasang otomatis dan mendapat sepuluh poin. Bawa satu bahan saja. Pasang dahulu sebelum membuka peti lain. Semua bagian boleh dibangun dalam urutan apa saja. Setelah rumah selesai, peti Perabot memberi tempat tidur, sofa, meja, dan perabot lain. Bawa ke tempat yang cocok di dalam rumah. Atap menghilang saat kamu masuk, supaya ruangan terlihat. Peti Halaman memberi bahan kandang. Bangun enam bagian kandang ayam dan delapan bagian kandang sapi. Hewan muncul otomatis ketika kandangnya selesai. Perabot dan semua kegiatan baru terbuka setelah rumah selesai.",
+      "file": "speech/gadis/e0407098a44ca0803aa073f1.mp3",
+      "bytes": 513936,
+      "sha256": "3a19d38b9f267cf556e3b430e5773f64dc36235d25a60ad49ab0712623fb2457"
     },
     "narration:exploration": {
-      "text": "Rumah impian kita selesai! Kamu boleh terus menjelajah sampai keluar ruangan. Di utara ada kolam renang. Dekati tangga dan pilih Berenang. Gerakkan joystick atau tombol panah. Pilih Keluar kolam untuk naik kembali. Di timur ada taman bermain. Dekati seluncuran, lalu pilih Naik seluncuran. Karakter naik tangga dan meluncur sambil mengangkat tangan secara otomatis. Jungkat-jungkit perlu dua pemain duduk agar bergerak. Teman turun? Kita tunggu lagi. Peti baru memberi bahan kandang ayam dan sapi. Jawab soal, bawa satu bagian, lalu pasang di kotak yang cocok. Hewan muncul setelah kandangnya selesai. Di kolam alami, kamu bisa memancing bebas. Lempar umpan, tunggu gigitan, lalu tarik ikan tanpa soal atau poin belajar. Kuda dan sepeda tetap di selatan. Berburu rusa juga tetap tersedia. Tekan E atau tombol keluar untuk mengakhiri kegiatan.",
-      "file": "speech/gadis/5ff455f424d185ee024d9067.mp3",
-      "bytes": 553104,
-      "sha256": "7ca03560f28a40f1d9600971e380501bfd34c3ead62762ab545f537794cf95e1"
+      "text": "Rumah impian kita selesai! Kamu boleh terus menjelajah sampai keluar ruangan. Yuk, isi dua kamar tidur, ruang keluarga, dapur, dan kamar mandi. Pilih peti Perabot, jawab soal, lalu bawa satu perabot ke kotak emas yang cocok di dalam rumah. Atap menghilang saat kamu masuk. Pemasangan memberi sepuluh poin tambahan. Di utara ada kolam renang. Dekati tangga dan pilih Berenang. Gerakkan joystick atau tombol panah. Pilih Keluar kolam untuk naik kembali. Di timur ada taman bermain. Dekati seluncuran, lalu pilih Naik seluncuran. Karakter naik tangga dan meluncur sambil mengangkat tangan secara otomatis. Jungkat-jungkit perlu dua pemain duduk agar bergerak. Teman turun? Kita tunggu lagi. Peti Halaman memberi bahan kandang ayam dan sapi. Jawab soal, bawa satu bagian, lalu pasang di kotak yang cocok. Hewan muncul setelah kandangnya selesai. Di kolam alami, kamu bisa memancing bebas. Lempar umpan, tunggu gigitan, lalu tarik ikan tanpa soal atau poin belajar. Kuda dan sepeda tetap di selatan. Berburu rusa juga tetap tersedia. Tekan E atau tombol keluar untuk mengakhiri kegiatan.",
+      "file": "speech/gadis/ee7a6f47b7bebdcfa4377815.mp3",
+      "bytes": 707760,
+      "sha256": "e6c83f1bd9899dcb3b110c51063fb939281275bd6703fe2b7f788f0c47825fc6"
     },
     "narration:correct": {
       "text": "Kamu hebat! Jawabanmu benar. Kamu mendapat poin. Ada peti lain yang menunggumu. Yuk, lanjut menjelajah!",
@@ -807,6 +807,12 @@
       "file": "speech/gadis/6a107d66949a2f55355de6d4.mp3",
       "bytes": 99360,
       "sha256": "270300a23af96cc5e0698fafbfe9ac2a6dc36ed056bba74985f015789e94bc82"
+    },
+    "narration:earned-furniture": {
+      "text": "Kamu hebat! Jawabanmu benar. Kamu mendapat poin dan satu perabot. Bawa ke dalam rumah, lalu ikuti panah ke kotak emas yang cocok. Perabot akan terpasang otomatis dan kamu mendapat sepuluh poin lagi. Yuk, hias kamar tidur, ruang keluarga, dapur, dan kamar mandi bersama!",
+      "file": "speech/gadis/3962e8c256515b72905f51d8.mp3",
+      "bytes": 183312,
+      "sha256": "b335c8d5696a2e8ba5b8a6c196e7862deedd8c324474ae4e41750590bf8bf085"
     }
   }
 }

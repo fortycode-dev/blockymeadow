@@ -69,7 +69,7 @@ export class ExplorationSession {
       for (const tx of [17, 19, 28, 30]) {
         const preferred = {
           x: tx * TILE + 16,
-          y: (kind === "horse" ? 35 : 37) * TILE + 16,
+          y: (kind === "horse" ? 37 : 39) * TILE + 16,
         };
         const point = this.canWalk(preferred.x, preferred.y)
           ? preferred

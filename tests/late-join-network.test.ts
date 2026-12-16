@@ -1,3 +1,4 @@
+import { HOME_TOTAL } from "../shared/homestead.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { io, type Socket } from "socket.io-client";
@@ -197,7 +198,7 @@ test("real late join receives existing farm/activities and starts a waiting sees
         playerName: "Bima",
       });
     assert.equal(late.state.homesteadActivities!.animals.length, 4);
-    assert.equal(late.state.homesteadSlots.length, 45);
+    assert.equal(late.state.homesteadSlots.length, HOME_TOTAL);
     assert.equal(late.state.homesteadActivities!.actions[0].phase, "waiting");
     assert.equal(late.state.rides.length, 8);
     assert.equal(late.state.matchId, matchId);

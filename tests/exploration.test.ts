@@ -112,8 +112,10 @@ test("mounted children cannot ride through ponds or built walls", () => {
   }
   assert(p.x < 288);
   game.dismountRide(p.id);
-  Object.assign(horse, { x: 640, y: 816 });
-  Object.assign(p, { x: 640, y: 816 }); // Fence at x=640 makes this location invalid.
+  const wall = game.homestead.slots.find((s) => s.itemType === "wood_wall")!;
+  const blocked = { x: wall.tileX * 32 + 16, y: wall.tileY * 32 + 16 };
+  Object.assign(horse, blocked);
+  Object.assign(p, blocked);
   assert.throws(() => game.mountRide(p.id, horse.id), /lapang/);
 });
 test("disconnect/remove release ride ownership safely; reconnect retains hunt counts and can mount again", () => {

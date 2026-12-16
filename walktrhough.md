@@ -10,11 +10,15 @@ Blocky Meadow Quest adalah permainan edukasi multiplayer berbasis browser untuk 
 | --- | --- | --- |
 | Sunny Meadow (`meadow`) | Menjelajah, menjawab soal peti, dan memancing | 3/5/7 menit; berakhir saat waktu habis atau peti selesai dikumpulkan |
 | Halloween Night (`halloween`) | Menjawab soal untuk mendapatkan satu balok, lalu membangun benteng bersama | 3/5/7 menit; waktu habis atau target peti dan benteng selesai; memancing dinonaktifkan |
-| Dream House & Garden (`homestead`) | Membangun 45 bagian rumah, kebun, dan halaman | 10/15 menit atau tanpa batas; jika waktu habis sebelum bangunan selesai, pertandingan berakhir |
+| Dream House & Garden (`homestead`) | Membangun 83 bagian rumah, kebun, dan halaman, lalu mengisi perabot dan membangun kandang | 10/15 menit atau tanpa batas; jika waktu habis sebelum bangunan utama selesai, pertandingan berakhir |
 
-Setelah 45 bagian Homestead selesai, penghitung waktu dihentikan dan pemain tetap dapat menjelajah sampai meninggalkan ruangan. Empat kuda, empat sepeda, dan enam rusa muncul. Menunggang dan berburu rusa dengan panah kartun adalah permainan bebas, tanpa soal atau tambahan skor edukasi. Jumlah rusa yang didapat dicatat terpisah; rusa muncul kembali setelah delapan detik.
+Rumah berukuran 15×15 tile dengan dua kamar tidur, ruang keluarga, dapur, dan kamar mandi. Kelima ruangan terhubung melalui lorong tengah dan lima pintu dalam. Target awal adalah 83 bagian: 56 bagian rumah, 12 kebun, dan 15 halaman. Bagian boleh dibangun dalam urutan apa saja. Atap menghilang saat pemain masuk agar isi ruangan terlihat.
 
-Fase ini juga membuka kolam renang di utara rumah, taman bermain di timur laut, serta garis pembangunan kandang di timur. Peti baru menyediakan enam bagian kandang ayam dan delapan bagian kandang sapi, melalui soal dan mekanisme bawa satu bahan lalu pasang otomatis (+10 poin). Target rumah tetap 45 bagian. Setelah setiap kandang selesai, server memunculkan empat ayam atau tiga sapi, yang berkeliaran di pekarangannya dan terlihat oleh seluruh pemain.
+Setelah 83 bagian Homestead selesai, penghitung waktu dihentikan dan pemain tetap dapat menjelajah sampai meninggalkan ruangan. Empat kuda, empat sepeda, dan enam rusa muncul. Menunggang dan berburu rusa dengan panah kartun adalah permainan bebas, tanpa soal atau tambahan skor edukasi. Jumlah rusa yang didapat dicatat terpisah; rusa muncul kembali setelah delapan detik.
+
+Fase ini juga membuka kolam renang di utara rumah, taman bermain di timur laut, serta garis pembangunan kandang di timur. Setelah perayaan delapan detik, peti baru menyediakan enam bagian kandang ayam, delapan bagian kandang sapi, dan 18 perabot. Peti **Perabot** menampilkan jenis perabot, mata pelajaran, kesulitan, dan poin sebelum dibuka. Jawaban benar memberi poin soal serta satu perabot; pemain membawanya ke kotak emas yang cocok di dalam ruangan untuk pemasangan otomatis (+10 poin). Hanya satu bahan/perabot boleh dibawa. Target awal tetap 83 bagian; progres kandang dan perabot dihitung terpisah. Setiap kamar tidur mendapat tempat tidur, lemari, dan meja samping; ruang keluarga mendapat sofa, meja, rak buku, karpet, dan kursi; dapur mendapat kabinet, kompor, kulkas, dan meja makan; kamar mandi mendapat bak mandi, toilet, dan wastafel. Ruangan tetap dapat dilalui setelah seluruh perabot terpasang, dan karpet dapat diinjak.
+
+Setelah setiap kandang selesai, server memunculkan empat ayam atau tiga sapi, yang berkeliaran di pekarangannya dan terlihat oleh seluruh pemain. Perabot dan kandang dapat dikerjakan dalam urutan apa saja. Menyelesaikan seluruh perabot tidak mengakhiri permainan. Aturan tiga jawaban salah tetap berlaku per pemain per peti; pemain lain masih boleh menjawab.
 
 Dekati tangga kolam dan pilih **Berenang**, gunakan joystick/tombol arah, lalu **Keluar kolam** untuk kembali ke darat. Seluncuran dipakai satu pemain: karakter otomatis naik tangga tiga detik lalu meluncur 1,7 detik sambil mengangkat tangan. Jungkat-jungkit menunggu minimal dua pemain yang duduk di dua kursinya; gerakan berhenti jika satu pemain turun/terputus. Tombol **Turun dari permainan** atau E mengakhiri aktivitas.
 
@@ -71,7 +75,7 @@ minecraft-quest/
 │   ├── FortressSession.ts
 │   ├── HomesteadSession.ts
 │   ├── ExplorationSession.ts
-│   ├── PostHomeSession.ts    # Kolam, seluncuran, jungkat-jungkit, kandang/hewan
+│   ├── PostHomeSession.ts    # Perabot, kolam, taman bermain, kandang/hewan
 │   ├── questions.ts         # Memuat dan memvalidasi bank soal
 │   ├── checkQuestions.ts    # Perintah pemeriksaan soal
 │   └── data/question.json   # Bank soal yang dapat diedit
@@ -88,7 +92,7 @@ minecraft-quest/
 
 **Server bersifat authoritative:** keputusan skor, posisi valid, tabrakan, kepemilikan peti, jawaban benar, bahan bangunan, kendaraan, dan hasil panah ditentukan server. Client mengirim arah gerakan, bukan posisi atau kecepatan yang harus dipercaya server.
 
-`RoomManager` membuat kode unik, membatasi empat pemain, menyimpan kredensial sesi, memindahkan peran host, dan membersihkan anggota yang terputus. `GameSession` mengoordinasikan pertandingan; sesi terpisah mengurus memancing, benteng/zombie, pembangunan rumah, serta kendaraan/rusa/panah. `PostHomeSession` mengelola 14 bagian kandang, spawn hewan, berenang, dan lintasan taman bermain secara authoritative. Input gerakan tidak dapat mengambil alih lintasan otomatis seluncuran/jungkat-jungkit. Geometri kolam, permainan, pekarangan, dan collision ada di `shared/activities.ts`.
+`RoomManager` membuat kode unik, membatasi empat pemain, menyimpan kredensial sesi, memindahkan peran host, dan membersihkan anggota yang terputus. `GameSession` mengoordinasikan pertandingan; sesi terpisah mengurus memancing, benteng/zombie, pembangunan rumah, serta kendaraan/rusa/panah. `PostHomeSession` mengelola 14 bagian kandang dan 18 perabot, spawn hewan, berenang, dan lintasan taman bermain secara authoritative. Reservasi bahan memperhitungkan isi peti dan barang yang sedang dibawa sehingga tidak ada hadiah berlebih untuk target terakhir. Input gerakan tidak dapat mengambil alih lintasan otomatis seluncuran/jungkat-jungkit. Geometri kolam, permainan, pekarangan, dan collision ada di `shared/activities.ts`. Denah lima ruangan, ukuran bagian bangunan, dan collision utama berada di `shared/homestead.ts`; titik perabot yang sesuai tiap ruangan berada di `shared/furniture.ts`. Snapshot `homesteadActivities` memisahkan `barnSlots` dan `furnitureSlots`. Keduanya memakai event peti dan `homestead:place_item` yang sama. Penempatan ditolak jika jenis salah, terlalu jauh, sudah terisi, atau akan menimpa pemain dengan objek solid.
 
 `shared/` menyediakan kontrak data dan fungsi peta yang digunakan kedua sisi. Memakai aturan bersama membantu tampilan client sesuai dengan perhitungan server, tetapi server tetap memvalidasi setiap tindakan.
 

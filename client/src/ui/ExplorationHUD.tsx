@@ -10,13 +10,14 @@ import {
 import { act, store } from "../network/store";
 import { audio } from "../game/audio/AudioManager";
 import { Icon } from "./Icons";
-import { HOME_CELEBRATION_MS } from "../../../shared/homestead";
+import { HOME_CELEBRATION_MS, insideHouse } from "../../../shared/homestead";
 import {
   ACTIVITY_RADIUS,
   POOL,
   SEESAW,
   SLIDE,
   activityWalkable,
+  postHomeSlots,
 } from "../../../shared/activities";
 import { INTERACTION_RADIUS, fishingSpotAt } from "../../../shared/map";
 import { homesteadWalkable } from "../../../shared/homestead";
@@ -95,7 +96,7 @@ export function ExplorationHUD({
                     x,
                     y,
                     room.homesteadSlots,
-                    room.homesteadActivities.barnSlots,
+                    postHomeSlots(room.homesteadActivities),
                     r,
                   )
                 : homesteadWalkable(x, y, room.homesteadSlots, r),
@@ -197,6 +198,7 @@ export function ExplorationHUD({
     me,
   ]);
   if (!enabled || !me || fishing || me.carriedItem) return null;
+  if (!activity && !riding && insideHouse(me.x, me.y)) return null;
   if (
     !activity &&
     !riding &&

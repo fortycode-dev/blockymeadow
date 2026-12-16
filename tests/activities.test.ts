@@ -1,3 +1,4 @@
+import { HOME_TOTAL } from "../shared/homestead.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { RoomManager } from "../server/src/RoomManager.js";
@@ -65,7 +66,7 @@ function approach(
   Object.assign(p, point);
 }
 
-test("post-house pool, playground and 14 barn parts unlock once, without changing the 45-part house goal", () => {
+test("post-house pool, playground and 14 barn parts unlock once, without changing the larger house goal", () => {
   const { game, p } = setup(false);
   assert.equal(game.activities.publicState(), null);
   assert.throws(
@@ -77,17 +78,19 @@ test("post-house pool, playground and 14 barn parts unlock once, without changin
   game.homestead.completedAt = 4000;
   game.items.clear();
   game.tick(0, 4000);
-  assert.equal(game.activities.construction.slots.length, 14);
-  assert.equal(game.homestead.slots.length, 45);
+  assert.equal(game.activities.publicState()!.barnSlots.length, 14);
+  assert.equal(game.homestead.slots.length, HOME_TOTAL);
   assert.equal(game.activities.animals.length, 0);
   game.tick(0, 5000);
-  assert.equal(game.activities.construction.slots.length, 14);
+  assert.equal(game.activities.publicState()!.barnSlots.length, 14);
   assert.equal(game.items.size, 0);
   game.tick(0, 4000 + HOME_CELEBRATION_MS + 1);
   assert(game.items.size > 0);
   assert(
-    [...game.items.values()].every((i) =>
-      i.buildItem?.itemType.endsWith("barn_part"),
+    [...game.items.values()].every(
+      (i) =>
+        i.buildItem?.category === "yard" ||
+        i.buildItem?.category === "furniture",
     ),
   );
 });
@@ -188,6 +191,10 @@ test("seesaw waits for two distinct players, animates opposite seats, rejects a 
 
 test("independent barn completion spawns chickens then cows, conserves material supply, and leaves free play open", () => {
   const { game, p } = setup();
+  // Focus this rule test on barns; furnishing is covered independently.
+  game.activities.construction.slots
+    .filter((s) => s.category === "furniture")
+    .forEach((s) => (s.filled = true));
   let now = 13000,
     expected = 0;
   for (const kind of ["chicken", "cow"] as const) {
@@ -242,7 +249,7 @@ test("independent barn completion spawns chickens then cows, conserves material 
   assert.equal(game.activities.animals.length, 7);
   assert.equal(p.score, expected);
   assert.equal(p.answered, 14);
-  assert.equal(game.homestead.slots.length, 45);
+  assert.equal(game.homestead.slots.length, HOME_TOTAL);
   assert.equal(game.homestead.completedAt, 4000);
   assert.equal(game.items.size, 0);
   for (let i = 0; i < 40; i++) game.tick(0.1, now + i * 100);

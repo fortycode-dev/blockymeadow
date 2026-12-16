@@ -444,7 +444,7 @@ export default function App() {
                 </strong>
                 <p>
                   {room?.mode === "homestead" ? (
-                    "Pilih peti Rumah, Kebun, atau Halaman. Jawaban benar memberi satu bahan. Ikuti panah ke kotak emas yang cocok untuk memasangnya otomatis dan mendapat 10 poin. Bawa satu bahan saja; pasang dahulu sebelum membuka peti lain. Semua bagian boleh dibangun dalam urutan apa saja. Pilih 10 menit, 15 menit, atau Sampai selesai di lobi. Setelah rumah selesai, peti baru menyediakan 6 bagian kandang ayam dan 8 bagian kandang sapi. Hewan muncul otomatis setelah kandangnya selesai."
+                    "Bangun rumah besar dengan dua kamar tidur, ruang keluarga, dapur, dan kamar mandi. Jawab peti Rumah, Kebun, atau Halaman dan bawa satu bahan ke kotak emas yang cocok untuk memasangnya otomatis (+10 poin). Semua bagian boleh dibangun dalam urutan apa saja. Setelah rumah selesai, peti Perabot memberi tempat tidur, lemari, sofa, meja, perlengkapan dapur, dan kamar mandi. Bawa satu perabot ke kotak yang cocok di ruangan. Peti kandang tetap tersedia: 6 bagian kandang ayam dan 8 bagian kandang sapi. Hewan muncul otomatis setelah kandangnya selesai."
                   ) : room?.mode === "halloween" ? (
                     "Setiap jawaban peti yang benar memberi satu balok. Bawa ke sisi garis benteng untuk memasangnya otomatis dan mendapat 5 poin. Pasang dahulu sebelum membuka peti lain. Setelah benteng selesai, lanjut kumpulkan peti! Zombie hanya berkata Boo, tanpa kehilangan poin. Mode ini tidak menyediakan memancing."
                   ) : (

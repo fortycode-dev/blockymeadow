@@ -1,3 +1,4 @@
+import { HOME_TOTAL } from "../shared/homestead.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { RoomManager } from "../server/src/RoomManager.js";
@@ -83,10 +84,10 @@ function assertSupply(game: Game) {
     );
   }
 }
-test("Homestead has 45 layered slots, three reward chest styles, reachable randomized outer spawns, and its own clearing/pond collision", () => {
+test("Homestead has 83 layered slots, three reward chest styles, reachable randomized outer spawns, and its own clearing/pond collision", () => {
   const { game } = setup();
-  assert.equal(game.homestead.slots.length, 45);
-  assert.equal(new Set(game.homestead.slots.map((s) => s.id)).size, 45);
+  assert.equal(game.homestead.slots.length, HOME_TOTAL);
+  assert.equal(new Set(game.homestead.slots.map((s) => s.id)).size, HOME_TOTAL);
   for (const category of ["house", "garden", "yard"])
     assert(
       [...game.items.values()].some((i) => i.buildItem?.category === category),
@@ -98,7 +99,7 @@ test("Homestead has 45 layered slots, three reward chest styles, reachable rando
   }
   assert(!walkable(19 * TILE + 16, 18 * TILE + 23));
   assert(homeTerrainWalkable(19 * TILE + 16, 18 * TILE + 23));
-  assert(!homeTerrainWalkable(18 * TILE + 16, 32 * TILE + 16));
+  assert(!homeTerrainWalkable(20 * TILE + 16, 35 * TILE + 16));
   const old = [...game.items.values()].map((i) => `${i.x},${i.y}`).join();
   game.reset();
   game.start("untimed", 5000);
@@ -272,11 +273,11 @@ test("all filled structures preserve a reachable door, front gate and dry approa
     homesteadWalkable(x, y, slots, r),
   );
   assert(
-    reachable.some((p) => p.x === 23 * TILE + 16 && p.y === 22 * TILE + 16),
+    reachable.some((p) => p.x === 24 * TILE + 16 && p.y === 30 * TILE + 16),
     "house doorway remains reachable",
   );
   assert(
-    reachable.some((p) => p.x === 23 * TILE + 16 && p.y === 31 * TILE + 16),
+    reachable.some((p) => p.x === 24 * TILE + 16 && p.y === 36 * TILE + 16),
     "yard gate remains reachable",
   );
   for (const slot of slots) {
@@ -290,11 +291,11 @@ test("all filled structures preserve a reachable door, front gate and dry approa
     slot.filled = true;
   }
 });
-test("a full 45-piece game awards only bank points + bonuses and stays open beyond its celebration", () => {
+test("a full 83-piece game awards only bank points + bonuses and stays open beyond its celebration", () => {
   const { game, p } = setup();
   let expected = 0,
     now = 4000;
-  for (let step = 0; step < 45; step++) {
+  for (let step = 0; step < HOME_TOTAL; step++) {
     game.tick(0, now);
     assert(game.items.size > 0, `needed chest at step ${step}`);
     const { item } = earn(game, p, now + 1);
@@ -310,7 +311,7 @@ test("a full 45-piece game awards only bank points + bonuses and stays open beyo
     assertSupply(game);
     now += 600;
   }
-  assert.equal(game.homestead.slots.filter((s) => s.filled).length, 45);
+  assert.equal(game.homestead.slots.filter((s) => s.filled).length, HOME_TOTAL);
   assert.notEqual(game.homestead.completedAt, null);
   assert.equal(game.phase, "playing");
   assert.equal(game.items.size, 0);
@@ -325,13 +326,13 @@ test("a full 45-piece game awards only bank points + bonuses and stays open beyo
   assert.equal(p.score, expected);
   const events = game.homestead.drainEvents();
   assert(events.completed);
-  assert.equal(events.placements.length, 45);
+  assert.equal(events.placements.length, HOME_TOTAL);
   assert(!game.homestead.drainEvents().completed);
   game.reset();
   assert.equal(game.mode, "homestead");
   assert.equal(game.homestead.slots.length, 0);
   game.start("untimed", now + 10000);
-  assert.equal(game.homestead.slots.length, 45);
+  assert.equal(game.homestead.slots.length, HOME_TOTAL);
   assert(game.homestead.slots.every((s) => !s.filled));
   assert.equal(p.score, 0);
   assert.equal(p.carriedItem, null);
@@ -361,7 +362,7 @@ test("completing a timed homestead cancels its deadline and lets children move a
     manager.resume(credentials, "reconnected");
     assert.equal(
       manager.snapshot(room).homesteadSlots.filter((s) => s.filled).length,
-      45,
+      HOME_TOTAL,
     );
     assert.equal(p.score, score);
     assert.equal(game.phase, "playing");

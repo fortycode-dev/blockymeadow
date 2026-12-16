@@ -1,6 +1,18 @@
 # Verification
 
-Completed December 15, 2026.
+Latest update completed December 16, 2026. Older sections record checks at their original feature milestones.
+
+## Larger five-room house and furniture (December 16, 2026)
+
+- **94 tests pass**, including seven furniture rule tests and one real multi-client Socket.IO test. TypeScript/Vite production build, question validation (120 questions), and speech bundle validation (135 current Gadis clips) pass.
+- The new 15×15-tile house contains two bedrooms, living room, kitchen, bathroom, a central corridor and five internal doorways. The initial build is now 83 sections (56 house / 12 garden / 15 yard), superseding the older 45-section plan below. Every part remains buildable in any order. Updated tests complete an actual 83-question/material build and check scoring, supply and continued exploration.
+- Furniture remains unavailable until the initial homestead is complete. The post-home snapshot separates 14 barn sections and 18 furniture spots across five rooms. After the eight-second celebration, learning chests supply exact furniture/barn rewards, favoring unrepresented types while respecting both chest and carried reservations. Furniture uses normal question points, one carried piece, matching room spots, automatic +10 placement, and per-player three-wrong-attempt limits.
+- Tests complete all 18 furniture placements with real question answers, verify exact supply, duplicate/distant/wrong-slot rejection, no solid placement under players, and rug placement beneath the carrier. Fully furnished geometry retains reachable space in every room, all doorways, every building approach, and pool/playground entrances. Finishing all post-home construction keeps the room open with no timer.
+- Real clients race to claim one furniture chest; exactly one wins and receives a private question without the answer key. The earned furniture and auto-placement/score are shared, repeated placement is rejected, and late join/reconnect retains the furnished room. A separate rule test verifies that another child can answer after the first child's three wrong attempts.
+- Isolated Chrome desktop (1440×1000) and touch mobile (390×844 / 844×390) QA passed: complete the last main-house part, unlock furniture, join the completed game directly, answer an actual bed question, carry it into the house and auto-place it in a matching bedroom. Both browsers saw the placement and score. Walked through the front door and all five internal doors using real keyboard input with all furnishings staged in place. Pool entry/exit and two-player seesaw still work.
+- Visually inspected the exterior roof/front door/windows, automatic indoor roof cutaway, five room floor colors/labels, furniture targets/carry hints, furnished rooms, mobile portrait, landscape and fullscreen. Removed old garden labels from the expanded interior, kept the front facade above the roof, and hid the idle outdoor activity panel while indoors. Reload preserved furnishings; checked layouts had no horizontal overflow, runtime/console errors or missing texture loads.
+- Added Gadis furniture-reward narration and regenerated mode/exploration instructions. All active clips match their text and hashes. Subjective pronunciation and physical-phone behavior remain unverified.
+- README and Indonesian `walktrhough.md` describe the new plan, furniture flow and shared/server architecture. Temporary QA server/browser close in `finally`; harness/screenshots are ignored under `output/playwright/furniture-*`. The user's main server was left untouched; restart it with `npm.cmd start` and refresh all game tabs to activate the new backend and layout. Rooms remain in memory and restart clears them.
 
 ## Join during a running game (December 16, 2026)
 

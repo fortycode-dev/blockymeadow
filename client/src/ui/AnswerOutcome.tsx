@@ -74,7 +74,9 @@ export function AnswerOutcome() {
               : "fish-escaped"
             : result.correct
               ? result.earnedItem
-                ? "earned-material"
+                ? result.earnedItem.category === "furniture"
+                  ? "earned-furniture"
+                  : "earned-material"
                 : result.earnedBlock
                   ? "earned-block"
                   : "correct"
@@ -112,7 +114,9 @@ export function AnswerOutcome() {
         onClick={() => store.set({ outcome: null })}
       >
         {result.earnedItem
-          ? "Bawa bahan ke rumah"
+          ? result.earnedItem.category === "furniture"
+            ? "Bawa perabot ke rumah"
+            : "Bawa bahan ke rumah"
           : result.earnedBlock
             ? "Bawa balok ke benteng"
             : "Lanjut menjelajah"}

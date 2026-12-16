@@ -76,7 +76,7 @@ Room codes work only against this running server. Closing/restarting the server 
 
 ## Gadis speech bundle
 
-The game includes pre-generated MP3 narration using **`id-ID-GadisNeural`**, made with [edge-tts](https://github.com/rany2/edge-tts). All 120 questions and their three options, plus 14 welcome/help/feedback messages, use Gadis at **−15% speed**, normal pitch. English questions also use Gadis, an Indonesian voice, as requested. For new English questions without an updated bundle, browser fallback uses the question's `ttsLang`.
+The game includes pre-generated MP3 narration using **`id-ID-GadisNeural`**, made with [edge-tts](https://github.com/rany2/edge-tts). All 120 questions and their three options, plus 15 welcome/help/feedback messages, use Gadis at **−15% speed**, normal pitch. English questions also use Gadis, an Indonesian voice, as requested. For new English questions without an updated bundle, browser fallback uses the question's `ttsLang`.
 
 Use the listening buttons on the welcome screen, questions (including fishing), answer feedback, help, and results. Reading is user-triggered, can be stopped, and respects mute. Music is reduced while speech plays. Closing a dialog, changing screens, hiding the tab, or answering cancels the reading. The UI identifies the narration as synthetic AI speech; fallback is identified as device speech while active.
 
@@ -132,8 +132,8 @@ The server validates mode selection, block ownership, placement range/occupancy,
 
 Select **Dream House & Garden** in the lobby. Choose **10 menit**, **15 menit**, or **Sampai selesai**. The default is 15 minutes. Switching back to Meadow/Halloween restores an allowed short duration, defaulting to five minutes.
 
-- The central clearing has **45 placement tasks**: **18 house**, **12 garden**, and **15 yard** pieces. These are objects/sections, not 45 individual map tiles. Build the floor, wooden walls, windows, front door, three red roof sections, chimney, flowers, carrots, berry bushes, mini fruit trees, pond lilies, fences, front gate, paths, lanterns, bench, mailbox, and wishing well.
-- **Every piece may be built in any order.** Layers let floors, walls, windows, and roofs share coordinates. Roofs fade when covering the local player; the front door also fades nearby. Solid structures leave the doorway, front gate, paths, and dry pond approaches accessible.
+- The central clearing has **83 placement tasks**: **56 house**, **12 garden**, and **15 yard** pieces. These are objects/sections, not individual map tiles. The larger **15×15-tile house** has **two bedrooms, a living room, kitchen, and bathroom**, connected by a central hallway and five internal doorways. Build nine floor sections, exterior/interior walls, doors, windows, nine roof sections and a chimney, plus the garden and yard.
+- **Every piece may be built in any order.** Layers let floors, walls, windows, and roofs share coordinates. The roof hides automatically when the local player enters so rooms and furniture remain visible; the front door fades nearby. Solid structures leave every room, doorway, front gate, path, and dry pond approach accessible.
 - Three chest designs show their rewards: **Rumah** (wood/red), **Kebun** (green/flowers), and **Halaman** (gold/stone). Before opening, the prompt shows the **exact material**, educational subject, difficulty, and question points.
 - A correct answer awards **10/20/30 points plus one exact material**. Carry only one material and place it before opening another chest. The HUD names it, an icon floats beside your character, every matching empty slot glows gold, and arrows point to the nearest match.
 - Walk onto or beside a matching highlighted slot to **place automatically for +10 points**. Solid objects will not appear on a child's feet; approach from the side. A request to place at the wrong type, already-filled slot, or distant location does not consume the material.
@@ -148,7 +148,7 @@ Server events include `homestead:place_item`, `homestead:updated`, `homestead:pl
 
 ## After completion: horses, bikes and deer
 
-These activities unlock **only after all 45 homestead pieces are completed**. They do not appear during construction, in Sunny Meadow, or in Halloween Night. The completed room stays open until its players leave.
+These activities unlock **only after all 83 homestead pieces are completed**. They do not appear during construction, in Sunny Meadow, or in Halloween Night. The completed room stays open until its players leave.
 
 - **Four horses and four bikes** appear south of the finished yard. Approach one and tap **Naik kuda** or **Naik sepeda**, or press **E**. Move with the usual WASD/arrows or touch joystick. Horses travel at 1.7× walking speed and bikes at 1.5×; ponds, trees and completed structures still block movement.
 - Tap **Turun** or press **E** again to dismount. Each vehicle has one rider at a time. Vehicles remain at their last position and can be used by a friend. Blue minimap markers show their locations.
@@ -163,7 +163,9 @@ Socket requests are `ride:mount`, `ride:dismount`, and `deer:shoot`; `deer:hunte
 
 ## After completion: pool, barns and playground
 
-The original house/garden/yard goal remains **45 pieces**. Completing it immediately reveals the pool, playground, and two barn outlines. After the eight-second celebration, new material chests supply **6 chicken-barn parts** and **8 cow-barn parts**. These extra buildings do not reset the house goal or restart its timer.
+Completing the **83-piece house/garden/yard goal** reveals the pool, playground, two barn outlines, and furniture spots. After the eight-second celebration, new learning chests supply **6 chicken-barn parts**, **8 cow-barn parts**, and **18 furniture pieces**. These additions do not reset the house goal or restart its timer.
+
+- **Furniture:** blue **Perabot** chests preview the exact reward, subject, difficulty, and points. Answer correctly, carry one piece into the house, and follow the arrow/gold outline to a matching room spot. Placement is automatic for **+10 points**, alongside the usual 10/20/30 question points. The carry hint names the destination room. Both bedrooms have a bed, wardrobe, and bedside table; the living room has a sofa, coffee table, bookshelf, rug, and armchair; the kitchen has a counter, stove, fridge, and dining table; the bathroom has a bathtub, toilet, and washbasin. Furnishing and barn construction may be completed in any order. The roof hides indoors, solid furniture preserves room access, and rugs stay walkable. Furniture progress is shown separately as **Perabot 0/18**; finishing it keeps free exploration open.
 
 - **Swimming pool:** north of the house. Approach its ladder and choose **Berenang** (or E), then move with WASD/arrows/joystick. Water confines swimming; choose **Keluar kolam** or E to return to dry land. Horses and bikes cannot enter the pool.
 - **Barns:** east of the house. Answer the new material-chest questions, carry one part, and follow the arrow to its matching outline. Placement remains automatic, awarding +10 points in addition to the question's usual points. Chest locks, three wrong attempts per player, reservations, and all-blocked-chest replacement still apply. All barn parts can be built in any order.
@@ -174,7 +176,7 @@ The original house/garden/yard goal remains **45 pieces**. Completing it immedia
 
 Swimming/playground activities and free fishing have no learning-point rewards. Ride, swim, slide, seesaw, fishing, and chest/build interactions are mutually validated so a player cannot own incompatible actions at the same time. Normal movement is server-controlled; slide/seesaw trajectories override movement input. Stopping an activity clears stale input. Disconnect/reload releases the activity and preserves barn progress/animals while the room and server remain active. Reset/restart clears the world as before.
 
-Room snapshots add `homesteadActivities` (null before unlock), containing `barnSlots`, `animals`, `actions`, and `seesawStartedAt`. New commands are `activity:enter { kind: "swim" | "slide" | "seesaw" }`, `activity:leave`, and `fishing:reel { castId }`. Barns reuse `item:*` and `homestead:place_item`; free fish reuse the `fishing:caught` effect with zero points. Shared geometry is in `shared/activities.ts`, authoritative logic in `server/src/PostHomeSession.ts`, and procedural artwork/rendering in `activitiesArt.ts` / `PostHomeView.ts`. Gadis mode/exploration narration has been regenerated for these rules.
+Room snapshots add `homesteadActivities` (null before unlock), containing `barnSlots`, `furnitureSlots`, `animals`, `actions`, and `seesawStartedAt`. New commands are `activity:enter { kind: "swim" | "slide" | "seesaw" }`, `activity:leave`, and `fishing:reel { castId }`. Barns and furniture reuse `item:*` and `homestead:place_item`; free fish reuse the `fishing:caught` effect with zero points. Shared geometry is in `shared/activities.ts`, house rooms/sections in `shared/homestead.ts`, and matching furniture locations in `shared/furniture.ts`. Authoritative logic is in `server/src/PostHomeSession.ts`; procedural artwork/rendering is in `activitiesArt.ts`, `houseArt.ts`, `PostHomeView.ts`, and `HomesteadView.ts`. Gadis mode/exploration/furniture narration is bundled for these rules.
 
 ## Add or edit questions
 

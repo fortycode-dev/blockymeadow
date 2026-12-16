@@ -20,6 +20,8 @@ import {
   homePondAt,
   HOMESTEAD,
   inHomesteadArea,
+  HOUSE,
+  HOME_PONDS,
 } from "../../../../shared/homestead";
 
 export function buildMeadow(
@@ -106,13 +108,15 @@ export function buildMeadow(
       HOMESTEAD.height * TILE,
     );
     ctx.fillStyle = "#c0d297";
-    ctx.fillRect(21 * TILE, 18 * TILE, 6 * TILE, 5 * TILE);
+    ctx.fillRect(
+      HOUSE.x * TILE,
+      HOUSE.y * TILE,
+      HOUSE.width * TILE,
+      HOUSE.height * TILE,
+    );
     ctx.fillStyle = "#abc180";
-    ctx.fillRect(20 * TILE, 24 * TILE, 8 * TILE, 8 * TILE);
-    for (const [tx, ty] of [
-      [18, 32],
-      [30, 32],
-    ]) {
+    ctx.fillRect(16 * TILE, 31 * TILE, 17 * TILE, 6 * TILE);
+    for (const { x: tx, y: ty } of HOME_PONDS) {
       ctx.fillStyle = "#d8cf9f";
       ctx.fillRect(tx * TILE - 5, ty * TILE - 5, 2 * TILE + 10, TILE + 10);
       ctx.fillStyle = "#7fbabd";
@@ -258,10 +262,10 @@ export function buildMeadow(
       .setDepth(-20);
   } else {
     for (const [x, y, text] of [
-      [24, 17, "RUMAH IMPIAN"],
-      [18, 19, "KEBUN"],
-      [30, 19, "KEBUN"],
-      [24, 25, "HALAMAN"],
+      [24, 15.5, "RUMAH IMPIAN"],
+      [18.5, 33.2, "KEBUN"],
+      [30.5, 33.2, "KEBUN"],
+      [25, 37, "HALAMAN"],
     ] as const)
       scene.add
         .text(x * TILE, y * TILE, text, {

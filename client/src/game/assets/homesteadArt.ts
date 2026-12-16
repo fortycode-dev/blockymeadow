@@ -35,6 +35,7 @@ export function createHomesteadArt(scene: Phaser.Scene) {
     ["house", "#b37c4c", "#bf6653"],
     ["garden", "#7f9d5b", "#cbd69a"],
     ["yard", "#cfb566", "#8b9c9b"],
+    ["furniture", "#719fac", "#506f82"],
   ])
     texture(`home-chest-${category}`, 32, 36, (c) => {
       r(c, "#49634333", 2, 31, 28, 4);
@@ -57,6 +58,12 @@ export function createHomesteadArt(scene: Phaser.Scene) {
       if (category === "yard") {
         r(c, "#a7b4a2", 6, 3, 8, 4);
         r(c, "#c5d0b9", 17, 4, 8, 3);
+      }
+      if (category === "furniture") {
+        r(c, "#ead5ab", 7, 0, 5, 11);
+        r(c, "#ead5ab", 7, 7, 18, 4);
+        r(c, "#946b4c", 7, 10, 3, 6);
+        r(c, "#946b4c", 22, 10, 3, 6);
       }
     });
   texture("home-foundation", 64, 64, (c) => {

@@ -15,7 +15,11 @@ import { FishingPrompt } from "./FishingPrompt";
 import { FortressHUD } from "./FortressHUD";
 import { HomesteadHUD } from "./HomesteadHUD";
 import { ExplorationHUD } from "./ExplorationHUD";
-import { BUILD_CATEGORIES, clearedHomeTree } from "../../../shared/homestead";
+import {
+  BUILD_CATEGORIES,
+  clearedHomeTree,
+  slotSize,
+} from "../../../shared/homestead";
 import {
   POOL,
   BARNS,
@@ -105,6 +109,18 @@ export function MiniMap({
             ))}
             <circle cx={SLIDE.x + 60} cy={SLIDE.y + 50} r="30" fill="#efcf75" />
             <circle cx={SEESAW.x} cy={SEESAW.y} r="30" fill="#efcf75" />
+            {room.homesteadActivities.furnitureSlots
+              .filter((s) => s.filled)
+              .map((s) => (
+                <rect
+                  key={s.id}
+                  x={s.tileX * 32}
+                  y={s.tileY * 32}
+                  width={slotSize(s).width * 32}
+                  height={slotSize(s).height * 32}
+                  fill="#759eae"
+                />
+              ))}
           </>
         )}
         {room.fortressSlots.map((slot) => (
@@ -134,8 +150,8 @@ export function MiniMap({
             key={slot.id}
             x={slot.tileX * 32}
             y={slot.tileY * 32}
-            width="48"
-            height="48"
+            width={slotSize(slot).width * 32}
+            height={slotSize(slot).height * 32}
             fill={BUILD_CATEGORIES[slot.category].color}
             opacity={slot.filled ? 1 : 0.25}
           />

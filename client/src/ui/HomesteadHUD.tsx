@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   BUILD_CATEGORIES,
   HOME_CELEBRATION_MS,
+  HOUSE_ROOMS,
   distanceToHomeSlot,
   slotCenter,
 } from "../../../shared/homestead";
@@ -39,7 +40,11 @@ export function HomesteadHUD({
     total = room.homesteadSlots.length;
   const target =
     carried && me
-      ? [...room.homesteadSlots, ...(room.homesteadActivities?.barnSlots ?? [])]
+      ? [
+          ...room.homesteadSlots,
+          ...(room.homesteadActivities?.barnSlots ?? []),
+          ...(room.homesteadActivities?.furnitureSlots ?? []),
+        ]
           .filter((s) => !s.filled && s.itemType === carried.itemType)
           .sort(
             (a, b) =>
@@ -52,6 +57,7 @@ export function HomesteadHUD({
       center && me
         ? (Math.atan2(center.y - me.y, center.x - me.x) * 180) / Math.PI
         : 0;
+  const targetRoom = HOUSE_ROOMS.find((r) => r.id === target?.roomId);
   const state = store.get(),
     hidden = state.question || state.outcome || state.inputBlocked;
   return (
@@ -80,8 +86,9 @@ export function HomesteadHUD({
           <span style={{ width: `${total ? (filled / total) * 100 : 0}%` }} />
         </div>
         <div className="home-category-counts">
-          {complete && room.homesteadActivities
-            ? Object.values(BARNS).map((b) => {
+          {complete && room.homesteadActivities ? (
+            <>
+              {Object.values(BARNS).map((b) => {
                 const slots = room.homesteadActivities!.barnSlots.filter(
                   (s) => s.itemType === b.itemType,
                 );
@@ -93,24 +100,36 @@ export function HomesteadHUD({
                     </b>
                   </span>
                 );
-              })
-            : (["house", "garden", "yard"] as BuildCategory[]).map(
-                (category) => {
-                  const info = BUILD_CATEGORIES[category],
-                    slots = room.homesteadSlots.filter(
-                      (s) => s.category === category,
-                    );
-                  return (
-                    <span key={category} style={{ color: info.color }}>
-                      <i>{info.icon}</i>
-                      {info.label}{" "}
-                      <b>
-                        {slots.filter((s) => s.filled).length}/{slots.length}
-                      </b>
-                    </span>
-                  );
-                },
-              )}
+              })}
+              <span>
+                Perabot{" "}
+                <b>
+                  {
+                    room.homesteadActivities.furnitureSlots.filter(
+                      (s) => s.filled,
+                    ).length
+                  }
+                  /{room.homesteadActivities.furnitureSlots.length}
+                </b>
+              </span>
+            </>
+          ) : (
+            (["house", "garden", "yard"] as BuildCategory[]).map((category) => {
+              const info = BUILD_CATEGORIES[category],
+                slots = room.homesteadSlots.filter(
+                  (s) => s.category === category,
+                );
+              return (
+                <span key={category} style={{ color: info.color }}>
+                  <i>{info.icon}</i>
+                  {info.label}{" "}
+                  <b>
+                    {slots.filter((s) => s.filled).length}/{slots.length}
+                  </b>
+                </span>
+              );
+            })
+          )}
         </div>
       </div>
       {carried && !hidden && (
@@ -123,9 +142,18 @@ export function HomesteadHUD({
             ➜
           </span>
           <div>
-            <span className="eyebrow">BAWA 1 BAHAN KE KOTAK EMAS</span>
+            <span className="eyebrow">
+              {carried.category === "furniture"
+                ? "BAWA 1 PERABOT KE DALAM RUMAH"
+                : "BAWA 1 BAHAN KE KOTAK EMAS"}
+            </span>
             <strong>{carried.label}</strong>
-            <span>Dekati kotak yang cocok · Otomatis terpasang · +10 poin</span>
+            <span>
+              {targetRoom
+                ? `${targetRoom.label} · `
+                : "Dekati kotak yang cocok · "}
+              Otomatis terpasang · +10 poin
+            </span>
           </div>
           <span
             className="home-carry-category"
@@ -154,11 +182,13 @@ export function HomesteadHUD({
           <div className="home-completion-banner">
             <span>✦</span>
             <div>
-              <span className="eyebrow">45 BAGIAN · SATU IMPIAN BERSAMA</span>
+              <span className="eyebrow">
+                {total} BAGIAN · SATU IMPIAN BERSAMA
+              </span>
               <strong>Rumah impian kita jadi!</strong>
               <p>
-                Kolam renang, taman bermain, dan kandang baru terbuka. Yuk
-                bertualang! ♡
+                Perabot, kolam renang, taman bermain, dan kandang baru terbuka.
+                Yuk bertualang! ♡
               </p>
             </div>
             <span>✦</span>

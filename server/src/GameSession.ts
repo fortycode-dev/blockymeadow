@@ -35,7 +35,7 @@ import { ExplorationSession } from "./ExplorationSession.js";
 import { PostHomeSession } from "./PostHomeSession.js";
 import { inPostHomeArea } from "../../shared/activities.js";
 import type { PlayerActivity } from "../../shared/types.js";
-import { HOME_CELEBRATION_MS } from "../../shared/homestead.js";
+import { HOME_CELEBRATION_MS, HOME_TOTAL } from "../../shared/homestead.js";
 export { RuleError } from "./errors.js";
 
 export const LOCK_MS = 120_000;
@@ -105,7 +105,7 @@ export class GameSession {
     this.blockedHomeSince.clear();
     this.nextHomeRefill = 0;
     this.homeSpawnCounter = 0;
-    this.totalItems = this.mode === "homestead" ? 45 : 24;
+    this.totalItems = this.mode === "homestead" ? HOME_TOTAL : 24;
     if (this.mode === "halloween") this.fortress.start();
     if (this.mode === "homestead") this.homestead.start();
     for (const [i, player] of [...this.players.values()].entries()) {
@@ -469,13 +469,25 @@ export class GameSession {
     while (this.items.size < 12) {
       const missing = building.pendingRewards(this.items.values());
       if (!missing.length) break;
-      const category = (["house", "garden", "yard"] as const)[
-        this.homeSpawnCounter % 3
-      ];
+      const categories =
+        this.homestead.completedAt === null
+          ? (["house", "garden", "yard"] as const)
+          : (["furniture", "yard"] as const);
+      const category = categories[this.homeSpawnCounter % categories.length];
       const pool = missing.filter((r) => r.category === category);
       const choices = pool.length ? pool : missing;
+      const unrepresented = choices.filter(
+        (reward) =>
+          ![...this.items.values()].some(
+            (item) => item.buildItem?.itemType === reward.itemType,
+          ) &&
+          ![...this.players.values()].some(
+            (player) => player.carriedItem?.itemType === reward.itemType,
+          ),
+      );
+      const candidates = unrepresented.length ? unrepresented : choices;
       const previous = this.items.size;
-      this.spawnHomeChest(choices[randomInt(choices.length)]);
+      this.spawnHomeChest(candidates[randomInt(candidates.length)]);
       if (this.items.size === previous) break;
     }
   }
@@ -618,7 +630,7 @@ export class GameSession {
     const p = this.players.get(playerId);
     if (this.activities.actions.has(playerId) || p?.rideId)
       throw new RuleError(
-        "Turun dan selesaikan permainanmu sebelum membuka peti kandang.",
+        "Turun dan selesaikan permainanmu sebelum membuka peti bahan atau perabot.",
       );
   }
   answerFishing(

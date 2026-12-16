@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import type { DeerHunted, RoomState, Player } from "../../../../shared/types";
 import { BOW_RANGE, clearBowPath } from "../../../../shared/exploration";
 import { audio } from "../audio/AudioManager";
-import { activityWalkable } from "../../../../shared/activities";
+import { activityWalkable, postHomeSlots } from "../../../../shared/activities";
 import { homesteadWalkable } from "../../../../shared/homestead";
 
 export class ExplorationView {
@@ -156,7 +156,7 @@ export class ExplorationView {
                     x,
                     y,
                     room.homesteadSlots,
-                    room.homesteadActivities.barnSlots,
+                    postHomeSlots(room.homesteadActivities),
                     r,
                   )
                 : homesteadWalkable(x, y, room.homesteadSlots, r),

@@ -5,7 +5,14 @@ import {
   homePondAt,
   overlapsHomeSlot,
 } from "./homestead.js";
-import type { FarmAnimalKind, HomesteadSlot } from "./types.js";
+import type {
+  FarmAnimalKind,
+  HomesteadSlot,
+  HomesteadActivities,
+} from "./types.js";
+export function postHomeSlots(state: HomesteadActivities) {
+  return [...state.barnSlots, ...(state.furnitureSlots ?? [])];
+}
 
 export const POOL = {
   x: 19 * TILE,
