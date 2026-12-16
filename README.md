@@ -63,6 +63,7 @@ Room codes work only against this running server. Closing/restarting the server 
 - WASD / arrow keys or the touch joystick to move.
 - Use the magnifying-glass **− / +** buttons to zoom out/in (60–160%). Your zoom is saved on the device and kept when rotating the screen or opening questions.
 - Tap **Layar penuh** beside the zoom buttons to fill the screen. Tap the same button to leave; desktop also supports **F** and **Escape**. Browsers without native fullscreen use an expanded game view. Question dialogs, the joystick, and sound controls stay available.
+- Tap the panel button at the top right to hide/show the top header, timer, progress panels, leaderboard, and zoom/fullscreen toolbar. The joystick, minimap, and activity prompts remain available. Your choice is saved on the device; tap the same button to restore the controls, including when in fullscreen.
 - Approach a glowing chest to preview **subject, difficulty and points**. Click **Ambil barang**, or press Space/Enter while the playfield has focus. **Cari yang lain** dismisses the prompt until you leave its range.
 - Each question has **three multiple-choice options**. Listen reads the question and its choices using browser speech synthesis. Voice/language availability depends on the device; parents can read aloud when a suitable voice is unavailable.
 - Correct answers award **10 / 20 / 30** points and collect the item for everyone.

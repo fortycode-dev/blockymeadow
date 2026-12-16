@@ -164,6 +164,77 @@ h2 {
   display: flex;
   flex-direction: column;
 }
+.top-info-toggle {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d7dfca;
+  border-radius: 10px;
+  background: #fffdf0f5;
+  color: #385d43;
+  box-shadow: 0 3px 12px #37533220;
+  font-size: 12px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+.top-info-toggle:hover {
+  background: #e8edd9;
+}
+.top-info-toggle:focus-visible {
+  outline: 3px solid #d59448;
+  outline-offset: 3px;
+}
+.app.has-top-info-toggle .site-header {
+  padding-right: calc(170px + env(safe-area-inset-right, 0px));
+}
+.has-top-info-toggle .header-center {
+  display: none;
+}
+.app.top-info-hidden .site-header,
+.app.top-info-hidden .game-hud-top,
+.app.top-info-hidden .live-scores,
+.app.top-info-hidden .camera-controls,
+.app.top-info-hidden .homestead-progress,
+.app.top-info-hidden .fortress-status {
+  display: none;
+}
+.app.top-info-hidden {
+  height: 100dvh;
+}
+.app.top-info-hidden .stage-play {
+  height: 100dvh;
+  flex: 1;
+}
+body.game-view-expanded .has-top-info-toggle .game-hud-top,
+body.game-view-expanded .has-top-info-toggle .live-scores,
+body.game-view-expanded .has-top-info-toggle .camera-controls,
+body.game-view-expanded .has-top-info-toggle .homestead-progress,
+body.game-view-expanded .has-top-info-toggle .fortress-status {
+  margin-top: 56px;
+}
+@media (max-width: 760px), (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .top-info-toggle {
+    padding: 8px;
+  }
+  .top-info-toggle span,
+  .has-top-info-toggle .brand > span {
+    display: none;
+  }
+  .app.has-top-info-toggle .site-header {
+    padding-right: calc(68px + env(safe-area-inset-right, 0px));
+  }
+  .has-top-info-toggle .header-actions {
+    gap: 0;
+  }
+}
 .site-header {
   height: 88px;
   min-height: 88px;

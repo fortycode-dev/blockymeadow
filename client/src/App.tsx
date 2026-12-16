@@ -22,7 +22,14 @@ export default function App() {
     [help, setHelp] = useState(false),
     [soundSettings, setSoundSettings] = useState(false),
     [audioVersion, setAudioVersion] = useState(0),
-    [exit, setExit] = useState(false);
+    [exit, setExit] = useState(false),
+    [topInfoHidden, setTopInfoHidden] = useState(() => {
+      try {
+        return localStorage.getItem("meadow-top-info-hidden") === "true";
+      } catch {
+        return false;
+      }
+    });
   const room = state.room,
     phase = room?.phase ?? "home",
     playing = phase !== "home" && phase !== "lobby";
@@ -68,8 +75,40 @@ export default function App() {
     audio.toggle(key);
     setAudioVersion(audioVersion + 1);
   }
+  function toggleTopInfo() {
+    const hidden = !topInfoHidden;
+    setTopInfoHidden(hidden);
+    setSoundSettings(false);
+    try {
+      localStorage.setItem("meadow-top-info-hidden", String(hidden));
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+  }
   return (
-    <div className={`app phase-${phase} mode-${room?.mode ?? "meadow"}`}>
+    <div
+      className={`app phase-${phase} mode-${room?.mode ?? "meadow"} ${playing ? "has-top-info-toggle" : ""} ${playing && topInfoHidden ? "top-info-hidden" : ""}`}
+    >
+      {playing && (
+        <button
+          className="top-info-toggle"
+          aria-label={
+            topInfoHidden
+              ? "Tampilkan informasi atas"
+              : "Sembunyikan informasi atas"
+          }
+          title={
+            topInfoHidden
+              ? "Tampilkan informasi atas"
+              : "Sembunyikan informasi atas"
+          }
+          aria-expanded={!topInfoHidden}
+          onClick={toggleTopInfo}
+        >
+          <Icon name={topInfoHidden ? "panel-expand" : "panel-collapse"} />
+          <span>{topInfoHidden ? "Info" : "Sembunyikan"}</span>
+        </button>
+      )}
       <header className="site-header">
         <button
           className="brand"

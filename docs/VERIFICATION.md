@@ -2,6 +2,12 @@
 
 Completed December 15, 2026.
 
+## Collapsible top information (December 16, 2026)
+
+- Added an always-accessible 44px minimum top-right toggle with Indonesian labels and `aria-expanded`. It hides the site header, timer/quest information, mode progress, leaderboard, and camera toolbar; bottom controls, minimap, activity prompts, and celebrations remain available.
+- Preference is stored as `meadow-top-info-hidden` in localStorage, with an in-memory fallback if storage is unavailable. Home/lobby retain their header. Hidden camera controls remain mounted, preserving fullscreen and zoom state.
+- TypeScript/Vite build passes. An isolated Chrome browser check passed all three modes at 390×844, 844×390, and 1440×1000, verifying hide/show, full-height canvas, joystick movement while collapsed, minimap visibility, fullscreen preservation, refresh persistence, home navigation, no horizontal overflow, and no page runtime errors. Screenshots were visually inspected; physical phones were not tested. Harness/screenshots are ignored under `output/playwright/top-info-*`.
+
 ## Post-completion riding and deer hunting
 
 - **59 tests pass** and the TypeScript/Vite production build passes. Added nine exploration rule tests and a real two-client Socket.IO integration test; existing building/fishing/room rules remain passing.

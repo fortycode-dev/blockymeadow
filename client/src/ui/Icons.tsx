@@ -20,6 +20,18 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
       </>
     ),
     plus: <path d="M12 5v14M5 12h14" />,
+    "panel-expand": (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M3 9h18m-12 4 3 3 3-3" />
+      </>
+    ),
+    "panel-collapse": (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M3 9h18m-12 7 3-3 3 3" />
+      </>
+    ),
     bike: (
       <>
         <circle cx="5" cy="16" r="4" />
